@@ -37,7 +37,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isAuthPage = pathname === "/login" || pathname === "/registro";
 
-  if (!user && pathname.startsWith("/app")) {
+  if (!user && (pathname.startsWith("/app") || pathname.startsWith("/caja"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(pathname + search)}`;

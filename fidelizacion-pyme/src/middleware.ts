@@ -5,4 +5,4 @@ export function middleware(request: NextRequest) {
   return updateSession(request);
 }
 
-export const config = { matcher: ["/app/:path*", "/login", "/registro"] };
+export const config = { matcher: ["/app/:path*", "/caja/:path*", "/login", "/registro"] };

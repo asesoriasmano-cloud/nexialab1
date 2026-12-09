@@ -29,7 +29,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 - [x] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
 - [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
   - [x] 1/3 Base de datos: PIN con bloqueo (5 intentos / 15 min), sesión de caja atada a usuario y negocio, `find_card`, `add_transaction`, `redeem_reward`, `void_transaction`, transacciones inmutables, invitaciones de staff, protección del último dueño (migración `20260105000000_h4_caja.sql`, tests `tests/db/h4.sql`).
-  - [ ] 2/3 `/caja` mobile: desbloqueo con PIN, buscar (celular o QR por cámara), sumar con monto, canjear, anular con motivo, errores en español (cooldown, no encontrado → mostrar QR de inscripción, saldo insuficiente); tests Vitest de los mapeos de error y e2e con el Supabase falso ampliado.
+  - [x] 2/3 `/caja` mobile: desbloqueo con PIN, buscar (celular o QR por cámara), sumar con monto, canjear, anular con motivo, errores en español (cooldown, no encontrado → mostrar QR de inscripción, saldo insuficiente); tests Vitest de los mapeos de error y e2e con el Supabase falso ampliado.
   - [ ] 3/3 `/app/equipo`: definir mi PIN, invitar staff por correo, ver equipo; `accept_invitations()` en `/auth/callback`.
 - [ ] **H5 Panel**: KPIs, clientes, transacciones, campañas WhatsApp manual (`wa.me`).
 - [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.

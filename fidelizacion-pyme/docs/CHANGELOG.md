@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+### H4 — Caja (en curso)
+
+- Migración `20260105000000_h4_caja.sql`: PIN con bloqueo (5 intentos → 15 min), sesión de caja atada a usuario y negocio (8 h), `find_card`, `add_transaction`, `redeem_reward` y `void_transaction` (anulación como transacción inversa con motivo), transacciones inmutables, invitaciones de staff y protección del último dueño. Tests en `tests/db/h4.sql`.
+- `/caja` (celular): desbloqueo con PIN, búsqueda por celular o QR con la cámara, sumar en 2 toques (monto o sello), cuenta regresiva del antifraude, canjear premios, anular con motivo y, si el cliente no existe, QR de inscripción del local. Mensajes de error en español.
+- Tests: mapeos de error de caja (89 unit en total) y 10 e2e nuevos contra el Supabase falso ampliado (26 e2e en total).
+
 ### H3 — Cliente
 
 - Migración `20260104000000_h3_cliente.sql`: RPC públicas `get_public_business`, `enroll_customer` (exige consentimiento; un celular ya inscrito no entrega la tarjeta existente), `get_card` (sin ids internos), `export_card_data` y `delete_card_data` (derechos de acceso y supresión). Restricciones de formato en `customers`.

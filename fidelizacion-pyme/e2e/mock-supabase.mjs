@@ -1,10 +1,14 @@
-// Servidor falso con el mismo contrato que las RPC públicas de H3 (get_public_business, enroll_customer,
-// get_card, export_card_data, delete_card_data). Permite probar el flujo del cliente sin Supabase.
-// La fuente de verdad del contrato es tests/db/h3.sql: si cambia la SQL, actualiza este archivo.
+// Servidor falso con el mismo contrato que las RPC de H3 (cliente) y H4 (caja), más lo mínimo de Auth y REST
+// para que el panel reconozca a una dueña autenticada. Permite probar los flujos sin Supabase.
+// La fuente de verdad del contrato son tests/db/h3.sql y tests/db/h4.sql: si cambia la SQL, actualiza este archivo.
 import { createServer } from "node:http";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.MOCK_SUPABASE_PORT ?? 54331);
+const COOLDOWN_SECONDS = 30 * 60;
+const PIN = "1234";
+
+const BUSINESS_ID = "11111111-1111-4111-8111-111111111111";
 const BUSINESS = { name: "Café Peñuelas", slug: "cafe-penuelas", color: "#0F766E", logo_url: null };
 const PROGRAM = {
   name: "Club Peñuelas",
@@ -12,20 +16,32 @@ const PROGRAM = {
   stamps_goal: 8,
   min_amount_per_stamp: 0,
   points_per_1000: null,
+  cooldown_minutes: 30,
 };
 const REWARDS = [
-  { id: "r1", name: "Café grande gratis", cost: 8 },
-  { id: "r2", name: "Postre del día", cost: 12 },
+  { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", name: "Café grande gratis", cost: 8 },
+  { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", name: "Postre del día", cost: 12 },
 ];
+const USER = {
+  id: "22222222-2222-4222-8222-222222222222",
+  aud: "authenticated",
+  role: "authenticated",
+  email: "duena@cafe.cl",
+  app_metadata: {},
+  user_metadata: {},
+  created_at: "2026-01-01T00:00:00Z",
+};
 
-/** token -> { name, phone, birthday, balance, consent_at } */
+/** token -> { id, name, phone, birthday, balance, consent_at, lastEarnAt, txs[] } */
 let cards = new Map();
+/** Estado de caja de la dueña: sesiones abiertas e intentos de PIN. */
+let caja = { sessions: new Set(), failed: 0, lockedUntil: 0 };
 
-const pgError = (message) => ({
+const pgError = (message, details = null) => ({
   status: 400,
-  body: { code: "P0001", details: null, hint: null, message },
+  body: { code: "P0001", details, hint: null, message },
 });
-const cardJson = (c) => ({
+const publicCard = (c) => ({
   business: BUSINESS,
   customer: c.name,
   balance: c.balance,
@@ -33,8 +49,41 @@ const cardJson = (c) => ({
   program: PROGRAM,
   rewards: REWARDS,
 });
+const cajaCard = (c) => {
+  const last = c.txs.at(-1);
+  const remaining = c.lastEarnAt
+    ? Math.max(0, Math.ceil((c.lastEarnAt + COOLDOWN_SECONDS * 1000 - Date.now()) / 1000))
+    : 0;
+  return {
+    card_id: c.id,
+    customer: c.name,
+    phone: c.phone,
+    balance: c.balance,
+    lifetime: c.balance,
+    program: PROGRAM,
+    cooldown_remaining_seconds: remaining,
+    rewards: REWARDS.map((r) => ({ ...r, affordable: c.balance >= r.cost })),
+    last_transaction: last
+      ? {
+          id: last.id,
+          kind: last.kind,
+          delta: last.delta,
+          created_at: last.at,
+          voidable: last.kind === "earn" || last.kind === "redeem",
+        }
+      : null,
+  };
+};
+const cardById = (id) => [...cards.values()].find((c) => c.id === id);
+const requireSession = (s) => (caja.sessions.has(s) ? null : pgError("sesion_caja_invalida"));
+const tx = (c, kind, delta) => {
+  const t = { id: randomUUID(), kind, delta, at: new Date().toISOString() };
+  c.txs.push(t);
+  return t;
+};
 
 const rpc = {
+  // ---- H3: cliente ----
   get_public_business: ({ p_slug }) =>
     String(p_slug).toLowerCase() === BUSINESS.slug
       ? {
@@ -54,16 +103,19 @@ const rpc = {
     if ([...cards.values()].some((c) => c.phone === p_phone)) return pgError("telefono_registrado");
     const token = randomBytes(12).toString("hex");
     cards.set(token, {
+      id: randomUUID(),
       name: String(p_name).trim(),
       phone: p_phone,
       birthday: p_birthday ?? null,
       balance: 0,
       consent_at: new Date().toISOString(),
+      lastEarnAt: 0,
+      txs: [],
     });
     return token;
   },
 
-  get_card: ({ p_token }) => (cards.has(p_token) ? cardJson(cards.get(p_token)) : null),
+  get_card: ({ p_token }) => (cards.has(p_token) ? publicCard(cards.get(p_token)) : null),
 
   export_card_data: ({ p_token }) => {
     const c = cards.get(p_token);
@@ -84,6 +136,88 @@ const rpc = {
   },
 
   delete_card_data: ({ p_token }) => cards.delete(p_token),
+
+  // ---- H4: caja ----
+  unlock_caja: ({ p_pin }) => {
+    if (caja.lockedUntil > Date.now())
+      return {
+        ok: false,
+        error: "pin_bloqueado",
+        retry_after_seconds: Math.ceil((caja.lockedUntil - Date.now()) / 1000),
+      };
+    if (p_pin !== PIN) {
+      caja.failed += 1;
+      if (caja.failed >= 5) {
+        caja.failed = 0;
+        caja.lockedUntil = Date.now() + 15 * 60 * 1000;
+        return { ok: false, error: "pin_bloqueado", retry_after_seconds: 900 };
+      }
+      return { ok: false, error: "pin_incorrecto", attempts_left: 5 - caja.failed };
+    }
+    caja.failed = 0;
+    const session = randomUUID();
+    caja.sessions.add(session);
+    return { ok: true, session };
+  },
+
+  lock_caja: ({ p_session }) => (caja.sessions.delete(p_session), null),
+
+  find_card: ({ p_session, p_query }) => {
+    const bad = requireSession(p_session);
+    if (bad) return bad;
+    const q = String(p_query ?? "").trim();
+    const token = /([0-9a-f]{24})\/?$/.exec(q)?.[1];
+    const digits = q.replace(/\D/g, "");
+    const found = token
+      ? cards.get(token)
+      : digits.length >= 8
+        ? [...cards.values()].find((c) => c.phone.slice(-8) === digits.slice(-8))
+        : null;
+    return found ? cajaCard(found) : null;
+  },
+
+  add_transaction: ({ p_session, p_card, p_amount_clp }) => {
+    const bad = requireSession(p_session);
+    if (bad) return bad;
+    const c = cardById(p_card);
+    if (!c) return pgError("tarjeta_no_encontrada");
+    if (p_amount_clp != null && p_amount_clp < 0) return pgError("monto_invalido");
+    const remaining = c.lastEarnAt
+      ? Math.ceil((c.lastEarnAt + COOLDOWN_SECONDS * 1000 - Date.now()) / 1000)
+      : 0;
+    if (remaining > 0) return pgError("cooldown", String(remaining));
+    c.balance += 1;
+    c.lastEarnAt = Date.now();
+    tx(c, "earn", 1);
+    return cajaCard(c);
+  },
+
+  redeem_reward: ({ p_session, p_card, p_reward }) => {
+    const bad = requireSession(p_session);
+    if (bad) return bad;
+    const c = cardById(p_card);
+    if (!c) return pgError("tarjeta_no_encontrada");
+    const r = REWARDS.find((x) => x.id === p_reward);
+    if (!r) return pgError("premio_invalido");
+    if (c.balance < r.cost) return pgError("saldo_insuficiente");
+    c.balance -= r.cost;
+    tx(c, "redeem", -r.cost);
+    return cajaCard(c);
+  },
+
+  void_transaction: ({ p_session, p_tx, p_reason }) => {
+    const bad = requireSession(p_session);
+    if (bad) return bad;
+    const c = [...cards.values()].find((x) => x.txs.some((t) => t.id === p_tx));
+    if (!c) return pgError("transaccion_no_encontrada");
+    if (String(p_reason ?? "").trim().length < 3) return pgError("motivo_requerido");
+    const t = c.txs.find((x) => x.id === p_tx);
+    if (c.txs.at(-1).id !== t.id) return pgError("solo_ultima_operacion");
+    c.balance -= t.delta;
+    if (t.kind === "earn") c.lastEarnAt = 0;
+    tx(c, "void", -t.delta);
+    return cajaCard(c);
+  },
 };
 
 const server = createServer((req, res) => {
@@ -97,14 +231,31 @@ const server = createServer((req, res) => {
     const body = raw ? JSON.parse(raw) : {};
     const url = new URL(req.url, "http://localhost");
 
-    // Controles de prueba
+    // ---- Controles de prueba ----
     if (url.pathname === "/__mock/ping") return send(200, { ok: true });
     if (url.pathname === "/__mock/reset") return ((cards = new Map()), send(200, { ok: true }));
+    if (url.pathname === "/__mock/reset-caja")
+      return ((caja = { sessions: new Set(), failed: 0, lockedUntil: 0 }), send(200, { ok: true }));
     if (url.pathname === "/__mock/balance") {
       const c = cards.get(body.token);
       if (c) c.balance = body.balance;
       return send(200, { ok: !!c });
     }
+    if (url.pathname === "/__mock/backdate") {
+      const c = cards.get(body.token);
+      if (c) c.lastEarnAt = 0; // como si hubieran pasado los 30 minutos
+      return send(200, { ok: !!c });
+    }
+
+    // ---- Auth y REST mínimos (panel y caja) ----
+    if (url.pathname === "/auth/v1/user") return send(200, USER);
+    if (url.pathname === "/rest/v1/memberships")
+      return send(200, [
+        {
+          role: "owner",
+          businesses: { id: BUSINESS_ID, name: BUSINESS.name, slug: BUSINESS.slug, plan: "free" },
+        },
+      ]);
 
     const m = /^\/rest\/v1\/rpc\/(\w+)$/.exec(url.pathname);
     if (m && rpc[m[1]]) {

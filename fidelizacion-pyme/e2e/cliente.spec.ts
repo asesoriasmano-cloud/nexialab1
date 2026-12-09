@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { MOCK, randomPhone } from "./helpers";
 
 // Flujo del cliente final contra el Supabase falso (e2e/mock-supabase.mjs).
-const MOCK = `http://127.0.0.1:${process.env.MOCK_SUPABASE_PORT ?? 54331}`;
-const randomPhone = () => `+569${Math.floor(10_000_000 + Math.random() * 89_999_999)}`;
 
 async function enrollAs(page: Page, phone: string, name = "Camila Rojas") {
   await page.goto("/u/cafe-penuelas");
