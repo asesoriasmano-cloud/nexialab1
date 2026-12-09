@@ -1,0 +1,61 @@
+name: fidelizacion-pyme CI
+
+on:
+  push:
+    paths: ["fidelizacion-pyme/**", ".github/workflows/fidelizacion-pyme.yml"]
+  pull_request:
+    paths: ["fidelizacion-pyme/**", ".github/workflows/fidelizacion-pyme.yml"]
+
+defaults:
+  run:
+    working-directory: fidelizacion-pyme
+
+concurrency:
+  group: fidelizacion-pyme-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Lint, tipos, tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: fidelizacion-pyme/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fidelizacion-pyme/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Playwright (humo)
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm e2e
+
+  db:
+    name: Migración inicial (Postgres)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: schema.sql == migración inicial
+        run: node scripts/check-init-migration.mjs
+      - name: Aplicar migraciones y verificar esquema
+        run: scripts/verify-migration.sh

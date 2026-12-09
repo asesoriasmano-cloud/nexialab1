@@ -1,0 +1,1 @@
+-- Datos de desarrollo (supabase db reset). Vacío en H0.

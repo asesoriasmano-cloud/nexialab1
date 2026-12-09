@@ -1,0 +1,9 @@
+node_modules
+.next
+pnpm-lock.yaml
+mockup
+supabase/schema.sql
+supabase/migrations
+src/components/ui
+SPEC.md
+CLAUDE.md

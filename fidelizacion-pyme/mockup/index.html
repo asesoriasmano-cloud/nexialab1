@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PuntoFiel — Maqueta</title>
+<style>
+:root{--brand:#0F766E;--brand-d:#115E59;--bg:#F4F6F5;--ink:#14201E;--mut:#64736F;--line:#E2E8E6;--card:#fff;--warn:#B45309}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:18px;color:var(--brand)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note{font-size:12px;color:var(--mut);margin-left:auto}
+main{padding:24px;max-width:1100px;margin:auto}
+.view{display:none}.view.on{display:block}
+.phone{width:340px;margin:0 auto;background:#fff;border:10px solid #14201E;border-radius:36px;min-height:640px;overflow:hidden;box-shadow:0 20px 40px #0002}
+.ph-top{background:var(--brand);color:#fff;padding:22px 18px 28px}
+.ph-top small{opacity:.8}
+.ph-top h2{font-size:20px;margin-top:2px}
+.ph-body{padding:16px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed #b8c5c1;display:grid;place-items:center;font-size:20px;color:#b8c5c1}
+.stamp.f{background:var(--brand);border:2px solid var(--brand);color:#fff}
+.stamp.g{border:2px solid #D97706;color:#D97706;background:#FEF3C7}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.qr{width:140px;height:140px;margin:14px auto;background:
+ conic-gradient(#14201E 25%,#fff 0 50%,#14201E 0 75%,#fff 0) 0 0/20px 20px;border:8px solid #fff;outline:1px solid var(--line)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;margin-top:10px}
+.btn.sec{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.am{background:#D97706}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-top:6px;font-family:inherit}
+label{font-size:13px;color:var(--mut);display:block;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:#E6F4F1;color:var(--brand-d)}
+.pill.w{background:#FEF3C7;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:28px;margin-top:4px}
+.kpi span{font-size:12px;color:#15803D}
+.panel{margin-top:14px}.panel h3{font-size:15px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14201E;color:#fff;padding:12px 18px;border-radius:12px;display:none;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+h1.t{font-size:20px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <b>PuntoFiel</b>
+  <nav id="nav">
+    <button data-v="alta" class="on">1 · Inscripción cliente</button>
+    <button data-v="tarjeta">2 · Tarjeta cliente</button>
+    <button data-v="caja">3 · Modo caja</button>
+    <button data-v="dash">4 · Dashboard</button>
+    <button data-v="premios">5 · Programa y premios</button>
+    <button data-v="camp">6 · Campañas</button>
+  </nav>
+  <span class="note">Maqueta interactiva · datos de ejemplo · negocio: "Café Peñuelas"</span>
+</header>
+<main>
+
+<!-- 1 ALTA -->
+<section class="view on" id="alta">
+  <h1 class="t">Ruta <code>/u/cafe-penuelas</code> — el cliente escanea el QR del local</h1>
+  <div class="phone">
+    <div class="ph-top"><small>Programa de fidelidad</small><h2>Café Peñuelas</h2><small>Junta 8 cafés y el 9° va por la casa ☕</small></div>
+    <div class="ph-body">
+      <label>Nombre</label><input id="a-nom" placeholder="Ej: Camila Rojas">
+      <label>Celular</label><input id="a-tel" placeholder="+56 9 1234 5678">
+      <label>Cumpleaños (opcional)</label><input type="date">
+      <label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink)"><input type="checkbox" style="width:auto;margin-top:3px" checked> Acepto que Café Peñuelas use mis datos para este programa y me contacte por WhatsApp. Puedo pedir que los borren cuando quiera.</label>
+      <button class="btn" onclick="go('tarjeta');toast('Tarjeta creada ✔')">Crear mi tarjeta</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 TARJETA -->
+<section class="view" id="tarjeta">
+  <h1 class="t">Ruta <code>/t/[token]</code> — PWA del cliente (se actualiza en vivo)</h1>
+  <div class="phone">
+    <div class="ph-top"><small>Hola, Camila 👋</small><h2>Café Peñuelas</h2></div>
+    <div class="ph-body">
+      <b>5 de 8 sellos</b> <span class="pill">Te faltan 3</span>
+      <div class="stamps" id="stamps"></div>
+      <div class="bar"><i style="width:62%"></i></div>
+      <div class="qr" title="QR personal para la caja"></div>
+      <p style="text-align:center;font-size:13px;color:var(--mut)">Muestra este código en caja</p>
+      <div class="row"><span>🎁 Café grande gratis</span><span class="pill">8 sellos</span></div>
+      <div class="row"><span>🍰 Postre del día</span><span class="pill">12 sellos</span></div>
+      <button class="btn sec">Agregar a pantalla de inicio</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CAJA -->
+<section class="view" id="caja">
+  <h1 class="t">Ruta <code>/caja</code> — mobile-first, máximo 3 toques</h1>
+  <div class="cols">
+    <div class="phone">
+      <div class="ph-top"><small>Modo caja · Javiera</small><h2>Buscar cliente</h2></div>
+      <div class="ph-body">
+        <label>Celular o escanear QR</label>
+        <input id="c-q" placeholder="+56 9 …" value="+56 9 8765 4321">
+        <button class="btn sec">📷 Escanear QR</button>
+        <button class="btn" onclick="cajaShow(true)">Buscar</button>
+        <div id="c-res" style="display:none;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px">
+          <b>Camila Rojas</b> <span class="pill">5/8 sellos</span>
+          <div class="bar" style="margin:10px 0"><i style="width:62%"></i></div>
+          <label>Monto de la compra (opcional)</label><input type="number" placeholder="$ 3.500">
+          <button class="btn" onclick="toast('+1 sello · ahora 6/8 ✔')">+1 sello</button>
+          <button class="btn am" disabled style="opacity:.45">Canjear premio (faltan 3)</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="panel"><h3>Reglas visibles al cajero</h3>
+        <div class="row"><span>Cooldown entre sellos</span><span class="pill w">30 min</span></div>
+        <div class="row"><span>PIN de cajero</span><span class="pill">4 dígitos</span></div>
+        <div class="row"><span>Anular última operación</span><span class="pill">requiere motivo</span></div>
+      </div>
+      <div class="panel"><h3>Errores a manejar</h3>
+        <div class="row"><span>⏱ Ya sumó hace 12 min</span><span class="pill w">cooldown</span></div>
+        <div class="row"><span>👤 Cliente no encontrado → inscribir</span><span class="pill">alta rápida</span></div>
+        <div class="row"><span>💸 Saldo insuficiente</span><span class="pill w">bloqueado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DASH -->
+<section class="view" id="dash">
+  <h1 class="t">Ruta <code>/app</code> — Dashboard del dueño</h1>
+  <div class="grid">
+    <div class="kpi"><small>Clientes activos (30d)</small><b>184</b><span>▲ 12% vs mes anterior</span></div>
+    <div class="kpi"><small>Visitas esta semana</small><b>212</b><span>▲ 8%</span></div>
+    <div class="kpi"><small>Tasa de retorno</small><b>46%</b><span>▲ 3 pts</span></div>
+    <div class="kpi"><small>Premios canjeados</small><b>23</b><span>este mes</span></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h3>Visitas por día</h3>
+      <svg viewBox="0 0 300 120" width="100%"><g fill="#0F766E"><rect x="10" y="60" width="28" height="50" rx="4"/><rect x="50" y="45" width="28" height="65" rx="4"/><rect x="90" y="50" width="28" height="60" rx="4"/><rect x="130" y="35" width="28" height="75" rx="4"/><rect x="170" y="15" width="28" height="95" rx="4"/><rect x="210" y="5" width="28" height="105" rx="4"/><rect x="250" y="40" width="28" height="70" rx="4"/></g><g font-size="9" fill="#64736F" text-anchor="middle"><text x="24" y="119">L</text><text x="64" y="119">M</text><text x="104" y="119">M</text><text x="144" y="119">J</text><text x="184" y="119">V</text><text x="224" y="119">S</text><text x="264" y="119">D</text></g></svg>
+    </div>
+    <div class="panel"><h3>Cerca del premio</h3>
+      <div class="row"><span>Camila Rojas</span><span class="pill w">faltan 3</span></div>
+      <div class="row"><span>Diego Pérez</span><span class="pill w">falta 1</span></div>
+      <div class="row"><span>Fernanda Soto</span><span class="pill w">falta 2</span></div>
+      <div class="row"><span>Ver todos →</span><span></span></div>
+    </div>
+  </div>
+  <div class="panel"><h3>Últimas transacciones</h3>
+    <table><tr><th>Cliente</th><th>Tipo</th><th>Detalle</th><th>Staff</th><th>Hora</th></tr>
+    <tr><td>Camila Rojas</td><td>Suma</td><td>+1 sello</td><td>Javiera</td><td>10:42</td></tr>
+    <tr><td>Diego Pérez</td><td>Canje</td><td>Café grande</td><td>Javiera</td><td>10:31</td></tr>
+    <tr><td>Fernanda Soto</td><td>Suma</td><td>+1 sello</td><td>Mateo</td><td>10:12</td></tr></table>
+  </div>
+  <div class="panel" style="background:#FEF3C7;border-color:#FCD34D"><b>Plan Gratis:</b> 41 de 50 clientes usados. <u>Pasar a Pro</u></div>
+</section>
+
+<!-- 5 PROGRAMA -->
+<section class="view" id="premios">
+  <h1 class="t">Rutas <code>/app/programa</code> y <code>/app/premios</code></h1>
+  <div class="cols">
+    <div class="panel"><h3>Tipo de programa</h3>
+      <select id="tipo" onchange="tipoChange()"><option value="s">Sellos</option><option value="p">Puntos</option></select>
+      <div id="f-s"><label>Sellos para el premio</label><input type="number" value="8"><label>Monto mínimo por sello (CLP)</label><input type="number" value="0"></div>
+      <div id="f-p" style="display:none"><label>Puntos por cada $1.000</label><input type="number" value="1"></div>
+      <label>Minutos entre sellos (antifraude)</label><input type="number" value="30">
+      <label>Nombre del programa</label><input value="Club Peñuelas">
+      <label>Color de marca</label><input type="color" value="#0F766E" style="height:44px">
+      <button class="btn" onclick="toast('Programa guardado ✔')">Guardar</button>
+    </div>
+    <div class="panel"><h3>Catálogo de premios</h3>
+      <div class="row"><span>☕ Café grande gratis</span><span class="pill">8</span></div>
+      <div class="row"><span>🍰 Postre del día</span><span class="pill">12</span></div>
+      <div class="row"><span>🥐 Desayuno para 2</span><span class="pill">20</span></div>
+      <button class="btn sec">+ Agregar premio</button>
+      <h3 style="margin-top:18px">QR del local</h3>
+      <div class="qr"></div>
+      <button class="btn sec">Descargar QR para imprimir (PDF)</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CAMPAÑAS -->
+<section class="view" id="camp">
+  <h1 class="t">Ruta <code>/app/campanas</code> — WhatsApp manual (MVP)</h1>
+  <div class="cols">
+    <div class="panel"><h3>1. Segmento</h3>
+      <select><option>Inactivos 30+ días (37)</option><option>Cerca del premio (12)</option><option>Cumpleaños del mes (9)</option><option>Todos (184)</option></select>
+      <h3 style="margin-top:16px">2. Mensaje</h3>
+      <textarea rows="5">Hola {nombre} 👋 hace tiempo que no te vemos en Café Peñuelas. Esta semana tu café viene con un sello doble. ¡Te esperamos!</textarea>
+      <small style="color:var(--mut)">Variables: {nombre} {sellos} {faltan}</small>
+      <button class="btn" onclick="toast('Abriendo WhatsApp con el primer cliente…')">Enviar por WhatsApp (1 de 37)</button>
+    </div>
+    <div class="panel"><h3>Cola de envío</h3>
+      <div class="row"><span>Camila Rojas</span><span class="pill">enviado</span></div>
+      <div class="row"><span>Pedro Núñez</span><span class="pill w">pendiente</span></div>
+      <div class="row"><span>Ana Silva</span><span class="pill w">pendiente</span></div>
+      <p style="font-size:12px;color:var(--mut);margin-top:10px">Fase 2: API oficial de WhatsApp y automatización de cumpleaños.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function cajaShow(){$('#c-res').style.display='block'}
+function tipoChange(){const s=$('#tipo').value==='s';$('#f-s').style.display=s?'block':'none';$('#f-p').style.display=s?'none':'block'}
+$('#stamps').innerHTML=Array.from({length:8},(_,i)=>`<div class="stamp ${i<5?'f':''}">${i<5?'☕':i+1}</div>`).join('')+'<div class="stamp g">🎁</div>';
+</script>
+</body>
+</html>
