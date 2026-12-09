@@ -13,7 +13,11 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next, base));
+    if (!error) {
+      // Convierte en membresías las invitaciones pendientes de este correo. Si falla, el ingreso sigue igual.
+      await supabase.rpc("accept_invitations");
+      return NextResponse.redirect(new URL(next, base));
+    }
   }
   return NextResponse.redirect(new URL("/login?error=enlace", base));
 }

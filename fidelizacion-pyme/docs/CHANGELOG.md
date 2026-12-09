@@ -2,11 +2,13 @@
 
 ## Sin publicar
 
-### H4 — Caja (en curso)
+### H4 — Caja
 
 - Migración `20260105000000_h4_caja.sql`: PIN con bloqueo (5 intentos → 15 min), sesión de caja atada a usuario y negocio (8 h), `find_card`, `add_transaction`, `redeem_reward` y `void_transaction` (anulación como transacción inversa con motivo), transacciones inmutables, invitaciones de staff y protección del último dueño. Tests en `tests/db/h4.sql`.
 - `/caja` (celular): desbloqueo con PIN, búsqueda por celular o QR con la cámara, sumar en 2 toques (monto o sello), cuenta regresiva del antifraude, canjear premios, anular con motivo y, si el cliente no existe, QR de inscripción del local. Mensajes de error en español.
-- Tests: mapeos de error de caja (89 unit en total) y 10 e2e nuevos contra el Supabase falso ampliado (26 e2e en total).
+- Migración `20260106000000_h4_equipo.sql`: `has_pin` (el hash del PIN sigue sin ser legible; solo se sabe si mi PIN existe). Test `tests/db/h4_equipo.sql`.
+- `/app/equipo`: definir o cambiar mi PIN de caja, invitar cajeros por correo, ver equipo e invitaciones pendientes, cancelar invitaciones y quitar cajeros (solo el dueño). `/auth/callback` llama a `accept_invitations()` al iniciar sesión. TODO(decisión): envío del correo de invitación.
+- Tests: mapeos de error de caja y de equipo (96 unit) y 13 e2e nuevos contra el Supabase falso ampliado (29 e2e en total).
 
 ### H3 — Cliente
 

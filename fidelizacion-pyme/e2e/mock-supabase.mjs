@@ -82,7 +82,30 @@ const tx = (c, kind, delta) => {
   return t;
 };
 
+// ---- H4 3/3: equipo ----
+const OWNER_ID = "22222222-2222-4222-8222-222222222222";
+let team = { pin: false, invites: [], staff: [] };
+
 const rpc = {
+  has_pin: () => team.pin,
+  set_pin: ({ p_pin }) => {
+    if (!/^[0-9]{4}$/.test(String(p_pin ?? ""))) return pgError("pin_invalido");
+    team.pin = true;
+    return null;
+  },
+  invite_staff: ({ p_email }) => {
+    const email = String(p_email ?? "")
+      .trim()
+      .toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return pgError("correo_invalido");
+    if (email === "duena@cafe.cl") return pgError("ya_es_miembro");
+    if (team.invites.some((i) => i.email === email)) return pgError("invitacion_pendiente");
+    const inv = { id: randomUUID(), email };
+    team.invites.push(inv);
+    return inv;
+  },
+  accept_invitations: () => 0,
+
   // ---- H3: cliente ----
   get_public_business: ({ p_slug }) =>
     String(p_slug).toLowerCase() === BUSINESS.slug
@@ -247,8 +270,29 @@ const server = createServer((req, res) => {
       return send(200, { ok: !!c });
     }
 
+    if (url.pathname === "/__mock/reset-team")
+      return ((team = { pin: false, invites: [], staff: [] }), send(200, { ok: true }));
+
     // ---- Auth y REST mínimos (panel y caja) ----
     if (url.pathname === "/auth/v1/user") return send(200, USER);
+    if (url.pathname === "/rest/v1/invitations") {
+      if (req.method === "DELETE") {
+        const id = /id=eq\.([\w-]+)/.exec(url.search)?.[1];
+        team.invites = team.invites.filter((i) => i.id !== id);
+        res.writeHead(204);
+        return res.end();
+      }
+      return send(200, team.invites);
+    }
+    if (url.pathname === "/rest/v1/memberships" && req.method === "DELETE") {
+      res.writeHead(204);
+      return res.end();
+    }
+    if (url.pathname === "/rest/v1/memberships" && !url.search.includes("businesses"))
+      return send(200, [
+        { id: randomUUID(), user_id: OWNER_ID, role: "owner", display_name: "Dueña Café" },
+        ...team.staff,
+      ]);
     if (url.pathname === "/rest/v1/memberships")
       return send(200, [
         {

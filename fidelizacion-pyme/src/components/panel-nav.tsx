@@ -8,6 +8,7 @@ const links = [
   { href: "/app", label: "Inicio" },
   { href: "/app/programa", label: "Programa" },
   { href: "/app/premios", label: "Premios y QR" },
+  { href: "/app/equipo", label: "Equipo" },
 ];
 
 export function PanelNav() {
