@@ -82,6 +82,54 @@ const tx = (c, kind, delta) => {
   return t;
 };
 
+// ---- H5: panel ----
+const PROGRAM_ID = "55555555-5555-4555-8555-555555555555";
+const CUSTOMER = {
+  id: "66666666-6666-4666-8666-666666666666",
+  name: "Camila Rojas",
+  phone: "+56987654321",
+  birthday: "1990-05-10",
+  consent_at: "2026-01-02T15:00:00Z",
+  created_at: "2026-01-02T15:00:00Z",
+  cards: [
+    {
+      id: "77777777-7777-4777-8777-777777777777",
+      balance: 3,
+      lifetime: 9,
+      programs: { name: "Club", type: "stamps" },
+      last_earn_at: null,
+    },
+  ],
+};
+const CUSTOMER_TXS = [
+  {
+    id: "88888888-8888-4888-8888-888888888881",
+    kind: "redeem",
+    delta: -5,
+    amount_clp: null,
+    reason: null,
+    created_at: "2026-02-03T15:00:00Z",
+    cards: {
+      customer_id: CUSTOMER.id,
+      customers: { name: CUSTOMER.name },
+      programs: { type: "stamps" },
+    },
+  },
+  {
+    id: "88888888-8888-4888-8888-888888888882",
+    kind: "earn",
+    delta: 1,
+    amount_clp: 4500,
+    reason: null,
+    created_at: "2026-02-02T15:00:00Z",
+    cards: {
+      customer_id: CUSTOMER.id,
+      customers: { name: CUSTOMER.name },
+      programs: { type: "stamps" },
+    },
+  },
+];
+
 // ---- H4 3/3: equipo ----
 const OWNER_ID = "22222222-2222-4222-8222-222222222222";
 let team = { pin: false, invites: [], staff: [] };
@@ -105,6 +153,15 @@ const rpc = {
     return inv;
   },
   accept_invitations: () => 0,
+  dashboard_kpis: () => ({
+    customers: 40,
+    active_30d: 12,
+    visits_per_week: 7.5,
+    return_rate: 55,
+    redeemed_30d: 3,
+    near_reward: 4,
+    avg_ticket_clp: null,
+  }),
 
   // ---- H3: cliente ----
   get_public_business: ({ p_slug }) =>
@@ -275,9 +332,43 @@ const server = createServer((req, res) => {
 
     // ---- Auth y REST mínimos (panel y caja) ----
     if (url.pathname === "/auth/v1/user") return send(200, USER);
+    if (url.pathname === "/rest/v1/customers" && req.method === "DELETE") {
+      // Sin estado: los proyectos mobile y desktop comparten este servidor y corren en paralelo.
+      return send(200, [{ id: CUSTOMER.id }]);
+    }
+    if (url.pathname === "/rest/v1/customers") {
+      const q = decodeURIComponent(url.search);
+      const id = /(?:^|[?&])id=eq\.([\w-]+)/.exec(q)?.[1];
+      let list = [CUSTOMER];
+      if (id) list = list.filter((c) => c.id === id);
+      const term = /name\.ilike\.%([^%,]*)%/.exec(q)?.[1];
+      if (term) list = list.filter((c) => c.name.toLowerCase().includes(term.toLowerCase()));
+      return send(200, list);
+    }
+    if (url.pathname === "/rest/v1/transactions") return send(200, CUSTOMER_TXS);
+    if (url.pathname === "/rest/v1/programs")
+      return send(200, [
+        {
+          id: PROGRAM_ID,
+          business_id: BUSINESS_ID,
+          type: "stamps",
+          name: "Club",
+          stamps_goal: 8,
+          min_amount_per_stamp: 0,
+          points_per_1000: null,
+          cooldown_minutes: 30,
+          points_expire_months: null,
+          active: true,
+        },
+      ]);
+    if (url.pathname === "/rest/v1/rewards")
+      return send(
+        200,
+        REWARDS.map((r) => ({ ...r, program_id: PROGRAM_ID, active: true })),
+      );
     if (url.pathname === "/rest/v1/invitations") {
       if (req.method === "DELETE") {
-        const id = /id=eq\.([\w-]+)/.exec(url.search)?.[1];
+        const id = /(?:^|[?&])id=eq\.([\w-]+)/.exec(url.search)?.[1];
         team.invites = team.invites.filter((i) => i.id !== id);
         res.writeHead(204);
         return res.end();

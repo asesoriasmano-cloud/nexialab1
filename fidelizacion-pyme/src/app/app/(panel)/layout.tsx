@@ -22,7 +22,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </Button>
         </form>
       </header>
-      <PanelNav />
+      <PanelNav isOwner={business.role === "owner"} />
       {children}
     </div>
   );

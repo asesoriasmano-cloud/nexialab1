@@ -5,6 +5,10 @@
 ### H5 — Panel (en curso)
 
 - Migración `20260107000000_h5_panel.sql`: `dashboard_kpis` (clientes activos 30 d, visitas por semana, tasa de retorno, canjes, cerca del premio, ticket promedio) y `campaign_segment` (inactivos 30 d, cerca del premio, cumpleaños del mes en hora de Santiago, todos). Solo el dueño; las operaciones anuladas no cuentan. Test `tests/db/h5.sql`.
+- `/app`: dashboard con los KPIs de SPEC §11 (el ticket promedio solo en modo puntos); el staff ve un acceso a la caja y a Equipo en vez de métricas.
+- `/app/clientes`: lista con buscador por nombre o celular (términos saneados contra inyección de filtros); `/app/clientes/[id]`: ficha, historial, descarga de sus datos en JSON y borrado con confirmación (derechos de acceso y supresión, solo dueño).
+- `/app/transacciones`: últimas 100 operaciones con enlace a la ficha. La navegación oculta las secciones de dueño al staff.
+- Tests: helpers del panel (103 unit en total) y 6 e2e nuevos (35 e2e en total).
 
 ### H4 — Caja
 
