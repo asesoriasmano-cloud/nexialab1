@@ -25,7 +25,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 - [x] **H1 Auth y negocio**: registro (magic link + Google), crear negocio, memberships, RLS con tests.
   - [x] 1/2 Base de datos: `create_business`, RLS por rol, `search_path` fijo, permisos de funciones, tests `tests/db/rls.sql` (migración `20260102000000_h1_auth_negocio.sql`).
   - [x] 2/2 App: clientes Supabase con refresco de sesión (middleware), `/login`, `/registro`, `/auth/callback`, guardia de `/app`, formulario "crear negocio" (Zod + server action → `create_business`), tests Vitest de validación y e2e de las pantallas.
-- [ ] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
+- [x] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
 - [ ] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
 - [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
 - [ ] **H5 Panel**: KPIs, clientes, transacciones, campañas WhatsApp manual (`wa.me`).
@@ -49,6 +49,8 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
 
 - Probar `pnpm db:start` + `pnpm db:migrate` en una máquina con Docker (el entorno cloud no tiene Docker).
+- Probar a mano el flujo real de H2 con Supabase local: crear programa (sellos y puntos), editar marca, agregar/editar/eliminar premios, descargar el QR y escanearlo. Solo se verificó la base de datos (`tests/db/h2.sql`), las validaciones y que las rutas compilan y están protegidas.
+- Decisión: subir el logo a Supabase Storage (hoy se pega un enlace https) y PDF imprimible del QR (hoy SVG). Marcados `TODO(decisión)` en el código.
 - Probar a mano el flujo real de H1 con Supabase local: magic link (correo en Inbucket `http://127.0.0.1:54324`) → `/app/nuevo` → crear negocio → `/app`. Solo se verificaron las pantallas y guardias con Supabase ficticio.
 - Crear el proyecto en Supabase (nube) y en Vercel, y cargar las variables de entorno. Nunca poner `service_role` en el cliente ni en el repo.
 - Configurar el proveedor de Google en Supabase Auth.

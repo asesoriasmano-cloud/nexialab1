@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+### H2 — Programa y premios
+
+- Migración `20260103000000_h2_programa_premios.sql`: validez de la configuración (sellos requieren meta, puntos requieren puntos por mil), un programa activo por negocio, tipo bloqueado cuando ya hay tarjetas, premios que no pueden colgar del programa de otro negocio, color y logo validados.
+- `/app/programa`: programa de sellos o puntos (meta, monto mínimo, puntos por $1.000, vencimiento, minutos antifraude) y marca (nombre, color, logo por enlace https).
+- `/app/premios`: catálogo CRUD (un premio ya canjeado se desactiva en vez de borrarse) y QR del local hacia `/u/[slug]` descargable en SVG.
+- Panel con navegación y checklist de puesta en marcha.
+- `tests/db/h2.sql` y 16 tests nuevos de validación (45 en total).
+
 ### H1 — Auth y negocio
 
 - Migración `20260102000000_h1_auth_negocio.sql`: RPC `create_business` (negocio + membresía de dueño), políticas RLS por rol (miembros leen, solo el dueño escribe configuración, tablas operativas solo vía RPC), `search_path` fijo y permisos explícitos en las funciones.
