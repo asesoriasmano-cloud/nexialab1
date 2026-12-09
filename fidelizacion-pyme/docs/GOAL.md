@@ -1,0 +1,57 @@
+# GOAL — Terminar el MVP de PuntoFiel (H1 → H6)
+
+**Objetivo:** dejar el MVP de `SPEC.md` funcionando de punta a punta y verificado: un negocio nuevo se registra, configura su programa de sellos o puntos, publica su QR, inscribe clientes, suma y canjea desde `/caja`, ve su panel y envía campañas manuales por WhatsApp, con límites por plan.
+
+**Estado de partida:** H0 terminado (commit `089531b`). Todo lo demás está pendiente.
+
+## Cómo se da por terminado
+El goal está cumplido cuando **todo** esto es verdadero:
+
+1. Los hitos H1–H6 de `SPEC.md` §10 están marcados `[x]` abajo, cada uno con su commit.
+2. `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e` pasan.
+3. `pnpm db:verify` pasa contra un Postgres limpio con todas las migraciones aplicadas.
+4. Criterios de aceptación de `SPEC.md` §12:
+   - [ ] Un negocio nuevo configura programa y publica su QR en < 10 min (medido con un e2e que cuente los pasos).
+   - [ ] Sumar un sello toma ≤ 3 toques desde `/caja` (e2e).
+   - [ ] RLS impide que un negocio lea datos de otro (test automatizado, H1).
+   - [ ] `/t/[token]` es instalable como PWA y tiene Lighthouse móvil ≥ 90.
+   - [ ] La tarjeta carga < 2 s en 4G simulado.
+5. `docs/CHANGELOG.md` describe cada hito.
+
+## Hitos (un hito = un commit)
+- [x] **H0 Setup**: Next + Tailwind + shadcn, Supabase local, CI, migración inicial.
+- [ ] **H1 Auth y negocio**: registro (magic link + Google), crear negocio, memberships, RLS con tests.
+- [ ] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
+- [ ] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
+- [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
+- [ ] **H5 Panel**: KPIs, clientes, transacciones, campañas WhatsApp manual (`wa.me`).
+- [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
+
+## Deuda del esquema inicial (resolver con migraciones nuevas, nunca editando `20260101000000_init.sql`)
+- [ ] `redeem_reward`: rechazar premio inexistente o inactivo (hoy pasa las validaciones con `r` nulo). → H4
+- [ ] `add_transaction`: validar que la tarjeta exista y verificar el PIN del cajero. → H4
+- [ ] Fijar `search_path` en todas las funciones `security definer`. → H1
+- [ ] Separar políticas por rol: el staff no debe poder modificar `memberships`. → H1
+- [ ] Política o RPC para crear un negocio y su primera membership (`businesses` no tiene insert). → H1
+- [ ] Reglas faltantes del SPEC §7: anulación como transacción inversa con motivo, transacciones inmutables, expiración de puntos opcional. → H4
+
+## Decisiones abiertas (no bloquean; dejar `TODO(decisión)` y seguir)
+- [ ] Nombre comercial definitivo y dominio. (Dueño)
+- [ ] Pasarela de cobro de planes: Flow, Mercado Pago o Webpay. (Dueño)
+- [ ] Plan Gratis permanente o solo prueba. (Dueño) — mientras tanto, implementar los límites como configuración, no como constantes dispersas.
+
+## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
+- Probar `pnpm db:start` + `pnpm db:migrate` en una máquina con Docker (el entorno cloud no tiene Docker).
+- Crear el proyecto en Supabase (nube) y en Vercel, y cargar las variables de entorno. Nunca poner `service_role` en el cliente ni en el repo.
+- Configurar el proveedor de Google en Supabase Auth.
+- Decidir las tres decisiones abiertas de arriba.
+- Revisar la copia de la landing y la política de privacidad antes de vender (Ley 19.628 y 21.719).
+
+## Reglas del loop
+- Una iteración = un paso chico y verificable dentro del primer hito pendiente. No saltar hitos.
+- Antes de cerrar un hito: correr toda la batería del punto 2, actualizar `docs/CHANGELOG.md`, marcar `[x]` aquí y hacer commit en `claude/gallant-ramanujan-xo5kk3`.
+- Respetar `CLAUDE.md`: español de Chile, CLP sin decimales, teléfonos `+56 9 XXXX XXXX`, multi-tenant con RLS, lógica de sellos/puntos en RPC SQL, nada de `service_role` en el cliente, nada fuera de la fase en curso.
+- No editar `SPEC.md`, `CLAUDE.md`, `supabase/schema.sql` ni la migración inicial.
+- No crear pull requests ni hacer push a otra rama.
+- Si algo bloquea (falta una credencial, una decisión o Docker), anotarlo en "Pendientes que requieren a una persona", seguir con lo que sí se puede y no insistir.
+- Cuando todos los criterios del punto 1–5 estén cumplidos, o solo queden bloqueos humanos, terminar el loop con `stop` y dejar un resumen claro.
