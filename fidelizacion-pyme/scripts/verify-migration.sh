@@ -14,3 +14,4 @@ for f in supabase/migrations/*.sql; do
   psql -f "$f"
 done
 psql -f tests/db/smoke.sql
+psql -f tests/db/rls.sql

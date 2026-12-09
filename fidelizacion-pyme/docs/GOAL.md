@@ -21,6 +21,8 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Hitos (un hito = un commit)
 - [x] **H0 Setup**: Next + Tailwind + shadcn, Supabase local, CI, migración inicial.
 - [ ] **H1 Auth y negocio**: registro (magic link + Google), crear negocio, memberships, RLS con tests.
+  - [x] 1/2 Base de datos: `create_business`, RLS por rol, `search_path` fijo, permisos de funciones, tests `tests/db/rls.sql` (migración `20260102000000_h1_auth_negocio.sql`).
+  - [ ] 2/2 App: clientes Supabase con refresco de sesión (middleware), `/login`, `/registro`, `/auth/callback`, guardia de `/app`, formulario "crear negocio" (Zod + server action → `create_business`), tests Vitest de validación y e2e de las pantallas.
 - [ ] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
 - [ ] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
 - [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
@@ -30,9 +32,9 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Deuda del esquema inicial (resolver con migraciones nuevas, nunca editando `20260101000000_init.sql`)
 - [ ] `redeem_reward`: rechazar premio inexistente o inactivo (hoy pasa las validaciones con `r` nulo). → H4
 - [ ] `add_transaction`: validar que la tarjeta exista y verificar el PIN del cajero. → H4
-- [ ] Fijar `search_path` en todas las funciones `security definer`. → H1
-- [ ] Separar políticas por rol: el staff no debe poder modificar `memberships`. → H1
-- [ ] Política o RPC para crear un negocio y su primera membership (`businesses` no tiene insert). → H1
+- [x] Fijar `search_path` en todas las funciones `security definer`. → H1
+- [x] Separar políticas por rol: el staff no debe poder modificar `memberships`. → H1
+- [x] Política o RPC para crear un negocio y su primera membership (`businesses` no tiene insert). → H1
 - [ ] Reglas faltantes del SPEC §7: anulación como transacción inversa con motivo, transacciones inmutables, expiración de puntos opcional. → H4
 
 ## Decisiones abiertas (no bloquean; dejar `TODO(decisión)` y seguir)
@@ -46,6 +48,11 @@ El goal está cumplido cuando **todo** esto es verdadero:
 - Configurar el proveedor de Google en Supabase Auth.
 - Decidir las tres decisiones abiertas de arriba.
 - Revisar la copia de la landing y la política de privacidad antes de vender (Ley 19.628 y 21.719).
+
+## Notas de entorno para el loop
+- Sin Docker: probar SQL con un Postgres local propio. Crear el cluster **fuera de `/tmp/claude-0`** (el harness le quita permisos y el servidor se cae), por ejemplo con `su postgres -c "initdb -D /var/lib/postgresql/h1data -A trust"` y `pg_ctl ... -o '-p 54399 -k /tmp'`; luego `DATABASE_URL="postgresql://postgres@/<db>?host=/tmp&port=54399" scripts/verify-migration.sh` sobre una base vacía.
+- Para probar Playwright con el Chromium preinstalado: `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium CI=1 pnpm e2e`.
+- No ejecutar `prettier --write .` sin `.prettierignore` (reformatea `SPEC.md` y `CLAUDE.md`).
 
 ## Reglas del loop
 - Una iteración = un paso chico y verificable dentro del primer hito pendiente. No saltar hitos.
