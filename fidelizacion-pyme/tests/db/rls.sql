@@ -127,9 +127,9 @@ begin
   if (select count(*) from customers) <> 0 then raise exception 'anon no debe leer customers'; end if;
   begin perform create_business('Anon', 'anon-biz'); raise exception 'anon no debe crear negocios';
   exception when insufficient_privilege then null; end;
-  begin perform add_transaction(gen_random_uuid(), 1000); raise exception 'anon no debe sumar';
+  begin perform add_transaction(gen_random_uuid(), gen_random_uuid(), 1000); raise exception 'anon no debe sumar';
   exception when insufficient_privilege then null; end;
-  begin perform redeem_reward(gen_random_uuid(), gen_random_uuid()); raise exception 'anon no debe canjear';
+  begin perform redeem_reward(gen_random_uuid(), gen_random_uuid(), gen_random_uuid()); raise exception 'anon no debe canjear';
   exception when insufficient_privilege then null; end;
   -- get_card sí es público: con un token inexistente responde vacío, sin error.
   if get_card('token-inexistente') is not null then raise exception 'get_card debería devolver null'; end if;
