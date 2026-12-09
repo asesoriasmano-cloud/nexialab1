@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+### H3 — Cliente
+
+- Migración `20260104000000_h3_cliente.sql`: RPC públicas `get_public_business`, `enroll_customer` (exige consentimiento; un celular ya inscrito no entrega la tarjeta existente), `get_card` (sin ids internos), `export_card_data` y `delete_card_data` (derechos de acceso y supresión). Restricciones de formato en `customers`.
+- `/u/[slug]`: inscripción con nombre, celular `+56 9`, cumpleaños opcional y consentimiento sin marcar de antemano; recuerda la tarjeta en el celular.
+- `/t/[token]`: tarjeta con sellos o puntos, QR personal, premios, actualización automática (sondeo cada 10 s y al volver a la app), «Agregar a pantalla de inicio», descargar y borrar mis datos.
+- PWA: manifest por tarjeta con el color del negocio, service worker para ver la última tarjeta sin señal, `Referrer-Policy: no-referrer` en `/t/*`.
+- `/privacidad` (borrador) y página 404 en español.
+- Tests: `tests/db/h3.sql`, helpers de tarjeta y validación (62 unit) y e2e del flujo completo contra un Supabase falso (16 e2e).
+
 ### H2 — Programa y premios
 
 - Migración `20260103000000_h2_programa_premios.sql`: validez de la configuración (sellos requieren meta, puntos requieren puntos por mil), un programa activo por negocio, tipo bloqueado cuando ya hay tarjetas, premios que no pueden colgar del programa de otro negocio, color y logo validados.

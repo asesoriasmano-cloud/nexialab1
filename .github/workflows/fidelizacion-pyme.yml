@@ -19,8 +19,8 @@ jobs:
     name: Lint, tipos, tests y build
     runs-on: ubuntu-latest
     env:
-      # Ficticias: se inyectan en el build; las pantallas probadas no llaman a Supabase.
-      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      # Ficticias: se inyectan en el build y apuntan al servidor falso de e2e (e2e/mock-supabase.mjs).
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54331 # servidor falso de e2e
       NEXT_PUBLIC_SUPABASE_ANON_KEY: anon-key-de-prueba
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     steps:

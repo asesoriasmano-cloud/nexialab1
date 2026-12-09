@@ -26,7 +26,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
   - [x] 1/2 Base de datos: `create_business`, RLS por rol, `search_path` fijo, permisos de funciones, tests `tests/db/rls.sql` (migración `20260102000000_h1_auth_negocio.sql`).
   - [x] 2/2 App: clientes Supabase con refresco de sesión (middleware), `/login`, `/registro`, `/auth/callback`, guardia de `/app`, formulario "crear negocio" (Zod + server action → `create_business`), tests Vitest de validación y e2e de las pantallas.
 - [x] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
-- [ ] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
+- [x] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
 - [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
 - [ ] **H5 Panel**: KPIs, clientes, transacciones, campañas WhatsApp manual (`wa.me`).
 - [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
@@ -49,6 +49,9 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
 
 - Probar `pnpm db:start` + `pnpm db:migrate` en una máquina con Docker (el entorno cloud no tiene Docker).
+- Probar en un celular real la tarjeta de H3: instalar la PWA (Android y iPhone), abrir sin señal (service worker) y ver la actualización tras sumar un sello. Medir Lighthouse móvil y carga en 4G de `/t/[token]` en H6 (criterios §12 aún sin medir). Las pantallas del cliente se probaron con un Supabase falso (`e2e/mock-supabase.mjs`).
+- Decisiones de H3: recuperar una tarjeta perdida (un celular ya inscrito no devuelve su token, a propósito); sondeo cada 10 s vs Supabase Realtime; ícono de la PWA por negocio; revisión legal del texto de `/privacidad` (es un borrador).
+- Datos del cliente en el panel del dueño (exportar/borrar desde la ficha `/app/clientes/[id]`) se hace en H5; la RLS ya permite al dueño borrar.
 - Probar a mano el flujo real de H2 con Supabase local: crear programa (sellos y puntos), editar marca, agregar/editar/eliminar premios, descargar el QR y escanearlo. Solo se verificó la base de datos (`tests/db/h2.sql`), las validaciones y que las rutas compilan y están protegidas.
 - Decisión: subir el logo a Supabase Storage (hoy se pega un enlace https) y PDF imprimible del QR (hoy SVG). Marcados `TODO(decisión)` en el código.
 - Probar a mano el flujo real de H1 con Supabase local: magic link (correo en Inbucket `http://127.0.0.1:54324`) → `/app/nuevo` → crear negocio → `/app`. Solo se verificaron las pantallas y guardias con Supabase ficticio.
@@ -60,6 +63,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Notas de entorno para el loop
 
 - Sin Docker: probar SQL con un Postgres local propio. Crear el cluster **fuera de `/tmp/claude-0`** (el harness le quita permisos y el servidor se cae), por ejemplo con `su postgres -c "initdb -D /var/lib/postgresql/h1data -A trust"` y `pg_ctl ... -o '-p 54399 -k /tmp'`; luego `DATABASE_URL="postgresql://postgres@/<db>?host=/tmp&port=54399" scripts/verify-migration.sh` sobre una base vacía.
+- El e2e usa un Supabase falso en el puerto 54331 (`e2e/mock-supabase.mjs`); al construir (`pnpm build`) exporta `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54331`, `NEXT_PUBLIC_SUPABASE_ANON_KEY=anon-key-de-prueba` y `NEXT_PUBLIC_SITE_URL=http://localhost:3000`. Si cambias una RPC, actualiza el mock.
 - Para probar Playwright con el Chromium preinstalado: `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium CI=1 pnpm e2e`.
 - Tras cada `pnpm dlx shadcn@latest add ...`: reemplazar `from "cn"` por `from "@/lib/utils"` en `src/components/ui/*` y quitar el paquete `cn` (`pnpm remove cn`); el generador lo vuelve a agregar.
 - No ejecutar `prettier --write .` sin `.prettierignore` (reformatea `SPEC.md` y `CLAUDE.md`).
