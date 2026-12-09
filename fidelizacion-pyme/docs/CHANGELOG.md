@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+### H1 — Auth y negocio
+
+- Migración `20260102000000_h1_auth_negocio.sql`: RPC `create_business` (negocio + membresía de dueño), políticas RLS por rol (miembros leen, solo el dueño escribe configuración, tablas operativas solo vía RPC), `search_path` fijo y permisos explícitos en las funciones.
+- `tests/db/rls.sql`: aislamiento entre negocios, límites del staff y acceso anónimo; corre en CI con `scripts/verify-migration.sh`.
+- Ingreso sin contraseña: `/login` y `/registro` (enlace mágico + Google), `/auth/callback`, middleware que refresca la sesión y protege `/app`, `?next=` validado contra open-redirect.
+- `/app/nuevo` crea el negocio (Zod + server action → RPC, enlace `/u/[slug]` sugerido desde el nombre); `/app` es un panel provisional (el dashboard es H5).
+- Vitest: validaciones y `slugify` (29 tests). Playwright: pantallas de acceso y guardia de `/app`.
+
 ### H0 — Setup
 
 - Proyecto Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui (color de marca `#0F766E`).

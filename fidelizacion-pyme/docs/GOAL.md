@@ -22,9 +22,9 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Hitos (un hito = un commit)
 
 - [x] **H0 Setup**: Next + Tailwind + shadcn, Supabase local, CI, migración inicial.
-- [ ] **H1 Auth y negocio**: registro (magic link + Google), crear negocio, memberships, RLS con tests.
+- [x] **H1 Auth y negocio**: registro (magic link + Google), crear negocio, memberships, RLS con tests.
   - [x] 1/2 Base de datos: `create_business`, RLS por rol, `search_path` fijo, permisos de funciones, tests `tests/db/rls.sql` (migración `20260102000000_h1_auth_negocio.sql`).
-  - [ ] 2/2 App: clientes Supabase con refresco de sesión (middleware), `/login`, `/registro`, `/auth/callback`, guardia de `/app`, formulario "crear negocio" (Zod + server action → `create_business`), tests Vitest de validación y e2e de las pantallas.
+  - [x] 2/2 App: clientes Supabase con refresco de sesión (middleware), `/login`, `/registro`, `/auth/callback`, guardia de `/app`, formulario "crear negocio" (Zod + server action → `create_business`), tests Vitest de validación y e2e de las pantallas.
 - [ ] **H2 Programa y premios**: CRUD de programa (sellos/puntos), premios, branding.
 - [ ] **H3 Cliente**: inscripción pública `/u/[slug]`, tarjeta PWA `/t/[token]` con QR, consentimiento, exportar y borrar datos de un cliente.
 - [ ] **H4 Caja**: búsqueda por teléfono o QR, sumar, canjear, PIN, antifraude, RPCs con tests Vitest.
@@ -49,6 +49,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 ## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
 
 - Probar `pnpm db:start` + `pnpm db:migrate` en una máquina con Docker (el entorno cloud no tiene Docker).
+- Probar a mano el flujo real de H1 con Supabase local: magic link (correo en Inbucket `http://127.0.0.1:54324`) → `/app/nuevo` → crear negocio → `/app`. Solo se verificaron las pantallas y guardias con Supabase ficticio.
 - Crear el proyecto en Supabase (nube) y en Vercel, y cargar las variables de entorno. Nunca poner `service_role` en el cliente ni en el repo.
 - Configurar el proveedor de Google en Supabase Auth.
 - Decidir las tres decisiones abiertas de arriba.
@@ -58,6 +59,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 
 - Sin Docker: probar SQL con un Postgres local propio. Crear el cluster **fuera de `/tmp/claude-0`** (el harness le quita permisos y el servidor se cae), por ejemplo con `su postgres -c "initdb -D /var/lib/postgresql/h1data -A trust"` y `pg_ctl ... -o '-p 54399 -k /tmp'`; luego `DATABASE_URL="postgresql://postgres@/<db>?host=/tmp&port=54399" scripts/verify-migration.sh` sobre una base vacía.
 - Para probar Playwright con el Chromium preinstalado: `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium CI=1 pnpm e2e`.
+- Tras cada `pnpm dlx shadcn@latest add ...`: reemplazar `from "cn"` por `from "@/lib/utils"` en `src/components/ui/*` y quitar el paquete `cn` (`pnpm remove cn`); el generador lo vuelve a agregar.
 - No ejecutar `prettier --write .` sin `.prettierignore` (reformatea `SPEC.md` y `CLAUDE.md`).
 
 ## Reglas del loop

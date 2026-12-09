@@ -1,0 +1,30 @@
+import { expect, test } from "@playwright/test";
+
+// Sin Supabase real: solo pantallas y guardias. El flujo con sesión llega en e2e de H6.
+test("/login muestra el acceso por correo y Google", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Ingresa a PuntoFiel" })).toBeVisible();
+  await expect(page.getByLabel("Correo")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Enviarme un enlace de acceso" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continuar con Google" })).toBeVisible();
+});
+
+test("/registro muestra el alta del dueño", async ({ page }) => {
+  await page.goto("/registro");
+  await expect(
+    page.getByRole("heading", { name: "Crea tu programa de fidelización" }),
+  ).toBeVisible();
+});
+
+test("/app sin sesión redirige a /login conservando el destino", async ({ page }) => {
+  await page.goto("/app/premios");
+  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fpremios/);
+});
+
+test("un correo inválido muestra error en español", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Correo").fill("no-es-correo");
+  await page.getByLabel("Correo").evaluate((el: HTMLInputElement) => (el.form!.noValidate = true));
+  await page.getByRole("button", { name: "Enviarme un enlace de acceso" }).click();
+  await expect(page.getByText("Ingresa un correo válido.")).toBeVisible();
+});
