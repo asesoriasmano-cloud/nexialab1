@@ -19,3 +19,4 @@ psql -f tests/db/h2.sql
 psql -f tests/db/h3.sql
 psql -f tests/db/h4.sql
 psql -f tests/db/h4_equipo.sql
+psql -f tests/db/h5.sql

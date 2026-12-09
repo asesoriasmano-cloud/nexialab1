@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+### H5 — Panel (en curso)
+
+- Migración `20260107000000_h5_panel.sql`: `dashboard_kpis` (clientes activos 30 d, visitas por semana, tasa de retorno, canjes, cerca del premio, ticket promedio) y `campaign_segment` (inactivos 30 d, cerca del premio, cumpleaños del mes en hora de Santiago, todos). Solo el dueño; las operaciones anuladas no cuentan. Test `tests/db/h5.sql`.
+
 ### H4 — Caja
 
 - Migración `20260105000000_h4_caja.sql`: PIN con bloqueo (5 intentos → 15 min), sesión de caja atada a usuario y negocio (8 h), `find_card`, `add_transaction`, `redeem_reward` y `void_transaction` (anulación como transacción inversa con motivo), transacciones inmutables, invitaciones de staff y protección del último dueño. Tests en `tests/db/h4.sql`.

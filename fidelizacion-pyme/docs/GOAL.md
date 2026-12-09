@@ -32,6 +32,9 @@ El goal está cumplido cuando **todo** esto es verdadero:
   - [x] 2/3 `/caja` mobile: desbloqueo con PIN, buscar (celular o QR por cámara), sumar con monto, canjear, anular con motivo, errores en español (cooldown, no encontrado → mostrar QR de inscripción, saldo insuficiente); tests Vitest de los mapeos de error y e2e con el Supabase falso ampliado.
   - [x] 3/3 `/app/equipo`: definir mi PIN, invitar staff por correo, ver equipo; `accept_invitations()` en `/auth/callback`.
 - [ ] **H5 Panel**: KPIs, clientes, transacciones, campañas WhatsApp manual (`wa.me`).
+  - [x] 1/3 Base de datos: `dashboard_kpis` y `campaign_segment` (solo dueño, sin contar operaciones anuladas; migración `20260107000000_h5_panel.sql`, tests `tests/db/h5.sql`).
+  - [ ] 2/3 Dashboard `/app` con los KPIs de SPEC §11 + `/app/clientes` (búsqueda, ficha con historial, exportar y borrar datos del cliente) + lista de transacciones.
+  - [ ] 3/3 `/app/campanas`: segmentos, mensaje con nombre, enlaces `wa.me` uno a uno, historial en `campaigns`.
 - [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
 
 ## Deuda del esquema inicial (resolver con migraciones nuevas, nunca editando `20260101000000_init.sql`)
