@@ -29,6 +29,7 @@ describe("teamErrorMessage", () => {
     expect(teamErrorMessage("ya_es_miembro")).toMatch(/ya es parte/);
     expect(teamErrorMessage("invitacion_pendiente")).toMatch(/pendiente/);
     expect(teamErrorMessage("forbidden")).toMatch(/dueño/);
+    expect(teamErrorMessage("limite_equipo")).toMatch(/máximo de personas/);
   });
   it("tiene mensaje genérico", () => {
     expect(teamErrorMessage("boom")).toMatch(/Inténtalo/);

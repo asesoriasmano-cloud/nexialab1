@@ -68,20 +68,23 @@ test("la tarjeta se actualiza sola cuando la caja suma sellos", async ({ page, r
   await expect(page.getByText("0 sellos")).toBeVisible();
 
   await request.post(`${MOCK}/__mock/balance`, { data: { token, balance: 5 } });
-  // Simula volver a la app (el sondeo cada 10 s también la refrescaría).
-  await page.evaluate(() =>
-    document.dispatchEvent(new Event("visibilitychange", { bubbles: true })),
-  );
+  // Simula volver a la app (el sondeo cada 10 s también la refrescaría). Se repite el evento porque
+  // el primero puede llegar antes de que React termine de hidratar y registrar el oyente.
+  const refocus = () =>
+    page.evaluate(() => document.dispatchEvent(new Event("visibilitychange", { bubbles: true })));
+  await expect(async () => {
+    await refocus();
+    await expect(page.getByText("5 sellos")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
 
-  await expect(page.getByText("5 sellos")).toBeVisible();
   await expect(page.getByText("Te faltan 3", { exact: true })).toBeVisible();
   await expect(page.getByRole("list", { name: "5 de 8 sellos" })).toBeVisible();
 
   await request.post(`${MOCK}/__mock/balance`, { data: { token, balance: 8 } });
-  await page.evaluate(() =>
-    document.dispatchEvent(new Event("visibilitychange", { bubbles: true })),
-  );
-  await expect(page.getByText("¡Premio listo!")).toBeVisible();
+  await expect(async () => {
+    await refocus();
+    await expect(page.getByText("¡Premio listo!")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
   await expect(page.getByText("¡Canjéalo en caja!")).toBeVisible();
 });
 

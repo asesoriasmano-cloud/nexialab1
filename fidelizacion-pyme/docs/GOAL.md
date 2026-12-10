@@ -36,6 +36,9 @@ El goal está cumplido cuando **todo** esto es verdadero:
   - [x] 2/3 Dashboard `/app` con los KPIs de SPEC §11 + `/app/clientes` (búsqueda, ficha con historial, exportar y borrar datos del cliente) + lista de transacciones.
   - [x] 3/3 `/app/campanas`: segmentos, mensaje con nombre, enlaces `wa.me` uno a uno, historial en `campaigns`.
 - [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
+  - [x] 1/3 Límites por plan en el servidor (clientes 50/1.000/5.000, equipo 1/5/15, campañas solo Pro y Plus; tabla `plan_limits`, `plan_usage`, aviso de upgrade en el panel) y el dueño ya no puede editar su propio plan (migración `20260108000000_h6_planes.sql`, tests `tests/db/h6.sql`).
+  - [ ] 2/3 Landing `/` (propuesta, cómo funciona, planes, enlaces a registro y privacidad).
+  - [ ] 3/3 e2e caja→cliente completo, medición Lighthouse (`/t/[token]`), configuración de deploy en Vercel y README de puesta en marcha.
 
 ## Deuda del esquema inicial (resolver con migraciones nuevas, nunca editando `20260101000000_init.sql`)
 
@@ -62,6 +65,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 - Probar a mano el flujo real de H2 con Supabase local: crear programa (sellos y puntos), editar marca, agregar/editar/eliminar premios, descargar el QR y escanearlo. Solo se verificó la base de datos (`tests/db/h2.sql`), las validaciones y que las rutas compilan y están protegidas.
 - Decisión: subir el logo a Supabase Storage (hoy se pega un enlace https) y PDF imprimible del QR (hoy SVG). Marcados `TODO(decisión)` en el código.
 - Probar a mano el flujo real de H1 con Supabase local: magic link (correo en Inbucket `http://127.0.0.1:54324`) → `/app/nuevo` → crear negocio → `/app`. Solo se verificaron las pantallas y guardias con Supabase ficticio.
+- Cambiar el plan de un negocio (`businesses.plan`) a mano con service_role / panel de Supabase hasta decidir la pasarela de pago: el dueño ya no puede hacerlo (H6 1/3). TODO(decisión): ¿«Staff 1» del plan Gratis es solo la dueña?
 - Crear el proyecto en Supabase (nube) y en Vercel, y cargar las variables de entorno. Nunca poner `service_role` en el cliente ni en el repo.
 - Configurar el proveedor de Google en Supabase Auth.
 - Decidir las tres decisiones abiertas de arriba.

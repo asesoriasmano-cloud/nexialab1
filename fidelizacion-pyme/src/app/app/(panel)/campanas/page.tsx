@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CampaignComposer } from "@/components/campaign-composer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { PlanUsage } from "@/lib/plan";
 import { isSegment, SEGMENT_INFO, SEGMENTS, type SegmentCustomer } from "@/lib/campaigns";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -18,6 +19,19 @@ export default async function CampanasPage({
   const business = (await getCurrentBusiness())!;
   if (business.role !== "owner")
     return <p className="text-muted-foreground">Solo el dueño puede enviar campañas.</p>;
+
+  const supabaseUsage = await createClient();
+  const { data: usageData } = await supabaseUsage.rpc("plan_usage", { p_business: business.id });
+  if (usageData && !(usageData as PlanUsage).campaigns_enabled)
+    return (
+      <section className="space-y-3">
+        <h1 className="text-2xl font-semibold tracking-tight">Campañas por WhatsApp</h1>
+        <p className="rounded-lg border bg-muted px-3 py-2 text-sm">
+          Las campañas están disponibles desde el plan Pro. Cambia de plan para escribirle a tus
+          clientes inactivos, cercanos a su premio o que cumplen años.
+        </p>
+      </section>
+    );
 
   const raw = (await searchParams).segmento;
   const segment = isSegment(raw) ? raw : "inactive_30d";

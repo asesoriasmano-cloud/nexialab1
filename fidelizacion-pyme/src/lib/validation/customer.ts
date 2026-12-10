@@ -32,6 +32,9 @@ export function enrollErrorMessage(code: string | undefined): string {
   switch (code) {
     case "telefono_registrado":
       return "Ese celular ya está inscrito. Pídele a quien te atiende que te ayude a recuperar tu tarjeta.";
+    case "limite_clientes":
+      // No se menciona el plan: el cliente final no tiene nada que hacer con esa información.
+      return "Este negocio no puede recibir más inscripciones por ahora. Avísale a quien te atiende.";
     case "negocio_no_disponible":
       return "Este programa no está disponible por ahora.";
     case "consentimiento_requerido":

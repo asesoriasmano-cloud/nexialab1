@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { kpiTiles, type Kpis } from "@/lib/dashboard";
+import { planNotices, PLAN_NAMES, type PlanUsage } from "@/lib/plan";
 import { getActiveProgram, getRewards } from "@/lib/queries";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -19,6 +20,13 @@ export default async function PanelHome() {
     { done: rewards.length > 0, label: "Agregar al menos un premio", href: "/app/premios" },
   ];
   const pending = steps.filter((s) => !s.done).length;
+
+  let usage: PlanUsage | null = null;
+  if (isOwner) {
+    const supabase = await createClient();
+    const { data } = await supabase.rpc("plan_usage", { p_business: business.id });
+    usage = (data as PlanUsage | null) ?? null;
+  }
 
   let kpis: Kpis | null = null;
   if (isOwner && program) {
@@ -45,6 +53,27 @@ export default async function PanelHome() {
             .
           </CardContent>
         </Card>
+      )}
+
+      {usage && (
+        <div aria-label="Tu plan" className="space-y-2">
+          <p className="text-sm text-muted-foreground">
+            Plan {PLAN_NAMES[usage.plan]} · {usage.customers} de {usage.max_customers} clientes
+          </p>
+          {planNotices(usage).map((n) => (
+            <p
+              key={n.text}
+              role="status"
+              className={
+                n.level === "warning"
+                  ? "rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+                  : "rounded-lg border bg-muted px-3 py-2 text-sm"
+              }
+            >
+              {n.text}
+            </p>
+          ))}
+        </div>
       )}
 
       {kpis && program && (

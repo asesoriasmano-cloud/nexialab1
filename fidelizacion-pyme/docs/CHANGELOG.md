@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### H6 — Planes y pulido (en curso)
+
+- Migración `20260108000000_h6_planes.sql`: tabla `plan_limits` (clientes 50 / 1.000 / 5.000, personas en el equipo 1 / 5 / 15, campañas solo en Pro y Plus) aplicada en servidor por `enroll_customer` (`limite_clientes`), `invite_staff` (`limite_equipo`, cuenta miembros más invitaciones pendientes) y un trigger sobre `campaigns` (`plan_sin_campanas`). `plan_usage` entrega el uso a los miembros.
+- Seguridad: el dueño podía editar `businesses.plan` (la política de UPDATE no limitaba columnas) y regalarse el plan Plus. Ahora solo puede editar nombre, color y logo; el plan lo cambia la plataforma.
+- Panel: «Plan X · N de M clientes» con aviso desde el 80 % del tope, mensajes de límite en inscripción y equipo (el cliente final no ve nombres de planes) y `/app/campanas` explica que requiere Pro.
+- Test `tests/db/h6.sql`; un e2e de la tarjeta que fallaba de forma intermitente (el evento llegaba antes de hidratar) ahora reintenta el evento.
+
 ### H5 — Panel
 
 - Migración `20260107000000_h5_panel.sql`: `dashboard_kpis` (clientes activos 30 d, visitas por semana, tasa de retorno, canjes, cerca del premio, ticket promedio) y `campaign_segment` (inactivos 30 d, cerca del premio, cumpleaños del mes en hora de Santiago, todos). Solo el dueño; las operaciones anuladas no cuentan. Test `tests/db/h5.sql`.

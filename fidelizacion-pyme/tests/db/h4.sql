@@ -16,6 +16,7 @@ set local role authenticated;
 insert into ctx select 'biz', id::text from create_business('Café A', 'cafe-a');
 insert into ctx select 'bizp', id::text from create_business('Tienda Puntos', 'tienda-puntos');
 reset role;
+update businesses set plan = 'pro';  -- los límites del plan gratis se prueban en h6.sql
 
 insert into memberships (business_id, user_id, role)
   select v::uuid, '00000000-0000-0000-0000-0000000000d2', 'staff' from ctx where k = 'biz';

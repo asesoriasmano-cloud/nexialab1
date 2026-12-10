@@ -14,6 +14,8 @@ test("el dashboard muestra los indicadores del programa", async ({ page }) => {
   await expect(kpis.getByText("7,5")).toBeVisible();
   await expect(kpis.getByText("55%")).toBeVisible();
   await expect(kpis.getByText("Ticket promedio")).toBeHidden(); // programa de sellos
+  await expect(page.getByLabel("Tu plan")).toContainText("Plan Pro · 42 de 50 clientes");
+  await expect(page.getByRole("status")).toContainText("Llevas 42 de 50 clientes");
 });
 
 test("lista y busca clientes y abre su ficha con historial", async ({ page }) => {

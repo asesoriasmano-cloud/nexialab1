@@ -20,6 +20,8 @@ export function teamErrorMessage(message: string | undefined): string {
   if (m.includes("correo_invalido")) return "Ese correo no parece válido.";
   if (m.includes("ya_es_miembro")) return "Esa persona ya es parte del equipo.";
   if (m.includes("invitacion_pendiente")) return "Ya hay una invitación pendiente para ese correo.";
+  if (m.includes("limite_equipo"))
+    return "Tu plan ya llegó al máximo de personas en el equipo. Cambia de plan para invitar a más.";
   if (m.includes("pin_invalido")) return "El PIN son 4 números.";
   if (m.includes("forbidden")) return "Solo el dueño puede hacer esto.";
   return "No pudimos completar la acción. Inténtalo de nuevo.";

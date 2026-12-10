@@ -153,6 +153,14 @@ const rpc = {
     return inv;
   },
   accept_invitations: () => 0,
+  plan_usage: () => ({
+    plan: "pro",
+    customers: 42,
+    max_customers: 50,
+    members: 1,
+    max_members: 5,
+    campaigns_enabled: true,
+  }),
   campaign_segment: ({ p_segment }) =>
     p_segment === "birthday_month"
       ? []

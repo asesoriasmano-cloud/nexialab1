@@ -41,6 +41,8 @@ describe("enrollSchema", () => {
 describe("enrollErrorMessage", () => {
   it("mensajes en español y respaldo genérico", () => {
     expect(enrollErrorMessage("telefono_registrado")).toMatch(/ya está inscrito/);
+    expect(enrollErrorMessage("limite_clientes")).toMatch(/no puede recibir más inscripciones/);
+    expect(enrollErrorMessage("limite_clientes")).not.toMatch(/plan/i);
     expect(enrollErrorMessage("otra_cosa")).toMatch(/Inténtalo de nuevo/);
   });
 });
