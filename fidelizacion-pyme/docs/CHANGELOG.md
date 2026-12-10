@@ -7,6 +7,8 @@
 - Migración `20260108000000_h6_planes.sql`: tabla `plan_limits` (clientes 50 / 1.000 / 5.000, personas en el equipo 1 / 5 / 15, campañas solo en Pro y Plus) aplicada en servidor por `enroll_customer` (`limite_clientes`), `invite_staff` (`limite_equipo`, cuenta miembros más invitaciones pendientes) y un trigger sobre `campaigns` (`plan_sin_campanas`). `plan_usage` entrega el uso a los miembros.
 - Seguridad: el dueño podía editar `businesses.plan` (la política de UPDATE no limitaba columnas) y regalarse el plan Plus. Ahora solo puede editar nombre, color y logo; el plan lo cambia la plataforma.
 - Panel: «Plan X · N de M clientes» con aviso desde el 80 % del tope, mensajes de límite en inscripción y equipo (el cliente final no ve nombres de planes) y `/app/campanas` explica que requiere Pro.
+- Landing `/`: propuesta, cómo funciona, qué incluye, planes (catálogo `PLAN_CATALOG`, con un test que lo compara con los topes de la migración) y enlaces a registro, ingreso y privacidad. TODO(decisión): precios definitivos y pasarela de pago.
+- Corrección global de tipografía: `--font-sans` era una referencia circular (generada por shadcn) y las variables de Geist estaban en `<body>` mientras la regla `html { font-sans }` las necesitaba en `<html>`; toda la app se veía en serif. Ahora usa Geist con respaldo sans-serif.
 - Test `tests/db/h6.sql`; un e2e de la tarjeta que fallaba de forma intermitente (el evento llegaba antes de hidratar) ahora reintenta el evento.
 
 ### H5 — Panel

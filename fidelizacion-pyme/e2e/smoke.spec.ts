@@ -1,8 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-// Humo de H0. El flujo caja→cliente llega con H4/H6.
-test("la home carga en es-CL", async ({ page }) => {
+test("la landing carga en es-CL con su propuesta y los planes", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CL");
-  await expect(page.getByRole("heading", { name: "PuntoFiel" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Que tus clientes vuelvan");
+  await expect(page.getByRole("heading", { name: "Cómo funciona" })).toBeVisible();
+  await expect(page.getByLabel("Plan Gratis")).toContainText("Hasta 50 clientes");
+  await expect(page.getByLabel("Plan Pro")).toContainText("$14.990");
+  await expect(page.getByLabel("Plan Pro")).toContainText("Hasta 1.000 clientes");
+  await expect(page.getByLabel("Plan Plus")).toContainText("Hasta 5.000 clientes");
+  await expect(page.getByLabel("Plan Gratis")).toContainText("Sin campañas por WhatsApp");
+});
+
+test("los botones de la landing llevan a registro, ingreso y privacidad", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Empezar gratis" }).first()).toHaveAttribute(
+    "href",
+    "/registro",
+  );
+  await expect(page.getByRole("link", { name: "Ingresar" })).toHaveAttribute("href", "/login");
+  await page.getByRole("link", { name: "Privacidad" }).click();
+  await expect(page).toHaveURL(/\/privacidad$/);
+});
+
+test("la landing no se desborda en pantallas angostas", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });

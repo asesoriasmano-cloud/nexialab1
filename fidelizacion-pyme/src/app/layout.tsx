@@ -20,8 +20,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-CL">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    // Las variables de fuente van en <html>: la regla `html { font-sans }` de globals.css las necesita ahí.
+    <html lang="es-CL" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

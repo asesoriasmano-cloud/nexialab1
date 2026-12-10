@@ -39,3 +39,19 @@ export function planNotices(u: PlanUsage): PlanNotice[] {
     });
   return out;
 }
+
+/**
+ * Catálogo para la landing. Los topes deben coincidir con `plan_limits` (lo verifica plan.test.ts).
+ * TODO(decisión): precios definitivos y pasarela de pago; son los valores de referencia de SPEC §9.
+ */
+export const PLAN_CATALOG: {
+  plan: PlanUsage["plan"];
+  priceClp: number;
+  maxCustomers: number;
+  maxMembers: number;
+  campaigns: boolean;
+}[] = [
+  { plan: "free", priceClp: 0, maxCustomers: 50, maxMembers: 1, campaigns: false },
+  { plan: "pro", priceClp: 14990, maxCustomers: 1000, maxMembers: 5, campaigns: true },
+  { plan: "plus", priceClp: 29990, maxCustomers: 5000, maxMembers: 15, campaigns: true },
+];

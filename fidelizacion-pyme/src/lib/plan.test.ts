@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { planNotices, type PlanUsage } from "./plan";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { PLAN_CATALOG, planNotices, type PlanUsage } from "./plan";
 
 const base: PlanUsage = {
   plan: "free",
@@ -48,5 +50,22 @@ describe("planNotices", () => {
       campaigns_enabled: true,
     };
     expect(planNotices(u)[0].text).toMatch(/5 personas/);
+  });
+});
+
+describe("PLAN_CATALOG", () => {
+  it("coincide con los topes sembrados en la migración de planes", () => {
+    const sql = readFileSync(
+      join(process.cwd(), "supabase/migrations/20260108000000_h6_planes.sql"),
+      "utf8",
+    );
+    const rows = [...sql.matchAll(/\('(free|pro|plus)',\s*(\d+),\s*(\d+),\s*(true|false)\)/g)];
+    expect(rows).toHaveLength(PLAN_CATALOG.length);
+    for (const [, plan, customers, members, campaigns] of rows) {
+      const p = PLAN_CATALOG.find((c) => c.plan === plan)!;
+      expect(p.maxCustomers).toBe(Number(customers));
+      expect(p.maxMembers).toBe(Number(members));
+      expect(p.campaigns).toBe(campaigns === "true");
+    }
   });
 });
