@@ -64,7 +64,7 @@ export default function Home() {
       <main>
         <section className="mx-auto max-w-5xl px-4 pb-14 pt-10 text-center md:pt-16">
           <h1 className="mx-auto max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">
-            Que tus clientes vuelvan, sin tarjetas de cartón
+            Que tus clientes vuelvan, una y otra vez
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
             Programa de fidelización con sellos o puntos para tu café, panadería, peluquería o

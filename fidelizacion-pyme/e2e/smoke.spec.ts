@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("la landing carga en es-CL con su propuesta y los planes", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CL");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Que tus clientes vuelvan");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Que tus clientes vuelvan, una y otra vez",
+  );
   await expect(page.getByRole("heading", { name: "Cómo funciona" })).toBeVisible();
   await expect(page.getByLabel("Plan Gratis")).toContainText("Hasta 50 clientes");
   await expect(page.getByLabel("Plan Pro")).toContainText("$14.990");
