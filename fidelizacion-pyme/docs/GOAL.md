@@ -58,10 +58,11 @@ El goal está cumplido cuando **todo** esto es verdadero:
 
 ## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
 
+> Estado: hitos H0–H6 terminados y verificados con un Supabase falso y un Postgres plano. Lo que sigue necesita cuentas, un celular o decisiones.
+
 - Probar `pnpm db:start` + `pnpm db:migrate` en una máquina con Docker (el entorno cloud no tiene Docker).
-- Probar en un celular real la tarjeta de H3: instalar la PWA (Android y iPhone), abrir sin señal (service worker) y ver la actualización tras sumar un sello. Medir Lighthouse móvil y carga en 4G de `/t/[token]` en H6 (criterios §12 aún sin medir). Las pantallas del cliente se probaron con un Supabase falso (`e2e/mock-supabase.mjs`).
+- Probar en un celular real la tarjeta de H3: instalar la PWA (Android y iPhone), abrir sin señal (service worker) y ver la actualización tras sumar un sello. Lighthouse móvil de `/t/[token]` ya se midió en el entorno cloud (rendimiento 99, accesibilidad 100, LCP 2,0 s con 4G lenta simulada, backend falso): repetirlo contra el despliegue real. Las pantallas se probaron con un Supabase falso (`e2e/mock-supabase.mjs`).
 - Decisiones de H3: recuperar una tarjeta perdida (un celular ya inscrito no devuelve su token, a propósito); sondeo cada 10 s vs Supabase Realtime; ícono de la PWA por negocio; revisión legal del texto de `/privacidad` (es un borrador).
-- Datos del cliente en el panel del dueño (exportar/borrar desde la ficha `/app/clientes/[id]`) se hace en H5; la RLS ya permite al dueño borrar.
 - Probar a mano el flujo real de H2 con Supabase local: crear programa (sellos y puntos), editar marca, agregar/editar/eliminar premios, descargar el QR y escanearlo. Solo se verificó la base de datos (`tests/db/h2.sql`), las validaciones y que las rutas compilan y están protegidas.
 - Decisión: subir el logo a Supabase Storage (hoy se pega un enlace https) y PDF imprimible del QR (hoy SVG). Marcados `TODO(decisión)` en el código.
 - Probar a mano el flujo real de H1 con Supabase local: magic link (correo en Inbucket `http://127.0.0.1:54324`) → `/app/nuevo` → crear negocio → `/app`. Solo se verificaron las pantallas y guardias con Supabase ficticio.
