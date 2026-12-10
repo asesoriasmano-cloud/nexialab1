@@ -31,6 +31,10 @@ nada de esto está hecho todavía (ver «Pendientes que requieren a una persona�
 
 4. Despliega. El primer inicio de sesión llega por correo; entra a `/registro`, crea el negocio en `/app/nuevo`, configura programa y premios, define tu PIN en `/app/equipo` y prueba `/caja`.
 
+## Datos de demostración (opcional)
+
+Para mostrar el producto sin partir de cero: ingresa una vez por `/registro` con tu correo y ejecuta `supabase/demo-seed.sql` en el editor SQL de Supabase, cambiando `__EMAIL__` por ese correo. Crea «Café Peñuelas» (plan Pro) con programa de 8 sellos, 2 premios, 10 clientes y 75 operaciones de los últimos 60 días; el PIN de caja queda en `1234`. Se puede repetir sin duplicar datos. Los celulares de demostración (`+56 9 1100 00XX`) son ficticios: para probar la inscripción real usa tu propio número en `/u/cafe-penuelas`.
+
 ## 3. Después del primer despliegue
 
 - Cambiar el plan de un negocio (Pro / Plus) se hace a mano hasta decidir la pasarela de pago, desde el editor SQL de Supabase:
