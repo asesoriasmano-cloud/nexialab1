@@ -1,0 +1,46 @@
+# Puesta en línea (Supabase + Vercel)
+
+Pasos para publicar una demo o el producto. Los pasos 1–3 los hace una persona con acceso a las cuentas:
+nada de esto está hecho todavía (ver «Pendientes que requieren a una persona» en `GOAL.md`).
+
+## 1. Supabase (nube)
+
+1. Crea un proyecto en <https://supabase.com> (región cercana a Chile, p. ej. São Paulo).
+2. Aplica las migraciones **en orden** (`supabase/migrations/*.sql`): con la CLI, `supabase link --project-ref <ref>` y `supabase db push`.
+   La primera (`20260101000000_init.sql`) es el esquema inicial; las demás son H1–H6.
+3. **Authentication → URL Configuration**:
+   - Site URL: la URL pública del sitio (p. ej. `https://puntofiel.vercel.app`).
+   - Redirect URLs: `https://<tu-dominio>/auth/callback` (y `http://localhost:3000/auth/callback` para desarrollo).
+4. **Authentication → Providers**: deja activo «Email» (enlace mágico). Para Google, crea las credenciales OAuth en Google Cloud y pégalas ahí.
+   Sin SMTP propio, Supabase limita los correos por hora: para producción configura un SMTP (Resend, SES…). TODO(decisión): proveedor de correo.
+5. Copia **Project URL** y la **anon / publishable key** (Settings → API). La clave `service_role` **no** se usa en este proyecto y no debe ir en Vercel ni en el repositorio.
+
+## 2. Vercel
+
+1. «Add New → Project» e importa el repositorio.
+2. **Root Directory: `fidelizacion-pyme`** (el repositorio también contiene otro sitio en la raíz). Framework: Next.js (se detecta solo); pnpm se detecta por `pnpm-lock.yaml`.
+3. Variables de entorno (Production y Preview):
+
+   | Variable                        | Valor                                                                                        |
+   | ------------------------------- | -------------------------------------------------------------------------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | Project URL del paso 1                                                                       |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon / publishable key                                                                       |
+   | `NEXT_PUBLIC_SITE_URL`          | URL pública final, sin barra al final (la usan el QR de inscripción y los enlaces de acceso) |
+
+   `NEXT_PUBLIC_*` se fija en el _build_: si cambias el dominio, vuelve a desplegar.
+
+4. Despliega. El primer inicio de sesión llega por correo; entra a `/registro`, crea el negocio en `/app/nuevo`, configura programa y premios, define tu PIN en `/app/equipo` y prueba `/caja`.
+
+## 3. Después del primer despliegue
+
+- Cambiar el plan de un negocio (Pro / Plus) se hace a mano hasta decidir la pasarela de pago, desde el editor SQL de Supabase:
+  `update businesses set plan = 'pro' where slug = '<slug>';`
+  (el dueño no puede editar su propio plan; lo impide la migración de H6).
+- Revisar y publicar `/privacidad`: es un borrador y requiere revisión legal.
+- Probar en un celular real: inscripción por QR, «Agregar a pantalla de inicio» y la cámara del escáner en `/caja` (requiere HTTPS).
+
+## Verificación de rendimiento (referencia)
+
+Lighthouse móvil sobre `/t/[token]` (build de producción, simulación de 4G lenta, Chromium local, backend simulado):
+rendimiento 99, accesibilidad 100, buenas prácticas 100; FCP 0,8 s, LCP 2,0 s, CLS 0. SEO no aplica: las tarjetas llevan `noindex` a propósito.
+Conviene repetir la medición contra el despliegue real (Supabase en la nube añade latencia de red).

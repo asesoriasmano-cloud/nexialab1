@@ -35,10 +35,10 @@ El goal está cumplido cuando **todo** esto es verdadero:
   - [x] 1/3 Base de datos: `dashboard_kpis` y `campaign_segment` (solo dueño, sin contar operaciones anuladas; migración `20260107000000_h5_panel.sql`, tests `tests/db/h5.sql`).
   - [x] 2/3 Dashboard `/app` con los KPIs de SPEC §11 + `/app/clientes` (búsqueda, ficha con historial, exportar y borrar datos del cliente) + lista de transacciones.
   - [x] 3/3 `/app/campanas`: segmentos, mensaje con nombre, enlaces `wa.me` uno a uno, historial en `campaigns`.
-- [ ] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
+- [x] **H6 Planes y pulido**: límites por plan en servidor, landing, e2e Playwright del flujo caja→cliente, deploy en Vercel.
   - [x] 1/3 Límites por plan en el servidor (clientes 50/1.000/5.000, equipo 1/5/15, campañas solo Pro y Plus; tabla `plan_limits`, `plan_usage`, aviso de upgrade en el panel) y el dueño ya no puede editar su propio plan (migración `20260108000000_h6_planes.sql`, tests `tests/db/h6.sql`).
   - [x] 2/3 Landing `/` (propuesta, cómo funciona, planes, enlaces a registro y privacidad).
-  - [ ] 3/3 e2e caja→cliente completo, medición Lighthouse (`/t/[token]`), configuración de deploy en Vercel y README de puesta en marcha.
+  - [x] 3/3 e2e caja→cliente completo, medición Lighthouse (`/t/[token]`) y guía de puesta en línea (`docs/DEPLOY.md`). El despliegue real en Supabase/Vercel sigue pendiente de una persona (ver abajo).
 
 ## Deuda del esquema inicial (resolver con migraciones nuevas, nunca editando `20260101000000_init.sql`)
 

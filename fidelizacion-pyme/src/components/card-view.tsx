@@ -61,9 +61,9 @@ export function CardView({
     <div style={{ "--primary": data.business.color } as CSSProperties}>
       <RegisterServiceWorker />
       <header className="bg-primary px-5 pb-7 pt-8 text-primary-foreground">
-        <p className="text-sm opacity-80">Hola, {data.customer.split(" ")[0]} 👋</p>
+        <p className="text-sm opacity-90">Hola, {data.customer.split(" ")[0]} 👋</p>
         <h1 className="text-2xl font-semibold">{data.business.name}</h1>
-        <p className="text-xs opacity-80">{program.name}</p>
+        <p className="text-xs opacity-90">{program.name}</p>
       </header>
 
       <div className="space-y-5 p-5">
@@ -104,6 +104,7 @@ export function CardView({
           )}
           <div
             role="progressbar"
+            aria-label="Avance hacia tu próximo premio"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progressPercent(balance, rewards)}

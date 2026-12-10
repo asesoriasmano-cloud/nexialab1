@@ -14,6 +14,8 @@ pnpm dev
 
 `pnpm db:start` imprime la URL y la anon key locales (también con `pnpm exec supabase status`).
 
+Para publicar en Supabase + Vercel, ver [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## Comandos
 
 | Comando                              | Qué hace                                                                |

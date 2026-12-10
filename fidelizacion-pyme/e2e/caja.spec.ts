@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { createCustomer, MOCK, signInAsOwner } from "./helpers";
+import { createCustomer, MOCK, randomPhone, signInAsOwner } from "./helpers";
 
 // Modo caja contra el Supabase falso. En serie: comparten el estado de PIN y sesiones de la dueña.
 test.describe.configure({ mode: "serial" });
@@ -132,4 +132,57 @@ test("Bloquear cierra la caja", async ({ page }) => {
   await openCaja(page);
   await page.getByRole("button", { name: "Bloquear" }).click();
   await expect(page.getByRole("heading", { name: "Abrir caja" })).toBeVisible();
+});
+
+// Flujo completo con dos personas: la clienta se inscribe sola y la dueña le suma y le canjea desde la caja.
+// Vive en este archivo (en serie) porque comparte con los demás el estado de PIN y sesiones de la caja.
+test("flujo completo: inscripción → sello en caja → tarjeta al día → premio canjeado", async ({
+  page,
+  browser,
+}) => {
+  // 1. La clienta escanea el QR y se inscribe (sin sesión, desde su propio celular)
+  const clienta = await (await browser.newContext({ baseURL: "http://localhost:3000" })).newPage();
+  const phone = randomPhone();
+  await clienta.goto("/u/cafe-penuelas");
+  await clienta.getByLabel("Nombre").fill("Camila Rojas");
+  await clienta.getByLabel("Celular").fill(phone);
+  await clienta.getByRole("checkbox").check();
+  await clienta.getByRole("button", { name: "Crear mi tarjeta" }).click();
+  await clienta.waitForURL(/\/t\/[0-9a-f]{24}$/);
+  const token = clienta.url().split("/t/")[1];
+  await expect(clienta.getByText("0 sellos")).toBeVisible();
+
+  // 2. La dueña abre la caja, la busca por celular y suma un sello
+  await openCaja(page);
+  await page.getByLabel("Celular del cliente").fill(phone);
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await page.getByRole("button", { name: "+1 sello" }).click();
+  await expect(page.getByRole("status")).toHaveText("+1 sello · ahora 1/8 ✔");
+
+  // 3. La tarjeta de la clienta se actualiza sola al volver a la app
+  const refocus = () =>
+    clienta.evaluate(() =>
+      document.dispatchEvent(new Event("visibilitychange", { bubbles: true })),
+    );
+  await expect(async () => {
+    await refocus();
+    await expect(clienta.getByText("1 sello", { exact: true })).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
+
+  // 4. Tras varias visitas llega a la meta: la tarjeta avisa y la dueña canjea el premio
+  await page.request.post(`${MOCK}/__mock/balance`, { data: { token, balance: 8 } });
+  await expect(async () => {
+    await refocus();
+    await expect(clienta.getByText("¡Premio listo!")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
+
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await page.getByRole("button", { name: "Canjear Café grande gratis" }).click();
+  await expect(page.getByRole("status")).toHaveText("Premio canjeado · saldo 0/8 ✔");
+
+  // 5. La tarjeta vuelve a empezar
+  await expect(async () => {
+    await refocus();
+    await expect(clienta.getByText("0 sellos")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
 });
