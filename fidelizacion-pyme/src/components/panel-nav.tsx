@@ -8,6 +8,7 @@ const links = [
   { href: "/app", label: "Inicio", ownerOnly: false },
   { href: "/app/clientes", label: "Clientes", ownerOnly: true },
   { href: "/app/transacciones", label: "Transacciones", ownerOnly: true },
+  { href: "/app/campanas", label: "Campañas", ownerOnly: true },
   { href: "/app/programa", label: "Programa", ownerOnly: true },
   { href: "/app/premios", label: "Premios y QR", ownerOnly: true },
   { href: "/app/equipo", label: "Equipo", ownerOnly: false },

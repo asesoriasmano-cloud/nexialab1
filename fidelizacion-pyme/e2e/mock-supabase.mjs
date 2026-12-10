@@ -153,6 +153,27 @@ const rpc = {
     return inv;
   },
   accept_invitations: () => 0,
+  campaign_segment: ({ p_segment }) =>
+    p_segment === "birthday_month"
+      ? []
+      : [
+          {
+            customer_id: CUSTOMER.id,
+            name: CUSTOMER.name,
+            phone: CUSTOMER.phone,
+            balance: 3,
+            birthday: null,
+            last_visit: null,
+          },
+          {
+            customer_id: "99999999-9999-4999-8999-999999999999",
+            name: "Beto Soto",
+            phone: "+56911112222",
+            balance: 1,
+            birthday: null,
+            last_visit: null,
+          },
+        ],
   dashboard_kpis: () => ({
     customers: 40,
     active_30d: 12,
@@ -332,6 +353,17 @@ const server = createServer((req, res) => {
 
     // ---- Auth y REST mínimos (panel y caja) ----
     if (url.pathname === "/auth/v1/user") return send(200, USER);
+    if (url.pathname === "/rest/v1/campaigns")
+      return req.method === "POST"
+        ? send(201, [])
+        : send(200, [
+            {
+              id: randomUUID(),
+              name: "Reactivación de verano",
+              segment: "inactive_30d",
+              created_at: "2026-02-01T15:00:00Z",
+            },
+          ]);
     if (url.pathname === "/rest/v1/customers" && req.method === "DELETE") {
       // Sin estado: los proyectos mobile y desktop comparten este servidor y corren en paralelo.
       return send(200, [{ id: CUSTOMER.id }]);
