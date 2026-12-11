@@ -8,7 +8,7 @@
 - Botones (44 px en celular), campos y selectores más grandes para el dedo; tarjetas con sombra suave.
 - Landing con tarjeta de ejemplo en el hero, íconos (lucide), plan Pro destacado y encabezado fijo. Los textos y la estructura que verifican los e2e no cambian.
 - Tarjeta del cliente, inscripción, ingreso/registro, panel (navegación e indicadores) y modo caja con la misma identidad. Solo estilos: sin cambios de lógica.
-- Hecho a mano con el stack del proyecto; no se usó el catálogo de 21st.dev (el servidor MCP no estaba conectado en la sesión).
+- Componentes de 21st.dev adaptados a los tokens del proyecto (se conservan estructura y animaciones, no su estilo visual): «Hero with Mockup» (@serafimcloud, id 1492) para el hero de la landing, con una maqueta del producto real (tarjeta del cliente y panel) en lugar de una captura genérica, y la tarjeta central oscura de «Growth Plans» (@uilayout.contact, id 18932) para el plan Pro. Sin el interruptor mensual/anual: TODO(decisión) si habrá precio anual. El código nuevo pasó la revisión `check` de 21st.
 
 ### H6 — Planes y pulido
 
