@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+### Rediseño visual
+
+- Tema cálido: fondo crema, bordes y grises con tinte cálido, ámbar (`--warm`) para destacar y radio de esquinas mayor. El verde de marca `#0F766E` no cambia; las tarjetas del cliente siguen tomando el color de cada negocio.
+- Botones (44 px en celular), campos y selectores más grandes para el dedo; tarjetas con sombra suave.
+- Landing con tarjeta de ejemplo en el hero, íconos (lucide), plan Pro destacado y encabezado fijo. Los textos y la estructura que verifican los e2e no cambian.
+- Tarjeta del cliente, inscripción, ingreso/registro, panel (navegación e indicadores) y modo caja con la misma identidad. Solo estilos: sin cambios de lógica.
+- Hecho a mano con el stack del proyecto; no se usó el catálogo de 21st.dev (el servidor MCP no estaba conectado en la sesión).
+
 ### H6 — Planes y pulido
 
 - Migración `20260108000000_h6_planes.sql`: tabla `plan_limits` (clientes 50 / 1.000 / 5.000, personas en el equipo 1 / 5 / 15, campañas solo en Pro y Plus) aplicada en servidor por `enroll_customer` (`limite_clientes`), `invite_staff` (`limite_equipo`, cuenta miembros más invitaciones pendientes) y un trigger sobre `campaigns` (`plan_sin_campanas`). `plan_usage` entrega el uso a los miembros.

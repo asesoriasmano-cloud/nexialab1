@@ -17,7 +17,10 @@ const links = [
 export function PanelNav({ isOwner }: { isOwner: boolean }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Secciones" className="mb-6 flex gap-1.5 overflow-x-auto">
+    <nav
+      aria-label="Secciones"
+      className="-mx-4 mb-6 flex gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0"
+    >
       {links
         .filter((l) => isOwner || !l.ownerOnly)
         .map((l) => {
@@ -28,10 +31,10 @@ export function PanelNav({ isOwner }: { isOwner: boolean }) {
               href={l.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm",
+                "whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "bg-background hover:bg-muted",
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+                  : "bg-card hover:bg-muted",
               )}
             >
               {l.label}

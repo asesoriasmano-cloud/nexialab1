@@ -37,7 +37,7 @@ export default async function PanelHome() {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Hola, {business.name}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Hola, {business.name}</h1>
 
       {!isOwner && (
         <Card>
@@ -82,7 +82,7 @@ export default async function PanelHome() {
             <Card key={t.key}>
               <CardContent className="space-y-1 pt-5">
                 <p className="text-sm text-muted-foreground">{t.label}</p>
-                <p className="text-3xl font-semibold tracking-tight">{t.value}</p>
+                <p className="text-3xl font-semibold tracking-tight text-primary">{t.value}</p>
                 <p className="text-xs text-muted-foreground">{t.hint}</p>
               </CardContent>
             </Card>
@@ -101,7 +101,9 @@ export default async function PanelHome() {
             <ol className="space-y-2">
               {steps.map((s) => (
                 <li key={s.label} className="flex items-center gap-2 text-sm">
-                  <span aria-hidden>{s.done ? "✅" : "⬜"}</span>
+                  <span aria-hidden className={s.done ? "text-primary" : "text-muted-foreground"}>
+                    {s.done ? "✔" : "○"}
+                  </span>
                   {s.done ? (
                     <span className="text-muted-foreground">{s.label}</span>
                   ) : (

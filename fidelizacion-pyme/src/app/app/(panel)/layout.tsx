@@ -1,3 +1,4 @@
+import { Stamp } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/app/(auth)/actions";
@@ -11,10 +12,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   return (
     <div className="mx-auto min-h-dvh max-w-5xl p-4 md:p-6">
-      <header className="mb-6 flex items-center justify-between gap-3 border-b pb-3">
-        <div>
-          <p className="text-xs text-muted-foreground">PuntoFiel</p>
-          <p className="font-semibold">{business.name}</p>
+      <header className="mb-5 flex items-center justify-between gap-3 border-b pb-4">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/25">
+            <Stamp className="size-5" aria-hidden />
+          </span>
+          <div>
+            <p className="text-xs text-muted-foreground">PuntoFiel</p>
+            <p className="font-semibold leading-tight">{business.name}</p>
+          </div>
         </div>
         <form action={signOut}>
           <Button type="submit" variant="outline" size="sm">

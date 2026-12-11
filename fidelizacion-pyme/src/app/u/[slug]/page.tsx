@@ -29,7 +29,7 @@ export default async function InscripcionPage({ params }: Props) {
       className="min-h-dvh bg-muted/30"
     >
       <main className="mx-auto min-h-dvh max-w-sm bg-background shadow-sm">
-        <header className="bg-primary px-5 pb-7 pt-8 text-primary-foreground">
+        <header className="rounded-b-[2rem] bg-primary px-5 pb-9 pt-9 text-primary-foreground shadow-lg shadow-primary/20">
           {business.logo_url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -39,10 +39,10 @@ export default async function InscripcionPage({ params }: Props) {
             />
           )}
           <p className="text-xs opacity-80">Programa de fidelidad</p>
-          <h1 className="text-2xl font-semibold">{business.name}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">{business.name}</h1>
           <p className="mt-1 text-sm opacity-90">{programPitch(business.program)} 🎁</p>
         </header>
-        <div className="p-5">
+        <div className="p-5 pt-6">
           <EnrollForm slug={business.slug} businessName={business.name} />
         </div>
       </main>

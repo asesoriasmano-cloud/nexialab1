@@ -60,21 +60,24 @@ export function CardView({
   return (
     <div style={{ "--primary": data.business.color } as CSSProperties}>
       <RegisterServiceWorker />
-      <header className="bg-primary px-5 pb-7 pt-8 text-primary-foreground">
+      <header className="rounded-b-[2rem] bg-primary px-5 pb-12 pt-9 text-primary-foreground shadow-lg shadow-primary/20">
         <p className="text-sm opacity-90">Hola, {data.customer.split(" ")[0]} 👋</p>
-        <h1 className="text-2xl font-semibold">{data.business.name}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">{data.business.name}</h1>
         <p className="text-xs opacity-90">{program.name}</p>
       </header>
 
-      <div className="space-y-5 p-5">
-        <section aria-label="Tu progreso" className="space-y-3">
+      <div className="-mt-7 space-y-4 px-4 pb-8">
+        <section
+          aria-label="Tu progreso"
+          className="space-y-3.5 rounded-2xl bg-card p-5 shadow-md shadow-foreground/5 ring-1 ring-foreground/10"
+        >
           {grid ? (
             <>
-              <p>
-                <strong>
+              <p className="flex items-center justify-between gap-2">
+                <strong className="text-xl">
                   {balance} {unit}
                 </strong>{" "}
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                   {grid.complete ? "¡Premio listo!" : `Te faltan ${grid.missing}`}
                 </span>
               </p>
@@ -88,7 +91,7 @@ export function CardView({
                     className={cn(
                       "grid aspect-square place-items-center rounded-full border-2 text-lg",
                       i < grid.filled
-                        ? "border-primary bg-primary text-primary-foreground"
+                        ? "border-primary bg-primary text-primary-foreground shadow-sm shadow-primary/30"
                         : "border-dashed border-muted-foreground/40 text-muted-foreground/60",
                     )}
                   >
@@ -122,26 +125,32 @@ export function CardView({
           )}
         </section>
 
-        <section aria-label="Tu código" className="text-center">
+        <section
+          aria-label="Tu código"
+          className="rounded-2xl bg-card p-5 text-center shadow-md shadow-foreground/5 ring-1 ring-foreground/10"
+        >
           <div
             role="img"
             aria-label="Tu código QR personal"
-            className="mx-auto w-44 rounded-lg border bg-white p-2"
+            className="mx-auto w-48 rounded-xl border bg-white p-2.5"
             dangerouslySetInnerHTML={{ __html: qrSvg }}
           />
           <p className="mt-2 text-sm text-muted-foreground">Muestra este código en caja</p>
         </section>
 
         {rewards.length > 0 && (
-          <section aria-label="Premios">
-            <h2 className="mb-1 text-sm font-medium">Premios</h2>
+          <section
+            aria-label="Premios"
+            className="rounded-2xl bg-card p-5 shadow-md shadow-foreground/5 ring-1 ring-foreground/10"
+          >
+            <h2 className="mb-1 text-sm font-semibold">Premios</h2>
             <ul>
               {rewards.map((r) => {
                 const s = rewardStatus(balance, r.cost);
                 return (
                   <li
                     key={r.id}
-                    className="flex items-center justify-between gap-2 border-b py-2.5 text-sm"
+                    className="flex items-center justify-between gap-2 border-b py-3 text-sm last:border-b-0"
                   >
                     <span>🎁 {r.name}</span>
                     <span

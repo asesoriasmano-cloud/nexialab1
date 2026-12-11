@@ -165,7 +165,7 @@ export function CajaConsole(props: {
       )}
 
       {notFound && (
-        <section className="space-y-3 rounded-xl border p-4 text-center">
+        <section className="space-y-3 rounded-2xl bg-card p-5 text-center shadow-md shadow-foreground/5 ring-1 ring-foreground/10">
           <p className="font-medium">No encontramos a ese cliente</p>
           <p className="text-sm text-muted-foreground">
             Pídele que escanee este código para inscribirse y aceptar el programa.
@@ -182,7 +182,10 @@ export function CajaConsole(props: {
       )}
 
       {card && (
-        <section aria-label="Cliente" className="space-y-4 rounded-xl border p-4">
+        <section
+          aria-label="Cliente"
+          className="space-y-4 rounded-2xl bg-card p-5 shadow-md shadow-foreground/5 ring-1 ring-foreground/10"
+        >
           <div>
             <p className="text-lg font-semibold">{card.customer}</p>
             <p className="text-sm text-muted-foreground">{formatPhoneCL(card.phone)}</p>
