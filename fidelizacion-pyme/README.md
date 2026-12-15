@@ -1,4 +1,4 @@
-# PuntoFiel (nombre de trabajo)
+# Soy Fiel
 
 SaaS de fidelización (sellos/puntos) para PYMEs chilenas. Lee `SPEC.md` y `CLAUDE.md`; la maqueta está en `mockup/index.html`.
 

@@ -1,4 +1,4 @@
--- Datos de demostración para mostrar PuntoFiel (NO es una migración ni se aplica solo).
+-- Datos de demostración para mostrar Soy Fiel (NO es una migración ni se aplica solo).
 -- Uso: crea tu cuenta en /registro, y ejecuta este script UNA vez en el editor SQL de Supabase
 -- cambiando __EMAIL__ por el correo con el que ingresaste. Deja un negocio «Café Peñuelas» (plan Pro) con
 -- programa de 8 sellos, 2 premios, 10 clientes y operaciones de los últimos 60 días. PIN de caja: 1234.

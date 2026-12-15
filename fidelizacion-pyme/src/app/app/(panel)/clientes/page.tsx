@@ -7,7 +7,7 @@ import { formatPhoneCL } from "@/lib/format";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Clientes — PuntoFiel" };
+export const metadata = { title: "Clientes — Soy Fiel" };
 
 type Row = {
   id: string;

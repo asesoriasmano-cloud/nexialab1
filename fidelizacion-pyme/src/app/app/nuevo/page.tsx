@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { CreateBusinessForm } from "@/components/create-business-form";
 import { getCurrentBusiness } from "@/lib/session";
 
-export const metadata = { title: "Crea tu negocio — PuntoFiel" };
+export const metadata = { title: "Crea tu negocio — Soy Fiel" };
 
 export default async function NuevoNegocioPage() {
   if (await getCurrentBusiness()) redirect("/app");

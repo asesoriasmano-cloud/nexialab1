@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Sin Supabase real: solo pantallas y guardias. El flujo con sesión llega en e2e de H6.
 test("/login muestra el acceso por correo y Google", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Ingresa a PuntoFiel" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ingresa a Soy Fiel" })).toBeVisible();
   await expect(page.getByLabel("Correo")).toBeVisible();
   await expect(page.getByRole("button", { name: "Enviarme un enlace de acceso" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Continuar con Google" })).toBeVisible();

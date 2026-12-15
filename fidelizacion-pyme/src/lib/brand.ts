@@ -1,3 +1,3 @@
-// Nombre de la marca en un solo lugar para lo nuevo (manifest de la app, etc.).
-// TODO(decisión): nombre definitivo; hoy "PuntoFiel" es de trabajo y ya existe una app con ese nombre en la App Store.
-export const BRAND_NAME = "PuntoFiel";
+// Nombre de la marca en un solo lugar para lo nuevo (manifest de la app, metadatos, etc.).
+// TODO(decisión): confirmar disponibilidad (dominio .cl en NIC Chile y marca en INAPI) antes de imprimir material.
+export const BRAND_NAME = "Soy Fiel";

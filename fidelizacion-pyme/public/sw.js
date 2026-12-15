@@ -1,6 +1,6 @@
 // Service worker mínimo de la tarjeta del cliente: si no hay señal, muestra la última tarjeta vista.
 // Solo toca navegaciones a /t/...; nunca cachea /t/<token>/data (debe estar siempre fresco).
-const CACHE = "puntofiel-tarjeta-v1";
+const CACHE = "soyfiel-tarjeta-v1";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {

@@ -6,7 +6,7 @@ import { Mockup } from "@/components/ui/mockup";
 import { cn } from "@/lib/utils";
 
 // Estructura y animaciones adaptadas de «Hero with Mockup» (21st.dev, @serafimcloud),
-// con los colores y textos de PuntoFiel y una maqueta del producto real en lugar de una captura.
+// con los colores y textos de Soy Fiel y una maqueta del producto real en lugar de una captura.
 const appear = "motion-safe:animate-appear motion-safe:opacity-0";
 
 function CardPreview() {

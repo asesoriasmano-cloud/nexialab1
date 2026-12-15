@@ -5,7 +5,7 @@ import { formatCLP } from "@/lib/format";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Transacciones — PuntoFiel" };
+export const metadata = { title: "Transacciones — Soy Fiel" };
 
 type One<T> = T | T[] | null;
 type Row = {

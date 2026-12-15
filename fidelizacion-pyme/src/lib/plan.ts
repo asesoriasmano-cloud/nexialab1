@@ -18,7 +18,7 @@ export type PlanNotice = { level: "info" | "warning"; text: string };
 
 /**
  * Aviso de upgrade del panel: nada hasta el 80 % del tope, advertencia desde ahí y bloqueo al llegar.
- * TODO(decisión): enlace de pago cuando se elija la pasarela; por ahora se pide el cambio al equipo de PuntoFiel.
+ * TODO(decisión): enlace de pago cuando se elija la pasarela; por ahora se pide el cambio al equipo de Soy Fiel.
  */
 export function planNotices(u: PlanUsage): PlanNotice[] {
   const out: PlanNotice[] = [];

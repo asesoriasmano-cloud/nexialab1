@@ -6,7 +6,7 @@ import { getPublicEnv } from "@/lib/env";
 import { getActiveProgram, getRewards } from "@/lib/queries";
 import { getCurrentBusiness } from "@/lib/session";
 
-export const metadata = { title: "Premios y QR — PuntoFiel" };
+export const metadata = { title: "Premios y QR — Soy Fiel" };
 
 export default async function PremiosPage() {
   const business = (await getCurrentBusiness())!;

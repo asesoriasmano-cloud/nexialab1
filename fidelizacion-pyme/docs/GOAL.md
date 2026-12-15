@@ -1,4 +1,4 @@
-# GOAL — Terminar el MVP de PuntoFiel (H1 → H6)
+# GOAL — Terminar el MVP de Soy Fiel (H1 → H6)
 
 **Objetivo:** dejar el MVP de `SPEC.md` funcionando de punta a punta y verificado: un negocio nuevo se registra, configura su programa de sellos o puntos, publica su QR, inscribe clientes, suma y canjea desde `/caja`, ve su panel y envía campañas manuales por WhatsApp, con límites por plan.
 

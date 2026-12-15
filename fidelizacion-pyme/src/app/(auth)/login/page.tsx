@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
 import { safeNext } from "@/lib/validation/auth";
 
-export const metadata = { title: "Ingresa a PuntoFiel — PuntoFiel" };
+export const metadata = { title: "Ingresa a Soy Fiel — Soy Fiel" };
 
 export default async function LoginPage({
   searchParams,
@@ -13,7 +13,7 @@ export default async function LoginPage({
   return (
     <>
       <header className="space-y-1 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">Ingresa a PuntoFiel</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Ingresa a Soy Fiel</h1>
         <p className="text-sm text-muted-foreground">
           Te enviamos un enlace por correo, sin contraseña.
         </p>

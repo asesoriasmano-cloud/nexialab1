@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
 import { safeNext } from "@/lib/validation/auth";
 
-export const metadata = { title: "Crea tu programa de fidelización — PuntoFiel" };
+export const metadata = { title: "Crea tu programa de fidelización — Soy Fiel" };
 
 export default async function RegistroPage({
   searchParams,

@@ -83,7 +83,7 @@ export default function Home() {
             <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
               <Stamp className="size-4" />
             </span>
-            PuntoFiel
+            Soy Fiel
           </span>
           <nav aria-label="Principal" className="flex items-center gap-1.5 text-sm">
             <Link href="/login" className="rounded-full px-3 py-2 font-medium hover:bg-muted">
@@ -230,7 +230,7 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-muted-foreground">
-        <span>© PuntoFiel — hecho para negocios de barrio en Chile</span>
+        <span>© Soy Fiel — hecho para negocios de barrio en Chile</span>
         <Link href="/privacidad" className="underline">
           Privacidad
         </Link>

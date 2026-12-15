@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/25">
           <Stamp className="size-4" aria-hidden />
         </span>
-        PuntoFiel
+        Soy Fiel
       </Link>
       <div className="space-y-6 rounded-3xl bg-card p-6 shadow-lg shadow-foreground/5 ring-1 ring-foreground/10">
         {children}

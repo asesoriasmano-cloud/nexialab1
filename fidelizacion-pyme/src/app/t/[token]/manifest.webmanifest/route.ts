@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCardByToken } from "@/lib/public";
 
 // Manifest por tarjeta: al instalarla, la app abre directo en /t/<token> con el color del negocio.
-// TODO(decisión): ícono con la marca de cada negocio (hoy es el de PuntoFiel).
+// TODO(decisión): ícono con la marca de cada negocio (hoy es el de Soy Fiel).
 export async function GET(_req: Request, { params }: { params: Promise<{ token: string }> }) {
   const token = (await params).token;
   const card = await getCardByToken(token);

@@ -9,7 +9,7 @@ import { cajaCookie } from "@/lib/caja-session";
 import { getCurrentBusiness, requireUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Caja — PuntoFiel", robots: { index: false } };
+export const metadata = { title: "Caja — Soy Fiel", robots: { index: false } };
 
 export default async function CajaPage() {
   await requireUser();

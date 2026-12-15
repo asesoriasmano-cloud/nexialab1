@@ -19,7 +19,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <Stamp className="size-5" aria-hidden />
           </span>
           <div>
-            <p className="text-xs text-muted-foreground">PuntoFiel</p>
+            <p className="text-xs text-muted-foreground">Soy Fiel</p>
             <p className="font-semibold leading-tight">{business.name}</p>
           </div>
         </div>

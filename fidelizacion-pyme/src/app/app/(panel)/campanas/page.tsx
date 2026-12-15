@@ -7,7 +7,7 @@ import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Campañas — PuntoFiel" };
+export const metadata = { title: "Campañas — Soy Fiel" };
 
 type Past = { id: string; name: string; segment: string; created_at: string };
 
@@ -53,7 +53,7 @@ export default async function CampanasPage({
     <section className="space-y-4">
       <h1 className="text-2xl font-semibold tracking-tight">Campañas por WhatsApp</h1>
       <p className="text-sm text-muted-foreground">
-        Elige a quién escribirle y envía el mensaje uno a uno desde tu WhatsApp. PuntoFiel no envía
+        Elige a quién escribirle y envía el mensaje uno a uno desde tu WhatsApp. Soy Fiel no envía
         nada por ti.
       </p>
 

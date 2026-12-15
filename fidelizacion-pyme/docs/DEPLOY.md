@@ -9,7 +9,7 @@ nada de esto está hecho todavía (ver «Pendientes que requieren a una persona�
 2. Aplica las migraciones **en orden** (`supabase/migrations/*.sql`): con la CLI, `supabase link --project-ref <ref>` y `supabase db push`.
    La primera (`20260101000000_init.sql`) es el esquema inicial; las demás son H1–H6.
 3. **Authentication → URL Configuration**:
-   - Site URL: la URL pública del sitio (p. ej. `https://puntofiel.vercel.app`).
+   - Site URL: la URL pública del sitio (p. ej. `https://soyfiel.vercel.app`).
    - Redirect URLs: `https://<tu-dominio>/auth/callback` (y `http://localhost:3000/auth/callback` para desarrollo).
 4. **Authentication → Providers**: deja activo «Email» (enlace mágico). Para Google, crea las credenciales OAuth en Google Cloud y pégalas ahí.
    Sin SMTP propio, Supabase limita los correos por hora: para producción configura un SMTP (Resend, SES…). TODO(decisión): proveedor de correo.

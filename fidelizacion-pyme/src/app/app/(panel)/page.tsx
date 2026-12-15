@@ -6,7 +6,7 @@ import { getActiveProgram, getRewards } from "@/lib/queries";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: "Panel — PuntoFiel" };
+export const metadata = { title: "Panel — Soy Fiel" };
 
 export default async function PanelHome() {
   const business = (await getCurrentBusiness())!;

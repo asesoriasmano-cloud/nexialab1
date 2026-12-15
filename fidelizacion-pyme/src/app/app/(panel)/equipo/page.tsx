@@ -5,7 +5,7 @@ import { getCurrentBusiness, requireUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { removeMember, revokeInvitation } from "./actions";
 
-export const metadata = { title: "Equipo — PuntoFiel" };
+export const metadata = { title: "Equipo — Soy Fiel" };
 
 type Member = { id: string; user_id: string; role: "owner" | "staff"; display_name: string | null };
 type Invitation = { id: string; email: string };

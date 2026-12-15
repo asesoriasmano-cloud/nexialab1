@@ -2,11 +2,17 @@
 
 ## Sin publicar
 
+### Cambio de nombre: PuntoFiel → Soy Fiel
+
+- «PuntoFiel» ya existía como app en la App Store (mismo rubro), así que la marca pasa a **Soy Fiel**. Se cambió en landing, ingreso/registro, panel, caja, títulos de página, textos legales, manifest, metadatos de iOS, README y guías. El nombre de la app vive en `src/lib/brand.ts`.
+- No se tocan `SPEC.md`, `CLAUDE.md`, `mockup/`, `supabase/schema.sql` ni la migración inicial (documentos de origen). Las entradas antiguas de este changelog conservan el nombre de trabajo.
+- TODO(decisión): confirmar el dominio (.cl en NIC Chile) y la marca en INAPI antes de imprimir material; ícono y logotipo propios (el actual es provisorio); renombrar el proyecto de Vercel y su URL `puntofiel-demo.vercel.app`.
+
 ### App móvil instalable (PWA)
 
 - App del comerciante: `manifest.webmanifest` en la raíz (abre en `/app`, pantalla completa, atajos «Abrir caja» y «Clientes» al mantener presionado el ícono en Android, ícono adaptable). Se instala desde el navegador sin tiendas. La tarjeta del cliente sigue con su propio manifest por tarjeta (`/t/<token>`), así que cada uno instala lo suyo.
 - Botón «Agregar a pantalla de inicio» (con ayuda para iPhone) al pie del panel y en la pantalla del PIN de la caja; se oculta si ya está instalada.
-- Metadatos de iOS (`apple-touch-icon`, modo app). Nombre de marca en `src/lib/brand.ts`. TODO(decisión): nombre definitivo (ya existe una app «PuntoFiel» en la App Store) e ícono propio; hoy se reutiliza el ícono actual.
+- Metadatos de iOS (`apple-touch-icon`, modo app). Nombre de marca en `src/lib/brand.ts`. TODO(decisión): ícono propio; hoy se reutiliza el ícono actual.
 - e2e del manifest: 43 en total.
 
 ### Rediseño visual

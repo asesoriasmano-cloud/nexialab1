@@ -55,7 +55,7 @@ export function InviteForm() {
       <Field
         id="email"
         label="Correo de la persona"
-        hint="Cuando entre a PuntoFiel con este correo, quedará en tu equipo como cajero."
+        hint="Cuando entre a Soy Fiel con este correo, quedará en tu equipo como cajero."
         error={e.email}
       >
         <Input

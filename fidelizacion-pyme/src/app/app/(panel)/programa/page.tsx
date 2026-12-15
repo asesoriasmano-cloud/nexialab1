@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActiveProgram, getBranding, hasCards } from "@/lib/queries";
 import { getCurrentBusiness } from "@/lib/session";
 
-export const metadata = { title: "Programa — PuntoFiel" };
+export const metadata = { title: "Programa — Soy Fiel" };
 
 export default async function ProgramaPage() {
   const business = (await getCurrentBusiness())!; // el layout del panel garantiza que existe

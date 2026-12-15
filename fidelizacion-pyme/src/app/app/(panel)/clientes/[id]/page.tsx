@@ -10,7 +10,7 @@ import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { UUID_RE } from "@/lib/caja";
 
-export const metadata = { title: "Cliente — PuntoFiel" };
+export const metadata = { title: "Cliente — Soy Fiel" };
 
 type Tx = {
   id: string;
