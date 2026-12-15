@@ -36,6 +36,35 @@ Por qué «activado» y no «registrado»: un negocio que crea la cuenta y no in
 
 **Indirecta — el cliente final.** No se le hace publicidad, pero ve «Soy Fiel» cada vez que abre su tarjeta. Es un canal de difusión (ver sección 9, idea de referidos).
 
+## 3b. Rubros para los pilotos
+
+Ranking de ajuste, puntuado de 1 a 5 por criterio. Es un criterio de trabajo, no una medición: se contrasta con los primeros pilotos.
+
+**Criterios:** F = frecuencia con que el cliente vuelve · P = si un premio de 1 en 8 compras es viable · M = mostrador visible para el QR y la caja · A = facilidad de hablar con el dueño · C = qué tan bien se ve en contenido.
+
+| #   | Rubro                              | F   | P   | M   | A   | C   | Total |
+| --- | ---------------------------------- | --- | --- | --- | --- | --- | ----- |
+| 1   | Cafeterías                         | 5   | 4   | 5   | 5   | 5   | 24    |
+| 2   | Barberías                          | 4   | 5   | 4   | 5   | 5   | 23    |
+| 3   | Heladerías                         | 4   | 4   | 5   | 5   | 5   | 23    |
+| 4   | Jugos, té y bubble tea             | 4   | 4   | 5   | 4   | 5   | 22    |
+| 5   | Peluquerías                        | 4   | 5   | 4   | 4   | 4   | 21    |
+| 6   | Salones de uñas                    | 4   | 5   | 3   | 4   | 5   | 21    |
+| 7   | Panaderías y pastelerías           | 5   | 3   | 4   | 4   | 4   | 20    |
+| 8   | Lavanderías                        | 4   | 4   | 4   | 4   | 3   | 19    |
+| 9   | Tiendas de mascotas                | 3   | 4   | 4   | 4   | 4   | 19    |
+| 10  | Sandwicherías y comida para llevar | 4   | 3   | 4   | 4   | 4   | 19    |
+
+Los empates se resolvieron por la facilidad de acceso al dueño.
+
+**Cómo usarlo:**
+
+- Los pilotos se concentran en **3 rubros**, para tener un caso por rubro. Sugerencia: cafeterías, barberías y heladerías, con un par de peluquerías si llegan fáciles.
+- Reparto sugerido de 8 pilotos: 3 cafeterías, 2 barberías, 2 heladerías y 1 del resto.
+- Las heladerías tienen una ventana de temporada: el verano 2026-27 en Chile. Sirven para un caso rápido, no para medir retención de largo plazo.
+- No conviene empezar por: automotoras, inmobiliarias, abogados, cadenas grandes, transporte ni negocios sin local.
+- Los guiones de los cinco primeros rubros están en `docs/GUIONES-CONTENIDO.md`.
+
 ## 4. Mensajes
 
 **Mensaje central:** _Tus clientes ya te quieren. Dales una razón para volver._
