@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### «Mis movimientos» en la tarjeta del cliente
+
+- Migración `20260109000000_h7_movimientos_cliente.sql`: `get_card` incluye las últimas 10 operaciones de la tarjeta (suma, canje, corrección). Cada compra repetida queda así registrada en las dos partes: el comerciante la ve en `/app/transacciones` y en la ficha del cliente, y el cliente la ve en su tarjeta, que se actualiza sola cada 10 s.
+- Privacidad: el cliente ve solo el tipo, la cantidad, el nombre del premio canjeado y la fecha en hora de Chile. No ve el monto de la compra, quién la registró ni el motivo interno de una anulación (se muestra como «Corrección»). Test `tests/db/h7.sql`.
+- La sección aparece siempre; sin operaciones dice «Aún no tienes movimientos». Si la app se despliega antes que la migración, la sección queda vacía en lugar de fallar.
+- Pruebas: 3 unitarias (textos, signo y fecha en hora de Chile) y el e2e del flujo completo verifica la suma y el canje en la tarjeta de la clienta: 119 unitarias y 43 e2e en total.
+
 ### Cambio de nombre: PuntoFiel → Soy Fiel
 
 - «PuntoFiel» ya existía como app en la App Store (mismo rubro), así que la marca pasa a **Soy Fiel**. Se cambió en landing, ingreso/registro, panel, caja, títulos de página, textos legales, manifest, metadatos de iOS, README y guías. El nombre de la app vive en `src/lib/brand.ts`.

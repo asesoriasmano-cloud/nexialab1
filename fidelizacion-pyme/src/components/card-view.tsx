@@ -4,6 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type CSSProperties } from "react";
 import { InstallButton, PrivacyActions, RegisterServiceWorker } from "@/components/card-extras";
 import {
+  movementDate,
+  movementDelta,
+  movementLabel,
   nextReward,
   progressPercent,
   rewardStatus,
@@ -50,6 +53,7 @@ export function CardView({
     );
 
   const { program, balance, rewards } = data;
+  const movements = data.movements ?? [];
   const unit = unitName(program.type, balance);
   const next = nextReward(balance, rewards);
   const grid =
@@ -171,6 +175,42 @@ export function CardView({
             </ul>
           </section>
         )}
+
+        <section
+          aria-label="Mis movimientos"
+          className="rounded-2xl bg-card p-5 shadow-md shadow-foreground/5 ring-1 ring-foreground/10"
+        >
+          <h2 className="mb-1 text-sm font-semibold">Mis movimientos</h2>
+          {movements.length === 0 ? (
+            <p className="py-2 text-sm text-muted-foreground">
+              Aún no tienes movimientos. Tu próxima visita aparecerá aquí.
+            </p>
+          ) : (
+            <ul>
+              {movements.map((m, i) => (
+                <li
+                  key={`${m.created_at}-${i}`}
+                  className="flex items-center justify-between gap-3 border-b py-3 text-sm last:border-b-0"
+                >
+                  <span>
+                    {movementLabel(m, program.type)}
+                    <span className="block text-xs text-muted-foreground">
+                      {movementDate(m.created_at)}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "whitespace-nowrap font-semibold tabular-nums",
+                      m.delta > 0 ? "text-primary" : "text-muted-foreground",
+                    )}
+                  >
+                    {movementDelta(m)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         <InstallButton />
         <PrivacyActions token={token} onDeleted={() => setDeleted(true)} />

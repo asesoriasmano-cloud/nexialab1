@@ -12,6 +12,16 @@ export type CardData = {
     points_per_1000: number | null;
   };
   rewards: { id: string; name: string; cost: number }[];
+  /** Últimas operaciones, la más reciente primero (migración H7). Opcional por si la app se despliega antes que la migración. */
+  movements?: Movement[];
+};
+
+/** Lo único que el cliente ve de cada operación: sin monto de la compra ni quién la registró. */
+export type Movement = {
+  kind: "earn" | "redeem" | "void" | "adjust";
+  delta: number;
+  reward: string | null;
+  created_at: string;
 };
 
 export const TOKEN_RE = /^[0-9a-f]{24}$/;
@@ -46,4 +56,38 @@ export function progressPercent(balance: number, rewards: { cost: number }[]): n
     .find((c) => c > balance);
   if (next === undefined) return 100;
   return Math.max(0, Math.min(100, Math.round((balance / next) * 100)));
+}
+
+/** Texto de una operación para «Mis movimientos». */
+export function movementLabel(m: Movement, type: "stamps" | "points"): string {
+  const n = Math.abs(m.delta);
+  const qty = `${n} ${unitName(type, n)}`;
+  switch (m.kind) {
+    case "earn":
+      return `Sumaste ${qty}`;
+    case "redeem":
+      return m.reward ? `Canjeaste «${m.reward}»` : "Canjeaste un premio";
+    case "void":
+      return "Corrección";
+    default:
+      return "Ajuste";
+  }
+}
+
+/** Cantidad con signo para mostrar al lado: «+1», «−8». */
+export function movementDelta(m: Movement): string {
+  if (m.delta === 0) return "0";
+  return `${m.delta > 0 ? "+" : "−"}${Math.abs(m.delta)}`;
+}
+
+/** Fecha corta en hora de Chile, igual en servidor y navegador (evita diferencias de hidratación). */
+export function movementDate(iso: string): string {
+  return new Intl.DateTimeFormat("es-CL", {
+    timeZone: "America/Santiago",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(iso));
 }

@@ -48,6 +48,10 @@ const publicCard = (c) => ({
   lifetime: c.balance,
   program: PROGRAM,
   rewards: REWARDS,
+  movements: c.txs
+    .slice(-10)
+    .reverse()
+    .map((t) => ({ kind: t.kind, delta: t.delta, reward: t.reason ?? null, created_at: t.at })),
 });
 const cajaCard = (c) => {
   const last = c.txs.at(-1);
@@ -76,8 +80,8 @@ const cajaCard = (c) => {
 };
 const cardById = (id) => [...cards.values()].find((c) => c.id === id);
 const requireSession = (s) => (caja.sessions.has(s) ? null : pgError("sesion_caja_invalida"));
-const tx = (c, kind, delta) => {
-  const t = { id: randomUUID(), kind, delta, at: new Date().toISOString() };
+const tx = (c, kind, delta, reason = null) => {
+  const t = { id: randomUUID(), kind, delta, reason, at: new Date().toISOString() };
   c.txs.push(t);
   return t;
 };
@@ -310,7 +314,7 @@ const rpc = {
     if (!r) return pgError("premio_invalido");
     if (c.balance < r.cost) return pgError("saldo_insuficiente");
     c.balance -= r.cost;
-    tx(c, "redeem", -r.cost);
+    tx(c, "redeem", -r.cost, r.name);
     return cajaCard(c);
   },
 

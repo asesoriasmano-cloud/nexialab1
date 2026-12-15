@@ -151,6 +151,8 @@ test("flujo completo: inscripción → sello en caja → tarjeta al día → pre
   await clienta.waitForURL(/\/t\/[0-9a-f]{24}$/);
   const token = clienta.url().split("/t/")[1];
   await expect(clienta.getByText("0 sellos")).toBeVisible();
+  const movimientos = clienta.getByRole("region", { name: "Mis movimientos" });
+  await expect(movimientos).toContainText("Aún no tienes movimientos");
 
   // 2. La dueña abre la caja, la busca por celular y suma un sello
   await openCaja(page);
@@ -168,6 +170,10 @@ test("flujo completo: inscripción → sello en caja → tarjeta al día → pre
     await refocus();
     await expect(clienta.getByText("1 sello", { exact: true })).toBeVisible({ timeout: 1500 });
   }).toPass({ timeout: 12_000 });
+  // El mismo sello queda registrado también en «Mis movimientos» de la clienta, sin monto ni nombre de la cajera
+  await expect(movimientos.getByRole("listitem")).toHaveCount(1);
+  await expect(movimientos).toContainText("Sumaste 1 sello");
+  await expect(movimientos).toContainText("+1");
 
   // 4. Tras varias visitas llega a la meta: la tarjeta avisa y la dueña canjea el premio
   await page.request.post(`${MOCK}/__mock/balance`, { data: { token, balance: 8 } });
@@ -185,4 +191,6 @@ test("flujo completo: inscripción → sello en caja → tarjeta al día → pre
     await refocus();
     await expect(clienta.getByText("0 sellos")).toBeVisible({ timeout: 1500 });
   }).toPass({ timeout: 12_000 });
+  await expect(movimientos).toContainText("Canjeaste «Café grande gratis»");
+  await expect(movimientos).toContainText("−8");
 });
