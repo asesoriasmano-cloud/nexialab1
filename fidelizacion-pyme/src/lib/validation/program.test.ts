@@ -18,6 +18,18 @@ describe("programSchema", () => {
     });
   });
 
+  it("la casilla «mostrar monto al cliente» llega como on y por defecto es falsa", () => {
+    const base = {
+      type: "stamps",
+      name: "A",
+      stamps_goal: "8",
+      min_amount_per_stamp: "0",
+      cooldown_minutes: "30",
+    };
+    expect(programSchema.parse(base).show_amounts).toBe(false);
+    expect(programSchema.parse({ ...base, show_amounts: "on" }).show_amounts).toBe(true);
+  });
+
   it("acepta puntos con expiración opcional vacía", () => {
     const r = programSchema.parse({
       type: "points",

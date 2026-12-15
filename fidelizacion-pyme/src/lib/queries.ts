@@ -10,6 +10,7 @@ export type Program = {
   points_per_1000: number | null;
   cooldown_minutes: number;
   points_expire_months: number | null;
+  show_amounts: boolean;
   active: boolean;
 };
 

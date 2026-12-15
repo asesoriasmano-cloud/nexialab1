@@ -45,7 +45,9 @@ begin
   end if;
   if m->2->>'kind' <> 'earn' or m->2->>'reward' is not null then raise exception 'una suma no lleva premio: %', m->2; end if;
   txt := m::text;
-  if txt like '%amount_clp%' or txt like '%4512%' then raise exception 'el cliente no debe ver el monto de la compra: %', txt; end if;
+  if exists (select 1 from json_array_elements(m) e where e->>'amount_clp' is not null) then
+    raise exception 'el cliente no debe ver el monto de la compra si el dueño no lo activó: %', txt;
+  end if;
   if txt like '%staff%' or txt like '%cajera%' or txt like '%error interno%' then
     raise exception 'el cliente no debe ver quién registró ni el motivo interno: %', txt;
   end if;

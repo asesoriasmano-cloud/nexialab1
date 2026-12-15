@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import { InstallButton, PrivacyActions, RegisterServiceWorker } from "@/components/card-extras";
 import {
   movementDate,
+  movementAmount,
   movementDelta,
   movementLabel,
   nextReward,
@@ -196,6 +197,7 @@ export function CardView({
                     {movementLabel(m, program.type)}
                     <span className="block text-xs text-muted-foreground">
                       {movementDate(m.created_at)}
+                      {movementAmount(m) && ` · ${movementAmount(m)}`}
                     </span>
                   </span>
                   <span

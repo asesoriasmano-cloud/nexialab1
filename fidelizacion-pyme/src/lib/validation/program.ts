@@ -15,6 +15,8 @@ const requiredInt = (min: number, max: number, msg: string) =>
 const base = {
   name: z.string().trim().min(1, "Ponle un nombre a tu programa.").max(60, "Máximo 60 caracteres."),
   cooldown_minutes: requiredInt(0, 1440, "Entre 0 y 1.440 minutos."),
+  /** Casilla del formulario: llega como "on" si está marcada y no llega si no. */
+  show_amounts: z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean()),
 };
 
 /** Reglas de SPEC §3 y §7. Debe coincidir con `programs_config_check` en SQL. */

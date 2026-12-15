@@ -1,3 +1,5 @@
+import { formatCLP } from "@/lib/format";
+
 /** Forma de `get_card(token)` (ver migración H3). */
 export type CardData = {
   business: { name: string; slug: string; color: string; logo_url: string | null };
@@ -21,6 +23,8 @@ export type Movement = {
   kind: "earn" | "redeem" | "void" | "adjust";
   delta: number;
   reward: string | null;
+  /** Solo viene si el dueño activó «mostrar monto» en el programa; en una corrección es el de la suma anulada. */
+  amount_clp?: number | null;
   created_at: string;
 };
 
@@ -90,4 +94,11 @@ export function movementDate(iso: string): string {
     minute: "2-digit",
     hour12: false,
   }).format(new Date(iso));
+}
+
+/** Monto de la compra para mostrar junto al movimiento («$25.000»), o null si el dueño no lo muestra. */
+export function movementAmount(m: Movement): string | null {
+  if (m.amount_clp == null) return null;
+  const text = formatCLP(m.amount_clp);
+  return m.kind === "void" ? `−${text}` : text;
 }

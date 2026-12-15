@@ -35,6 +35,7 @@ const USER = {
 /** token -> { id, name, phone, birthday, balance, consent_at, lastEarnAt, txs[] } */
 let cards = new Map();
 /** Estado de caja de la dueña: sesiones abiertas e intentos de PIN. */
+let showAmounts = false;
 let caja = { sessions: new Set(), failed: 0, lockedUntil: 0 };
 
 const pgError = (message, details = null) => ({
@@ -51,7 +52,13 @@ const publicCard = (c) => ({
   movements: c.txs
     .slice(-10)
     .reverse()
-    .map((t) => ({ kind: t.kind, delta: t.delta, reward: t.reason ?? null, created_at: t.at })),
+    .map((t) => ({
+      kind: t.kind,
+      delta: t.delta,
+      reward: t.reason ?? null,
+      amount_clp: showAmounts && t.amount != null ? t.amount : null,
+      created_at: t.at,
+    })),
 });
 const cajaCard = (c) => {
   const last = c.txs.at(-1);
@@ -80,8 +87,8 @@ const cajaCard = (c) => {
 };
 const cardById = (id) => [...cards.values()].find((c) => c.id === id);
 const requireSession = (s) => (caja.sessions.has(s) ? null : pgError("sesion_caja_invalida"));
-const tx = (c, kind, delta, reason = null) => {
-  const t = { id: randomUUID(), kind, delta, reason, at: new Date().toISOString() };
+const tx = (c, kind, delta, reason = null, amount = null) => {
+  const t = { id: randomUUID(), kind, delta, reason, amount, at: new Date().toISOString() };
   c.txs.push(t);
   return t;
 };
@@ -346,12 +353,20 @@ const server = createServer((req, res) => {
 
     // ---- Controles de prueba ----
     if (url.pathname === "/__mock/ping") return send(200, { ok: true });
-    if (url.pathname === "/__mock/reset") return ((cards = new Map()), send(200, { ok: true }));
+    if (url.pathname === "/__mock/reset")
+      return ((cards = new Map()), (showAmounts = false), send(200, { ok: true }));
     if (url.pathname === "/__mock/reset-caja")
       return ((caja = { sessions: new Set(), failed: 0, lockedUntil: 0 }), send(200, { ok: true }));
     if (url.pathname === "/__mock/balance") {
       const c = cards.get(body.token);
       if (c) c.balance = body.balance;
+      return send(200, { ok: !!c });
+    }
+    if (url.pathname === "/__mock/show-amounts")
+      return ((showAmounts = !!body.on), send(200, { ok: true }));
+    if (url.pathname === "/__mock/tx") {
+      const c = cards.get(body.token);
+      if (c) tx(c, body.kind, body.delta, body.reason ?? null, body.amount ?? null);
       return send(200, { ok: !!c });
     }
     if (url.pathname === "/__mock/backdate") {

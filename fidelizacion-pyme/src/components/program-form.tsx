@@ -135,6 +135,22 @@ export function ProgramForm({
         />
       </Field>
 
+      <label className="flex items-start gap-3 rounded-xl border p-3 text-sm">
+        <input
+          type="checkbox"
+          name="show_amounts"
+          defaultChecked={program?.show_amounts ?? false}
+          className="mt-0.5 size-5 shrink-0 accent-primary"
+        />
+        <span>
+          <span className="font-medium">Mostrar a mis clientes el monto de cada compra</span>
+          <span className="mt-0.5 block text-muted-foreground">
+            En «Mis movimientos» verán, por ejemplo, «Sumaste 25 puntos · $25.000». Solo se ve el
+            monto: nunca quién los atendió. Recomendado si acumulas por dinero gastado.
+          </span>
+        </span>
+      </label>
+
       <FormStatus state={state} />
       <Button type="submit" className="w-full" disabled={pending}>
         {pending ? "Guardando…" : program ? "Guardar programa" : "Crear programa"}

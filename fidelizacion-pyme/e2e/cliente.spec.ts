@@ -150,3 +150,31 @@ test("/privacidad explica los derechos del cliente", async ({ page }) => {
   await page.goto("/privacidad");
   await expect(page.getByRole("heading", { name: "Cómo cuidamos tus datos" })).toBeVisible();
 });
+
+test("«Mis movimientos» muestra el monto de la compra solo si el dueño lo activó", async ({
+  page,
+  request,
+}) => {
+  const token = await enrollAs(page, randomPhone());
+  const movimientos = page.getByRole("region", { name: "Mis movimientos" });
+  await request.post(`${MOCK}/__mock/tx`, {
+    data: { token, kind: "earn", delta: 1, amount: 12500 },
+  });
+  const refocus = () =>
+    page.evaluate(() => document.dispatchEvent(new Event("visibilitychange", { bubbles: true })));
+
+  // Apagado (lo normal): el cliente ve el sello, no el monto
+  await expect(async () => {
+    await refocus();
+    await expect(movimientos).toContainText("Sumaste 1 sello", { timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
+  await expect(movimientos).not.toContainText("$12.500");
+
+  // Activado por el dueño: aparece el monto junto a la fecha
+  await request.post(`${MOCK}/__mock/show-amounts`, { data: { on: true } });
+  await expect(async () => {
+    await refocus();
+    await expect(movimientos).toContainText("$12.500", { timeout: 1500 });
+  }).toPass({ timeout: 12_000 });
+  await request.post(`${MOCK}/__mock/show-amounts`, { data: { on: false } });
+});

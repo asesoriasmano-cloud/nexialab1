@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### Monto de cada compra visible para el cliente (opcional)
+
+- Migración `20260110000000_h8_monto_visible.sql`: columna `programs.show_amounts` (apagada por defecto) y `get_card` entrega el monto de cada suma en «Mis movimientos» solo si el dueño la activó. La corrección de una suma muestra el mismo monto con signo menos; los canjes no llevan monto.
+- Panel → Programa: casilla «Mostrar a mis clientes el monto de cada compra» (recomendada para programas que acumulan por dinero). El cliente ve, por ejemplo, «Sumaste 25 puntos · $25.000». Nunca ve quién lo atendió ni el motivo interno de una anulación.
+- Pruebas: `tests/db/h8.sql` (apagado, activado, anulación y reversión), validación de la casilla, formato del monto y un e2e que comprueba que el monto aparece solo al activarlo: 121 unitarias y 44 e2e en total.
+- Nota de despliegue: hay que aplicar la migración en la base de datos antes de que el panel guarde el programa (la columna nueva viaja en el guardado).
+
 ### «Mis movimientos» en la tarjeta del cliente
 
 - Migración `20260109000000_h7_movimientos_cliente.sql`: `get_card` incluye las últimas 10 operaciones de la tarjeta (suma, canje, corrección). Cada compra repetida queda así registrada en las dos partes: el comerciante la ve en `/app/transacciones` y en la ficha del cliente, y el cliente la ve en su tarjeta, que se actualiza sola cada 10 s.

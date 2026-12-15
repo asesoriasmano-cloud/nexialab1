@@ -22,3 +22,4 @@ psql -f tests/db/h4_equipo.sql
 psql -f tests/db/h5.sql
 psql -f tests/db/h6.sql
 psql -f tests/db/h7.sql
+psql -f tests/db/h8.sql

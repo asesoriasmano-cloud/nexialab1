@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  movementAmount,
   movementDate,
   movementDelta,
   movementLabel,
@@ -81,6 +82,13 @@ describe("Mis movimientos", () => {
     expect(movementDelta(mv({ delta: 1 }))).toBe("+1");
     expect(movementDelta(mv({ delta: -8 }))).toBe("−8");
     expect(movementDelta(mv({ delta: 0 }))).toBe("0");
+  });
+
+  it("el monto solo se muestra si el dueño lo activó (viene en el movimiento)", () => {
+    expect(movementAmount(mv({}))).toBeNull();
+    expect(movementAmount(mv({ amount_clp: null }))).toBeNull();
+    expect(movementAmount(mv({ amount_clp: 25000 }))).toBe("$25.000");
+    expect(movementAmount(mv({ kind: "void", delta: -25, amount_clp: 25000 }))).toBe("−$25.000");
   });
 
   it("la fecha se muestra en hora de Chile, sea cual sea la zona del equipo", () => {
