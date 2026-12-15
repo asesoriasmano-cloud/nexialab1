@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getPublicEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
-import { emailSchema, safeNext } from "@/lib/validation/auth";
+import { emailSchema, otpErrorMessage, safeNext } from "@/lib/validation/auth";
 
 export type AuthState = { error?: string; sent?: string } | undefined;
 
@@ -23,7 +23,7 @@ export async function signInWithEmail(_prev: AuthState, formData: FormData): Pro
     email: parsed.data,
     options: { emailRedirectTo: callbackUrl(next), shouldCreateUser: true },
   });
-  if (error) return { error: "No pudimos enviar el enlace. Inténtalo de nuevo en un momento." };
+  if (error) return { error: otpErrorMessage(error) };
   return { sent: parsed.data };
 }
 

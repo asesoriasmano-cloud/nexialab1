@@ -14,7 +14,7 @@ export function AuthForm({ next, urlError }: { next: string; urlError?: string }
   const [state, action, pending] = useActionState<AuthState, FormData>(signInWithEmail, undefined);
   const urlMessage =
     urlError === "enlace"
-      ? "El enlace expiró o ya fue usado. Pide uno nuevo."
+      ? "El enlace expiró, ya fue usado o lo abriste en otro navegador o dispositivo. Pide uno nuevo y ábrelo donde lo pediste."
       : urlError === "google"
         ? "No pudimos ingresar con Google. Inténtalo de nuevo."
         : undefined;
@@ -25,8 +25,9 @@ export function AuthForm({ next, urlError }: { next: string; urlError?: string }
       <div role="status" className="space-y-2 text-center">
         <p className="font-medium">Revisa tu correo 📬</p>
         <p className="text-sm text-muted-foreground">
-          Te enviamos un enlace a <strong>{state.sent}</strong>. Ábrelo desde este mismo celular
-          para ingresar.
+          Te enviamos un enlace a <strong>{state.sent}</strong>. Ábrelo en el mismo navegador y
+          dispositivo donde lo pediste. Pide solo uno: si lo pides varias veces, el servicio de
+          correo se bloquea unos minutos.
         </p>
       </div>
     );

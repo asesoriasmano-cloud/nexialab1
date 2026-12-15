@@ -31,3 +31,9 @@ test("un correo inválido muestra error en español", async ({ page }) => {
   await page.getByRole("button", { name: "Enviarme un enlace de acceso" }).click();
   await expect(page.getByText("Ingresa un correo válido.")).toBeVisible();
 });
+
+test("/auth/confirm sin token válido vuelve a /login con aviso", async ({ page }) => {
+  await page.goto("/auth/confirm?token_hash=x&type=desconocido");
+  await expect(page).toHaveURL(/\/login\?error=enlace/);
+  await expect(page.getByText(/Pide uno nuevo/)).toBeVisible();
+});

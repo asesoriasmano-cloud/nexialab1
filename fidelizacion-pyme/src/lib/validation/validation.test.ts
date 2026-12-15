@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emailSchema, safeNext } from "./auth";
+import { emailSchema, otpErrorMessage, parseEmailOtpType, safeNext } from "./auth";
 import { businessErrorMessage, createBusinessSchema, slugify } from "./business";
 
 describe("slugify", () => {
@@ -58,4 +58,19 @@ describe("safeNext", () => {
     ["/\\malo.com", "/app"],
     ["app", "/app"],
   ])("%s -> %s", (input, expected) => expect(safeNext(input)).toBe(expected));
+});
+
+describe("otpErrorMessage / parseEmailOtpType", () => {
+  it("distingue el límite de correos del error genérico", () => {
+    expect(otpErrorMessage({ status: 429 })).toMatch(/demasiados correos/);
+    expect(otpErrorMessage({ code: "over_email_send_rate_limit" })).toMatch(/demasiados correos/);
+    expect(otpErrorMessage({ status: 500 })).toMatch(/No pudimos enviar el enlace/);
+    expect(otpErrorMessage(null)).toMatch(/No pudimos enviar el enlace/);
+  });
+  it("solo acepta tipos de enlace conocidos", () => {
+    expect(parseEmailOtpType("email")).toBe("email");
+    expect(parseEmailOtpType("signup")).toBe("signup");
+    expect(parseEmailOtpType("otra-cosa")).toBeNull();
+    expect(parseEmailOtpType(null)).toBeNull();
+  });
 });

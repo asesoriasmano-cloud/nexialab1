@@ -13,6 +13,9 @@ nada de esto está hecho todavía (ver «Pendientes que requieren a una persona�
    - Redirect URLs: `https://<tu-dominio>/auth/callback` (y `http://localhost:3000/auth/callback` para desarrollo).
 4. **Authentication → Providers**: deja activo «Email» (enlace mágico). Para Google, crea las credenciales OAuth en Google Cloud, pégalas ahí y después agrega la variable `NEXT_PUBLIC_GOOGLE_AUTH=true` en Vercel (y vuelve a desplegar): hasta entonces el botón «Continuar con Google» no se muestra, porque con el proveedor apagado Supabase responde «provider is not enabled».
    Sin SMTP propio, Supabase limita los correos por hora: para producción configura un SMTP (Resend, SES…). TODO(decisión): proveedor de correo.
+   **Enlace que funciona desde cualquier dispositivo:** en **Authentication → Email Templates** edita las plantillas «Magic Link» y «Confirm signup» y cambia el botón/enlace por
+   `<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/app">Ingresar a Soy Fiel</a>`
+   (para «Confirm signup» usa `type=signup`). Así el enlace no depende del navegador que lo pidió. Con la plantilla original, el enlace solo funciona en el mismo navegador y dispositivo.
 5. Copia **Project URL** y la **anon / publishable key** (Settings → API). La clave `service_role` **no** se usa en este proyecto y no debe ir en Vercel ni en el repositorio.
 
 ## 2. Vercel

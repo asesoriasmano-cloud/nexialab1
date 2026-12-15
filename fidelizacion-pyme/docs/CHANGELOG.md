@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+### Acceso: enlace entre dispositivos y mensaje de límite de correos
+
+- Diagnóstico con los logs de Supabase: «No pudimos enviar el enlace» era el límite de correos del servicio gratuito (`429 over_email_send_rate_limit`) y «misma sesión» era el flujo PKCE (`bad_code_verifier`): el enlace solo servía en el navegador que lo pidió.
+- Nueva ruta `/auth/confirm` (`verifyOtp` con `token_hash`), que no depende del navegador. Requiere cambiar la plantilla de correo en Supabase (pasos en `docs/DEPLOY.md`); `/auth/callback` sigue funcionando.
+- El error de límite de correos ahora se explica por separado; los textos piden abrir el enlace donde se pidió y pedir solo uno.
+
 ### Acceso: Google oculto hasta que esté activado
 
 - El botón «Continuar con Google» llevaba a un error de Supabase («Unsupported provider: provider is not enabled») porque el proveedor no está habilitado en el proyecto. Ahora solo se muestra con `NEXT_PUBLIC_GOOGLE_AUTH=true`; sin ella queda el acceso por enlace al correo. Instrucciones en `docs/DEPLOY.md`.
