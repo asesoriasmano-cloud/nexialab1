@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+### Acceso: Google oculto hasta que esté activado
+
+- El botón «Continuar con Google» llevaba a un error de Supabase («Unsupported provider: provider is not enabled») porque el proveedor no está habilitado en el proyecto. Ahora solo se muestra con `NEXT_PUBLIC_GOOGLE_AUTH=true`; sin ella queda el acceso por enlace al correo. Instrucciones en `docs/DEPLOY.md`.
+
 ### Monto de cada compra visible para el cliente (opcional)
 
 - Migración `20260110000000_h8_monto_visible.sql`: columna `programs.show_amounts` (apagada por defecto) y `get_card` entrega el monto de cada suma en «Mis movimientos» solo si el dueño la activó. La corrección de una suma muestra el mismo monto con signo menos; los canjes no llevan monto.

@@ -6,6 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signInWithEmail, signInWithGoogle, type AuthState } from "@/app/(auth)/actions";
 
+// Google solo se muestra cuando el proveedor ya está activado en Supabase (ver docs/DEPLOY.md).
+// Sin eso, el botón llevaba a un error «provider is not enabled».
+const GOOGLE_ENABLED = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "true";
+
 export function AuthForm({ next, urlError }: { next: string; urlError?: string }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(signInWithEmail, undefined);
   const urlMessage =
@@ -52,15 +56,19 @@ export function AuthForm({ next, urlError }: { next: string; urlError?: string }
           {pending ? "Enviando…" : "Enviarme un enlace de acceso"}
         </Button>
       </form>
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" /> o <span className="h-px flex-1 bg-border" />
-      </div>
-      <form action={signInWithGoogle}>
-        <input type="hidden" name="next" value={next} />
-        <Button type="submit" variant="outline" className="w-full">
-          Continuar con Google
-        </Button>
-      </form>
+      {GOOGLE_ENABLED && (
+        <>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" /> o <span className="h-px flex-1 bg-border" />
+          </div>
+          <form action={signInWithGoogle}>
+            <input type="hidden" name="next" value={next} />
+            <Button type="submit" variant="outline" className="w-full">
+              Continuar con Google
+            </Button>
+          </form>
+        </>
+      )}
     </div>
   );
 }

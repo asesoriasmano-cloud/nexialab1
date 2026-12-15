@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 // Sin Supabase real: solo pantallas y guardias. El flujo con sesión llega en e2e de H6.
-test("/login muestra el acceso por correo y Google", async ({ page }) => {
+test("/login muestra el acceso por correo y esconde Google mientras no esté activado", async ({
+  page,
+}) => {
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: "Ingresa a Soy Fiel" })).toBeVisible();
   await expect(page.getByLabel("Correo")).toBeVisible();
   await expect(page.getByRole("button", { name: "Enviarme un enlace de acceso" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continuar con Google" })).toBeVisible();
+  // Sin NEXT_PUBLIC_GOOGLE_AUTH=true no hay botón: el proveedor no está habilitado en Supabase.
+  await expect(page.getByRole("button", { name: "Continuar con Google" })).toHaveCount(0);
 });
 
 test("/registro muestra el alta del dueño", async ({ page }) => {
