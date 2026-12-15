@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### App móvil instalable (PWA)
+
+- App del comerciante: `manifest.webmanifest` en la raíz (abre en `/app`, pantalla completa, atajos «Abrir caja» y «Clientes» al mantener presionado el ícono en Android, ícono adaptable). Se instala desde el navegador sin tiendas. La tarjeta del cliente sigue con su propio manifest por tarjeta (`/t/<token>`), así que cada uno instala lo suyo.
+- Botón «Agregar a pantalla de inicio» (con ayuda para iPhone) al pie del panel y en la pantalla del PIN de la caja; se oculta si ya está instalada.
+- Metadatos de iOS (`apple-touch-icon`, modo app). Nombre de marca en `src/lib/brand.ts`. TODO(decisión): nombre definitivo (ya existe una app «PuntoFiel» en la App Store) e ícono propio; hoy se reutiliza el ícono actual.
+- e2e del manifest: 43 en total.
+
 ### Rediseño visual
 
 - Tema cálido: fondo crema, bordes y grises con tinte cálido, ámbar (`--warm`) para destacar y radio de esquinas mayor. El verde de marca `#0F766E` no cambia; las tarjetas del cliente siguen tomando el color de cada negocio.

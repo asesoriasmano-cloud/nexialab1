@@ -2,6 +2,7 @@ import { Stamp } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/app/(auth)/actions";
+import { InstallButton } from "@/components/card-extras";
 import { PanelNav } from "@/components/panel-nav";
 import { getCurrentBusiness } from "@/lib/session";
 
@@ -30,6 +31,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </header>
       <PanelNav isOwner={business.role === "owner"} />
       {children}
+      <aside className="mx-auto mt-8 max-w-sm space-y-2 border-t pt-6 text-center">
+        <p className="text-sm text-muted-foreground">Ten la caja a un toque en tu celular.</p>
+        <InstallButton />
+      </aside>
     </div>
   );
 }

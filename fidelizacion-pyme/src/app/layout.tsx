@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "PuntoFiel — Fidelización para tu negocio",
   description:
     "Programa de fidelización digital con sellos o puntos para PYMEs chilenas. Sin app, sin hardware.",
+  applicationName: "PuntoFiel",
+  icons: { apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "PuntoFiel", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

@@ -33,3 +33,22 @@ test("la landing no se desborda en pantallas angostas", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("la app del comerciante se puede instalar: manifest con inicio en el panel y atajo a la caja", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    "href",
+    "/manifest.webmanifest",
+  );
+  const res = await request.get("/manifest.webmanifest");
+  expect(res.ok()).toBe(true);
+  const m = await res.json();
+  expect(m.display).toBe("standalone");
+  expect(m.start_url).toBe("/app");
+  expect(m.lang).toBe("es-CL");
+  expect(m.shortcuts.map((x: { url: string }) => x.url)).toContain("/caja");
+  expect(m.icons.some((i: { purpose?: string }) => i.purpose === "maskable")).toBe(true);
+});

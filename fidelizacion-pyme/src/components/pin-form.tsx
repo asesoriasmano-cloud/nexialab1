@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { unlockCaja, type PinState } from "@/app/caja/actions";
+import { InstallButton } from "@/components/card-extras";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -40,6 +41,7 @@ export function PinForm({ businessName }: { businessName: string }) {
           {pending ? "Abriendo…" : "Abrir caja"}
         </Button>
       </form>
+      <InstallButton />
     </main>
   );
 }
