@@ -101,6 +101,44 @@ test("anular la última operación pide motivo y devuelve el saldo", async ({ pa
   await expect(page.getByRole("status")).toHaveText("Operación anulada · saldo 0/8 ✔");
 });
 
+test("recuperar la tarjeta: se envía por WhatsApp solo al celular registrado", async ({
+  page,
+  request,
+}) => {
+  const { phone, token } = await createCustomer(request);
+  await openCaja(page);
+  await page.getByLabel("Celular del cliente").fill(phone);
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await expect(page.getByText("Camila Rojas")).toBeVisible();
+
+  await page.getByRole("button", { name: "¿Cambió de celular? Enviar su tarjeta" }).click();
+  await expect(page.getByText("Enviar tarjeta al celular registrado")).toBeVisible();
+
+  // El destino es el celular guardado del cliente, con el enlace de SU tarjeta en el mensaje.
+  const wa = page.getByRole("link", { name: "Abrir WhatsApp" });
+  const href = (await wa.getAttribute("href")) ?? "";
+  expect(href.startsWith(`https://wa.me/${phone.slice(1)}?text=`)).toBe(true);
+  expect(decodeURIComponent(href)).toContain(`/t/${token}`);
+
+  // Una nueva búsqueda cierra el panel: no queda el enlace de la tarjeta anterior en pantalla.
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await expect(page.getByText("Enviar tarjeta al celular registrado")).toBeHidden();
+});
+
+test("recuperar la tarjeta con la sesión de caja vencida vuelve a pedir el PIN", async ({
+  page,
+  request,
+}) => {
+  const { phone } = await createCustomer(request);
+  await openCaja(page);
+  await page.getByLabel("Celular del cliente").fill(phone);
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await expect(page.getByText("Camila Rojas")).toBeVisible();
+  await request.post(`${MOCK}/__mock/reset-caja`);
+  await page.getByRole("button", { name: "¿Cambió de celular? Enviar su tarjeta" }).click();
+  await expect(page.getByRole("heading", { name: "Abrir caja" })).toBeVisible();
+});
+
 test("cliente no encontrado muestra el QR para que se inscriba", async ({ page }) => {
   await openCaja(page);
   await page.getByLabel("Celular del cliente").fill("+56 9 0000 0001");

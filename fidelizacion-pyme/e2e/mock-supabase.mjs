@@ -296,6 +296,15 @@ const rpc = {
     return found ? cajaCard(found) : null;
   },
 
+  card_recovery_link: ({ p_session, p_card }) => {
+    const bad = requireSession(p_session);
+    if (bad) return bad;
+    const c = cardById(p_card);
+    if (!c) return pgError("tarjeta_no_encontrada");
+    const token = [...cards.entries()].find(([, v]) => v === c)?.[0];
+    return { token, customer: c.name, phone: c.phone, business: BUSINESS.name };
+  },
+
   add_transaction: ({ p_session, p_card, p_amount_clp }) => {
     const bad = requireSession(p_session);
     if (bad) return bad;

@@ -2,7 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { earn, lockCaja, redeem, searchCard, voidOperation } from "@/app/caja/actions";
+import {
+  earn,
+  lockCaja,
+  recoveryLink,
+  redeem,
+  searchCard,
+  voidOperation,
+} from "@/app/caja/actions";
 import { QrScanner, scannerSupported } from "@/components/qr-scanner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +22,7 @@ import {
   VOID_REASONS,
   type CajaCard,
   type CajaResult,
+  type RecoveryResult,
 } from "@/lib/caja";
 import { formatPhoneCL } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -36,6 +44,8 @@ export function CajaConsole(props: {
   const [scanning, setScanning] = useState(false);
   const [voiding, setVoiding] = useState(false);
   const [reason, setReason] = useState("");
+  const [recovery, setRecovery] = useState<RecoveryResult>();
+  const [copied, setCopied] = useState(false);
   const [cooldownEnd, setCooldownEnd] = useState(0);
   const [now, setNow] = useState(() => Date.now());
 
@@ -78,6 +88,7 @@ export function CajaConsole(props: {
   const search = (q: string) => {
     setAmount("");
     setVoiding(false);
+    setRecovery(undefined);
     setNotFound(false);
     setCard(null);
     return run(() => searchCard(q), false);
@@ -89,6 +100,26 @@ export function CajaConsole(props: {
     void search(value);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  async function startRecovery(cardId: string) {
+    setBusy(true);
+    setMessage(undefined);
+    setCopied(false);
+    const r = await recoveryLink(cardId);
+    setBusy(false);
+    if (r.locked) return router.refresh();
+    if (r.error) return setMessage({ kind: "error", text: r.error });
+    setRecovery(r);
+  }
+
+  async function copyRecovery(url: string) {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      setMessage({ kind: "error", text: "No pudimos copiar el enlace. Usa WhatsApp." });
+    }
+  }
 
   const needsAmount = card ? amountRequired(card.program) : false;
   const amountValue = amount.trim() === "" ? null : Number(amount.replace(/\D/g, ""));
@@ -265,6 +296,57 @@ export function CajaConsole(props: {
               ))}
             </div>
           )}
+
+          <div className="space-y-2">
+            {!recovery ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full text-muted-foreground"
+                disabled={busy}
+                onClick={() => startRecovery(card.card_id)}
+              >
+                ¿Cambió de celular? Enviar su tarjeta
+              </Button>
+            ) : (
+              <div className="space-y-2 rounded-lg bg-muted/50 p-3">
+                <p className="text-sm font-medium">Enviar tarjeta al celular registrado</p>
+                <p className="text-xs text-muted-foreground">
+                  Se envía solo a {formatPhoneCL(recovery.phone ?? card.phone)}. Pídele que abra el
+                  enlace en su celular nuevo.
+                </p>
+                <div className="flex gap-2">
+                  {recovery.whatsapp && (
+                    <a
+                      href={recovery.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground"
+                    >
+                      Abrir WhatsApp
+                    </a>
+                  )}
+                  {recovery.url && (
+                    <Button
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => copyRecovery(recovery.url!)}
+                    >
+                      {copied ? "Copiado ✔" : "Copiar enlace"}
+                    </Button>
+                  )}
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => setRecovery(undefined)}
+                >
+                  Cerrar
+                </Button>
+              </div>
+            )}
+          </div>
 
           {card.last_transaction?.voidable && !voiding && (
             <Button

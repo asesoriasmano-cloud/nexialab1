@@ -2,14 +2,20 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { waLink } from "@/lib/campaigns";
 import {
   cajaErrorMessage,
+  recoveryMessage,
+  recoveryUrl,
   UUID_RE,
   unlockErrorMessage,
   type CajaCard,
   type CajaResult,
+  type CardRecovery,
+  type RecoveryResult,
 } from "@/lib/caja";
 import { cajaCookie } from "@/lib/caja-session";
+import { getPublicEnv } from "@/lib/env";
 import { getCurrentBusiness } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
@@ -132,4 +138,30 @@ export async function voidOperation(txId: string, reason: string): Promise<CajaR
     p_reason: String(reason ?? "").slice(0, 200),
   });
   return toResult(data, error);
+}
+
+/**
+ * Recuperar la tarjeta: el cliente cambió de celular y no puede abrirla. El enlace se envía por WhatsApp al
+ * celular REGISTRADO (el de la base de datos), nunca a uno que se escriba aquí.
+ */
+export async function recoveryLink(cardId: string): Promise<RecoveryResult> {
+  const ctx = await context();
+  if (!ctx?.session || !UUID_RE.test(ctx.session)) return { locked: true };
+  if (!UUID_RE.test(cardId)) return { error: cajaErrorMessage("tarjeta_no_encontrada") };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("card_recovery_link", {
+    p_session: ctx.session,
+    p_card: cardId,
+  });
+  if (error?.message === "sesion_caja_invalida") return { locked: true };
+  if (error || !data) return { error: cajaErrorMessage(error?.message) };
+
+  const r = data as CardRecovery;
+  const url = recoveryUrl(getPublicEnv().NEXT_PUBLIC_SITE_URL, r.token);
+  return {
+    url,
+    phone: r.phone,
+    whatsapp: waLink(r.phone, recoveryMessage(r.customer, r.business, url)) ?? undefined,
+  };
 }

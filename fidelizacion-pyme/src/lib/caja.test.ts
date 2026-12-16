@@ -3,6 +3,8 @@ import {
   amountRequired,
   cajaErrorMessage,
   formatWait,
+  recoveryMessage,
+  recoveryUrl,
   successMessage,
   unlockErrorMessage,
   type CajaCard,
@@ -119,5 +121,19 @@ describe("successMessage", () => {
     expect(
       successMessage(card({ last_transaction: { ...card().last_transaction!, kind: "void" } })),
     ).toMatch(/anulada/);
+  });
+});
+
+describe("recuperar la tarjeta", () => {
+  it("arma el enlace sin barras duplicadas", () => {
+    expect(recoveryUrl("https://soyfiel.cl", "abc123")).toBe("https://soyfiel.cl/t/abc123");
+    expect(recoveryUrl("https://soyfiel.cl/", "abc123")).toBe("https://soyfiel.cl/t/abc123");
+  });
+  it("el mensaje usa el primer nombre, el negocio y el enlace", () => {
+    const m = recoveryMessage("Camila Rojas", "Café Peñuelas", "https://x.cl/t/abc");
+    expect(m).toContain("Hola Camila,");
+    expect(m).toContain("Café Peñuelas");
+    expect(m).toContain("https://x.cl/t/abc");
+    expect(m).not.toContain("Rojas");
   });
 });

@@ -145,3 +145,29 @@ export const VOID_REASONS = [
   "Cliente equivocado",
   "Cliente se arrepintió",
 ] as const;
+
+/** Respuesta de `card_recovery_link` (ver migración H9). */
+export type CardRecovery = { token: string; customer: string; phone: string; business: string };
+
+/** Enlace de la tarjeta del cliente. */
+export function recoveryUrl(siteUrl: string, token: string): string {
+  return `${siteUrl.replace(/\/+$/, "")}/t/${token}`;
+}
+
+/** Mensaje que la caja envía por WhatsApp al celular registrado del cliente. */
+export function recoveryMessage(customer: string, business: string, url: string): string {
+  const first = customer.trim().split(/\s+/)[0] || "";
+  return `Hola ${first}, esta es tu tarjeta de ${business}: ${url}\nÁbrela y guárdala en la pantalla de inicio de tu celular. Es personal: no la compartas.`;
+}
+
+/** Resultado de pedir el enlace de recuperación desde la caja. */
+export type RecoveryResult = {
+  /** Enlace de WhatsApp al celular registrado, con el mensaje listo. */
+  whatsapp?: string;
+  /** Enlace de la tarjeta, por si no hay WhatsApp. */
+  url?: string;
+  /** Celular registrado al que se enviará (E.164). */
+  phone?: string;
+  locked?: boolean;
+  error?: string;
+};
