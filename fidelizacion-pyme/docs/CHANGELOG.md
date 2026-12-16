@@ -7,6 +7,7 @@
 - `docs/PRODUCCION-ANUNCIO.md` explica cómo se hizo el anuncio (Remotion, locución, sincronización) y deja la regla de crédito «Desarrollado por Nexia Lab».
 - Fuente del anuncio en `marketing/anuncio-remotion/` (independiente de la app; fuera de lint, tipos y formato).
 - `docs/UGC-VIDEO-PROMPT.md`: prompt listo para un video UGC de la clienta que sale del local con su regalo.
+- Método fijo: los UGC se generan a mano en Flow; animaciones, subtítulos y textos van en Remotion.
 
 ### Acceso con correo y contraseña
 

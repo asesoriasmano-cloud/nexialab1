@@ -6,6 +6,16 @@ Registro del proceso para repetirlo (otros rubros, otras versiones). Fuente en `
 
 **Créditos: «Desarrollado por Nexia Lab».** El anuncio v2 (23 s) **no** lo incluye: se omitió y queda pendiente. En cada pieza nueva (video, landing, cierre, descripción del post) debe aparecer.
 
+## Método de trabajo (regla fija)
+
+| Qué                                                                                                                | Con qué                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Video **UGC** (personas, escenas filmadas)                                                                         | **Flow, manual.** Lo genera el dueño en Flow; el asistente solo redacta el prompt (`docs/UGC-VIDEO-PROMPT.md`). No se genera con APIs ni herramientas de pago del asistente. |
+| Animaciones, **subtítulos**, textos encima, rotulaciones, cierres, insertos de pantalla de la app, mezcla de audio | **Remotion** (`marketing/anuncio-remotion/`). Nunca dentro del generador de video: los textos salen deformados.                                                              |
+| Voz / locución                                                                                                     | Google AI Studio (la genera el dueño).                                                                                                                                       |
+
+Flujo típico de una pieza UGC: prompt (asistente) → clip en Flow (dueño) → Remotion (texto, subtítulos, inserto real de la tarjeta, cierre con «Desarrollado por Nexia Lab», música) → render.
+
 ## Resultado
 
 - `anuncio-soyfiel-v2.mp4`: vertical 1080×1920, 30 fps, 23 s, h264 + audio AAC. Locución en español de Chile, sin música ni efectos todavía.

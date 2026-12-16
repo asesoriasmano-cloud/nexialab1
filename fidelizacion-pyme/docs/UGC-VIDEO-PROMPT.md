@@ -1,6 +1,6 @@
 # Video UGC: la clienta que sale del local con su regalo
 
-Prompt listo para copiar (generador de video con Seedance u otro compatible). Hecho con la skill `nim:nim-ugc-prompts`. **Crédito en el posteo: «Desarrollado por Nexia Lab».**
+Prompt listo para copiar. **Los UGC se generan a mano en Flow**; subtítulos, textos y animaciones se agregan después en Remotion (ver `docs/PRODUCCION-ANUNCIO.md`). Hecho con la skill `nim:nim-ugc-prompts`; si Flow responde mejor a otro formato, se ajusta el texto, no el guion. **Crédito en el posteo: «Desarrollado por Nexia Lab».**
 
 ## Concepto
 
@@ -73,11 +73,11 @@ No subtitles. No text overlays. No readable signs or logos. No readable phone sc
 - **C, picardía de marca:** «Hay clientes fieles… y clientes que se hacen los fieles hasta completar la tarjeta. Yo ya completé la mía. Soy Fiel.»
 - **D, para dueños de local** (otra escena: una dueña tras el mostrador): «Tus clientes ya vienen. Que vuelvan una y otra vez. Soy Fiel: tarjeta de sellos en el celular, sin app.»
 
-## Parámetros del generador
+## Parámetros en Flow
 
-- Modelo: Seedance (imagen a video con referencias), 9:16, 12 s (si el tope es 10 s, partir en dos clips: líneas 1–2 y línea 3, y unir con corte).
-- Sonido nativo activado si no se entrega `@audio1`.
-- Generar 2–3 variantes con distinta semilla y elegir la que mejor sincroniza los labios.
+- Vertical 9:16, 12 s en total. Si Flow limita la duración por clip, partir en dos clips (líneas 1–2 y línea 3) y unir con corte en Remotion.
+- Cargar las referencias de personaje, local y helado como imágenes; si hay locución de AI Studio, usarla como guía de voz o ponerla en Remotion.
+- Generar 2–3 variantes y elegir la que mejor sincroniza los labios.
 
 ## Después de generar
 
