@@ -2,6 +2,19 @@
 
 ## Sin publicar
 
+### Recuperar la tarjeta de un cliente desde la caja
+
+- Problema: si el cliente cambia de celular y vuelve a escanear el QR, su número ya está inscrito y la app no le entrega la tarjeta (a propósito: si lo hiciera, cualquiera podría abrir la tarjeta de otra persona escribiendo su número). El historial no se pierde, pero el cliente no podía abrirla.
+- Migración `20260111000000_h9_recuperar_tarjeta.sql`: `card_recovery_link(sesión de caja, tarjeta)`. Exige la sesión de caja vigente de ese usuario en ese negocio y entrega el enlace solo cuando se pide (no viaja en cada búsqueda). La ejecuta solo un usuario autenticado.
+- Caja: botón «¿Cambió de celular? Enviar su tarjeta» en la ficha del cliente. Abre WhatsApp con el mensaje y el enlace **al celular registrado** (no a un número escrito) y permite copiar el enlace. Se cierra al hacer otra búsqueda.
+- Pruebas: `tests/db/h9.sql` (sesión válida, sesión inventada o de otro negocio, anónimo sin permiso, y que `enroll_customer` sigue sin devolver el token), 2 unitarias y 2 e2e: 127 unitarias y 47 e2e en total.
+- Pendiente (`TODO(decisión)`): «cambiar celular» desde la ficha del cliente (hoy quien cambia de número empieza de cero) y registrar quién pidió el enlace.
+- Nota de despliegue: hay que aplicar la migración en la base de datos antes de que el botón funcione.
+
+### Piloto de un negocio de visita espaciada
+
+- `docs/PILOTO-LUBRIMAX.md`: plan de caso de éxito con un lubricentro/estética automotriz (lavados y extras): configuración propuesta, preguntas al dueño, medición y criterio de «no hay caso».
+
 ### Marketing: documentación del anuncio y del video UGC
 
 - `docs/PRODUCCION-ANUNCIO.md` explica cómo se hizo el anuncio (Remotion, locución, sincronización) y deja la regla de crédito «Desarrollado por Nexia Lab».
