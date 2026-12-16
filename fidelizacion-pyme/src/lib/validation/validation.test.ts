@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { emailSchema, otpErrorMessage, parseEmailOtpType, safeNext } from "./auth";
+import {
+  emailSchema,
+  otpErrorMessage,
+  parseEmailOtpType,
+  passwordSchema,
+  safeNext,
+  signInErrorMessage,
+  signUpErrorMessage,
+} from "./auth";
 import { businessErrorMessage, createBusinessSchema, slugify } from "./business";
 
 describe("slugify", () => {
@@ -72,5 +80,21 @@ describe("otpErrorMessage / parseEmailOtpType", () => {
     expect(parseEmailOtpType("signup")).toBe("signup");
     expect(parseEmailOtpType("otra-cosa")).toBeNull();
     expect(parseEmailOtpType(null)).toBeNull();
+  });
+});
+
+describe("contraseña", () => {
+  it("exige entre 8 y 72 caracteres", () => {
+    expect(passwordSchema.safeParse("corta").success).toBe(false);
+    expect(passwordSchema.safeParse("suficiente1").success).toBe(true);
+    expect(passwordSchema.safeParse("x".repeat(73)).success).toBe(false);
+  });
+  it("traduce los errores de ingreso y alta", () => {
+    expect(signInErrorMessage({ code: "invalid_credentials" })).toMatch(/incorrectos/);
+    expect(signInErrorMessage({ code: "email_not_confirmed" })).toMatch(/confirma tu correo/);
+    expect(signInErrorMessage({ status: 429 })).toMatch(/demasiados correos/);
+    expect(signUpErrorMessage({ code: "weak_password" })).toMatch(/muy débil/);
+    expect(signUpErrorMessage({ code: "user_already_exists" })).toMatch(/ya tiene cuenta/);
+    expect(signUpErrorMessage(null)).toMatch(/No pudimos completar/);
   });
 });

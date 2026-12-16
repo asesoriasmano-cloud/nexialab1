@@ -14,9 +14,7 @@ export default async function LoginPage({
     <>
       <header className="space-y-1 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">Ingresa a Soy Fiel</h1>
-        <p className="text-sm text-muted-foreground">
-          Te enviamos un enlace por correo, sin contraseña.
-        </p>
+        <p className="text-sm text-muted-foreground">Ingresa con tu correo y tu contraseña.</p>
       </header>
       <AuthForm next={safeNext(next)} urlError={error} />
       <p className="text-center text-sm text-muted-foreground">

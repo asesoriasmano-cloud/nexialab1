@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### Acceso con correo y contraseña
+
+- Ingreso y registro con correo y contraseña (mín. 8 caracteres), sin correos en cada ingreso. El enlace por correo sigue como alternativa («Prefiero recibir un enlace»). Motivo: en el celular, la app instalada y el navegador guardan la sesión por separado, y el enlace del correo abre el navegador, no la app.
+- Nueva sección «Cuenta» en el panel para crear o cambiar la contraseña (quien ya entraba con enlace no tiene una todavía).
+- Mensajes de error en español para credenciales incorrectas, correo sin confirmar, contraseña débil, correo ya registrado y límite de correos.
+- Sin migración: Supabase maneja las contraseñas. Requiere mantener «Confirm email» activado (ver `docs/DEPLOY.md`).
+
 ### Acceso: enlace entre dispositivos y mensaje de límite de correos
 
 - Diagnóstico con los logs de Supabase: «No pudimos enviar el enlace» era el límite de correos del servicio gratuito (`429 over_email_send_rate_limit`) y «misma sesión» era el flujo PKCE (`bad_code_verifier`): el enlace solo servía en el navegador que lo pidió.

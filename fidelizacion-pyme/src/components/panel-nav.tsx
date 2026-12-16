@@ -12,6 +12,7 @@ const links = [
   { href: "/app/programa", label: "Programa", ownerOnly: true },
   { href: "/app/premios", label: "Premios y QR", ownerOnly: true },
   { href: "/app/equipo", label: "Equipo", ownerOnly: false },
+  { href: "/app/cuenta", label: "Cuenta", ownerOnly: false },
 ];
 
 export function PanelNav({ isOwner }: { isOwner: boolean }) {
