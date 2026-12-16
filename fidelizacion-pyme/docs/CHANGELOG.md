@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+### Marketing: documentación del anuncio y del video UGC
+
+- `docs/PRODUCCION-ANUNCIO.md` explica cómo se hizo el anuncio (Remotion, locución, sincronización) y deja la regla de crédito «Desarrollado por Nexia Lab».
+- Fuente del anuncio en `marketing/anuncio-remotion/` (independiente de la app; fuera de lint, tipos y formato).
+- `docs/UGC-VIDEO-PROMPT.md`: prompt listo para un video UGC de la clienta que sale del local con su regalo.
+
 ### Acceso con correo y contraseña
 
 - Ingreso y registro con correo y contraseña (mín. 8 caracteres), sin correos en cada ingreso. El enlace por correo sigue como alternativa («Prefiero recibir un enlace»). Motivo: en el celular, la app instalada y el navegador guardan la sesión por separado, y el enlace del correo abre el navegador, no la app.
