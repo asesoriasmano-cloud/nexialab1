@@ -49,7 +49,7 @@ Fecha de revisión: **17 dic 2026**. Fuente: las páginas públicas de cada empr
 
 | Tema                               | Soy Fiel (hoy)                                                      | FidelidApp                                     | Puntospoint                       | Bioflow                |
 | ---------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------- | ---------------------- |
-| **Precio de entrada**              | Plan Gratis (hasta 50 clientes); planes pagos **sin definir**       | $49.000 + IVA por sucursal al mes              | A cotizar                         | Gratis / ~US$10 al mes |
+| **Precio de entrada**              | Prueba de 14 días sin costo; luego **desde $24.990 al mes**         | $49.000 + IVA por sucursal al mes              | A cotizar                         | Gratis / ~US$10 al mes |
 | **Autoservicio en minutos**        | Sí (≈10 min)                                                        | Prueba de 14 días; «te lo dejamos funcionando» | No: 9–12 semanas                  | Sí                     |
 | **Cliente sin app**                | Sí, QR + tarjeta en el celular                                      | Sí                                             | App web por WhatsApp              | Sí                     |
 | **Identificación del cliente**     | Celular (+56 9)                                                     | QR / WhatsApp                                  | WhatsApp                          | Correo                 |
@@ -72,7 +72,7 @@ Ordenado por valor para un negocio de barrio y esfuerzo. **Ninguna de estas idea
 1. **Oferta «te lo dejamos funcionando» para los primeros 20 negocios** (la lleva FidelidApp en su portada). Para nosotros: armamos el programa con el dueño y le dejamos el QR listo (kit de QR). Encaja con la oferta de acceso temprano de la estrategia. Es posible porque el producto es de autoservicio y el armado toma minutos.
 2. **Titular por el dolor:** «Vienen una vez y no vuelven» (FidelidApp) es más fuerte que un titular de beneficios. Probar una variante en la landing y en los reels (nuestro titular oficial se mantiene).
 3. **Convertir lo manual en ventaja honesta:** FidelidApp y Puntospoint venden WhatsApp automático y con la API oficial. Nosotros enviamos desde **el propio número del dueño, uno por uno**, y eso es un argumento: sin trámite con Meta, sin costo por mensaje, y sin parecer masivo. Solo se afirma lo que el producto hace.
-4. **Mostrar precios en la landing** cuando se definan: FidelidApp los publica y eso reduce la fricción. Referencia para decidir: su plan de entrada cuesta **$49.000 + IVA por sucursal al mes**; los precios que teníamos pensados para Soy Fiel son bastante menores (decisión pendiente).
+4. **Mostrar precios en la landing** cuando se definan: FidelidApp los publica y eso reduce la fricción. Referencia para decidir: su plan de entrada cuesta **$49.000 + IVA por sucursal al mes**; el dueño definió que Soy Fiel parte en **$24.990 al mes** tras una prueba de 14 días sin costo (ya implementado), cerca de la mitad.
 5. **Páginas por rubro y preguntas frecuentes** para SEO, como Puntospoint (ya está en el plan de contenidos).
 6. **Casos con cifras reales y verificables** (Lubrimax será el primero). No copiar el estilo de cifras sin fuente.
 
@@ -91,14 +91,14 @@ Ordenado por valor para un negocio de barrio y esfuerzo. **Ninguna de estas idea
 
 ## 5. En qué podemos diferenciarnos
 
-| Diferenciador                                              | Por qué importa                                                                                                                         | Cómo se prueba                                            |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Plan gratis permanente y precio bajo**                   | FidelidApp parte en $49.000 + IVA por sucursal; Puntospoint, a cotizar. Para un local pequeño, entrar sin pagar es una puerta distinta. | Si el plan gratis genera negocios activados.              |
-| **Autoservicio en 10 minutos**                             | Frente a «te lo instalamos» (semanas) o prueba de 14 días.                                                                              | Tiempo real de alta de un piloto (mide en el piloto).     |
-| **Una sola cosa, bien hecha: la tarjeta de sellos/puntos** | Negocios chicos que no quieren un CRM ni una agenda. Mensaje: «no es un sistema grande, es la tarjeta que sí se usa».                   | Cuántos pilotos usan la caja sin ayuda desde la semana 2. |
-| **WhatsApp desde tu propio número**                        | Sin cuenta de empresa verificada, sin costo por mensaje.                                                                                | Uso de campañas en pilotos Pro.                           |
-| **Caja con PIN y antifraude**                              | Confianza para el dueño que delega en el cajero.                                                                                        | Operaciones anuladas y sospechosas en pilotos.            |
-| **Hecho para Chile, con picardía**                         | Celular +56, CLP, textos chilenos, la marca «Soy Fiel» con humor; Bioflow es global.                                                    | Respuesta a la portada «¿Eres fiel o infiel?».            |
+| Diferenciador                                              | Por qué importa                                                                                                                                             | Cómo se prueba                                            |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Precio de entrada bajo y prueba sin costo**              | FidelidApp parte en $49.000 + IVA por sucursal (también con 14 días de prueba); Puntospoint, a cotizar. Soy Fiel: $24.990 y 14 días sin costo, sin tarjeta. | Si la prueba termina en negocios que pagan.               |
+| **Autoservicio en 10 minutos**                             | Frente a «te lo instalamos» (semanas) o prueba de 14 días.                                                                                                  | Tiempo real de alta de un piloto (mide en el piloto).     |
+| **Una sola cosa, bien hecha: la tarjeta de sellos/puntos** | Negocios chicos que no quieren un CRM ni una agenda. Mensaje: «no es un sistema grande, es la tarjeta que sí se usa».                                       | Cuántos pilotos usan la caja sin ayuda desde la semana 2. |
+| **WhatsApp desde tu propio número**                        | Sin cuenta de empresa verificada, sin costo por mensaje.                                                                                                    | Uso de campañas en pilotos Pro.                           |
+| **Caja con PIN y antifraude**                              | Confianza para el dueño que delega en el cajero.                                                                                                            | Operaciones anuladas y sospechosas en pilotos.            |
+| **Hecho para Chile, con picardía**                         | Celular +56, CLP, textos chilenos, la marca «Soy Fiel» con humor; Bioflow es global.                                                                        | Respuesta a la portada «¿Eres fiel o infiel?».            |
 
 **Frase de posicionamiento para probar:** _«FidelidApp es el sistema completo. Soy Fiel es la tarjeta de sellos simple para el negocio que solo quiere que sus clientes vuelvan.»_ (Se dice así en conversaciones de venta; no se nombra a nadie en publicidad.)
 
@@ -106,11 +106,11 @@ Ordenado por valor para un negocio de barrio y esfuerzo. **Ninguna de estas idea
 
 - **FidelidApp ya está en el mismo mercado** (pymes chilenas, QR, sin app, prueba gratis, instalación incluida) y declara decenas de miles de clientes. No competimos en funciones, sino en simplicidad y precio de entrada. Si ellos lanzan un plan gratis o una versión simple, la diferencia se achica.
 - **No sabemos** cuántos negocios reales tienen cada uno, cuánto cobran en la práctica ni cómo es su experiencia de uso. Para eso, conviene **probar sus 14 días gratis** y **pedir una asesoría** (o registrarse en el plan gratis de Bioflow) como cliente curioso, con el correo del equipo, para ver su flujo de ingreso, su caja y su cobro.
-- **Nuestras propias brechas:** no tenemos todavía dominio definitivo, correo propio (límite de correos del plan gratuito de Supabase), precios, página de planes con valores ni casos reales. Frente a competidores con clientes reales, eso pesa más que cualquier función faltante.
+- **Nuestras propias brechas:** no tenemos todavía dominio definitivo, correo propio (límite de correos del plan gratuito de Supabase), cobro automático (el cambio de plan es manual), precio de Plus ni casos reales. Frente a competidores con clientes reales, eso pesa más que cualquier función faltante.
 
 ## 7. Decisiones que esto abre
 
 1. ¿Se prioriza **plantillas por rubro** (punto 7) como el siguiente cambio de producto?
-2. ¿Se define **precio público** antes de salir a vender (punto 4)?
+2. ~~¿Se define **precio público** antes de salir a vender (punto 4)?~~ **Decidido:** prueba de 14 días sin costo y plan de entrada $24.990 (ya en la landing).
 3. ¿Se lanza la **oferta «te lo dejamos funcionando»** a los primeros 20 negocios (punto 1)?
 4. ¿Se hace una **prueba como cliente curioso** de FidelidApp y Bioflow antes de la semana 1?

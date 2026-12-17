@@ -52,6 +52,8 @@ export function cajaErrorMessage(code: string | undefined, details?: string | nu
         ? `Ya sumó hace poco. Podrá sumar de nuevo en ${formatWait(secs)}.`
         : "Ya sumó hace poco. Inténtalo más tarde.";
     }
+    case "prueba_vencida":
+      return "La prueba gratis de este negocio terminó. Para sumar de nuevo, el dueño debe elegir un plan (canjear sigue funcionando).";
     case "monto_minimo":
       return "El monto está bajo el mínimo para dar un sello.";
     case "monto_invalido":

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Glow } from "@/components/ui/glow";
 import { Mockup } from "@/components/ui/mockup";
+import { formatCLP } from "@/lib/format";
+import { PLAN_CATALOG, TRIAL_DAYS } from "@/lib/plan";
 import { cn } from "@/lib/utils";
 
 // Estructura y animaciones adaptadas de «Hero with Mockup» (21st.dev, @serafimcloud),
@@ -120,7 +122,7 @@ export function Hero() {
               "bg-gradient-to-b from-primary to-primary/85 shadow-lg shadow-primary/30 transition-[color,background-color,border-color,box-shadow,transform] duration-300",
             )}
           >
-            Empezar gratis
+            Probar {TRIAL_DAYS} días gratis
             <ArrowRight data-icon="inline-end" className="size-4" />
           </Link>
           <a
@@ -131,7 +133,8 @@ export function Hero() {
           </a>
         </div>
         <p className="text-sm text-muted-foreground">
-          Plan gratis para hasta 50 clientes. Sin tarjeta de crédito.
+          {TRIAL_DAYS} días de prueba sin costo y sin tarjeta de crédito. Después, desde{" "}
+          {formatCLP(Math.min(...PLAN_CATALOG.map((p) => p.priceClp)))} al mes.
         </p>
 
         <div

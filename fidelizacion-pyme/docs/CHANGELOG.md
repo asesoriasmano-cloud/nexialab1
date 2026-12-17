@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+### Planes: prueba de 14 días sin costo y plan de entrada desde $24.990
+
+- Decisión del dueño: **ya no hay plan gratis permanente** (antes, hasta 50 clientes). Todo negocio nuevo parte con **14 días de prueba sin costo y sin tarjeta**, con las capacidades del plan de entrada, y después necesita un plan de pago. El plan de entrada (Pro) pasa de $14.990 a **$24.990 al mes**; Plus queda en una propuesta de $39.990 (`TODO(decisión)`).
+- Migración `20260112000000_h10_prueba_14_dias.sql`: plan `trial` con `businesses.trial_ends_at` (14 días desde la creación; el dueño no puede tocarla); los negocios que estaban en `free` pasan a prueba con 14 días desde la aplicación de la migración; la prueba tiene los topes de Pro (1.000 clientes, 5 personas, campañas); `plan_usage` entrega `active` y `trial_days_left`.
+- Prueba vencida = **negocio en pausa**: no inscribe clientes nuevos, no suma sellos ni puntos y no guarda campañas (`prueba_vencida`); los clientes siguen viendo su tarjeta y pueden **canjear lo ya ganado**, y el dueño conserva panel y datos. Se reactiva al pasar a un plan de pago (hoy a mano: `update businesses set plan = 'pro' …`). `TODO(decisión)`: pasarela de cobro y recordatorios por correo antes de que venza.
+- Landing: «Probar 14 días gratis», dos planes de pago (Pro y Plus) y la oferta en el hero. Panel: aviso con los días que quedan (urgente desde 3 días) y, vencida la prueba, explicación de la pausa. El cliente final no ve nada de planes: solo «este negocio no puede recibir más inscripciones por ahora».
+- Docs de venta, contenidos y publicidad actualizados con la oferta (se quitó «gratis hasta 50 clientes»). El anuncio de Remotion (`marketing/anuncio-remotion`) ahora dice «14 días sin costo · sin tarjeta de crédito»: hay que volver a renderizar el video para que lo muestre.
+- Pruebas: `tests/db/h10.sql` (prueba nueva, vencida, reactivación, fecha no editable) y `h6.sql` adaptado; unitarias de avisos y catálogo; e2e de la landing: 133 unitarias y 47 e2e.
+- Nota de despliegue: hay que aplicar la migración en la base de datos. **Los negocios existentes (incluido «helados calientes») pasan a prueba por 14 días**; si deben seguir activos, pasarlos a `pro` o alargar `trial_ends_at`.
+
 ### Recuperar la tarjeta de un cliente desde la caja
 
 - Problema: si el cliente cambia de celular y vuelve a escanear el QR, su número ya está inscrito y la app no le entrega la tarjeta (a propósito: si lo hiciera, cualquiera podría abrir la tarjeta de otra persona escribiendo su número). El historial no se pierde, pero el cliente no podía abrirla.

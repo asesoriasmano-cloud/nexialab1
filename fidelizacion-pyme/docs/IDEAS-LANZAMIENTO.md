@@ -11,15 +11,15 @@ Ideas para ejecutar durante el lanzamiento y la difusión, ordenadas por priorid
 
 ## 1. Hacer primero (alto impacto, bajo esfuerzo)
 
-| #   | Idea                                                                                                                | Impacto | Esfuerzo | Riesgo | Etiqueta                        |
-| --- | ------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ------ | ------------------------------- |
-| 1   | **Piloto de 3 negocios conocidos** con QR en el mostrador y foto: es la prueba social que alimenta todo lo demás    | Alto    | Medio    | Bajo   | ✅                              |
-| 2   | **Frase de caja de 10 segundos** impresa junto al QR (el cajero la repite): el 80 % de la adopción depende de esto  | Alto    | Bajo     | Bajo   | ✅                              |
-| 3   | **Demo en 2 minutos en el celular del dueño**: que él escanee y vea la tarjeta                                      | Alto    | Bajo     | Bajo   | ✅                              |
-| 4   | **Anuncio de 23 s con música, crédito de Nexia Lab y URL final**: ya existe sin música ni crédito; terminarlo       | Alto    | Bajo     | Bajo   | ✅                              |
-| 5   | **Un reel por semana mostrando un QR real en un mostrador real** (con permiso)                                      | Alto    | Medio    | Bajo   | ✅                              |
-| 6   | **Kit de afiches, stickers y tarjetas de mesa** (generador listo en `marketing/qr-kit/`)                            | Alto    | Bajo     | Bajo   | ✅ (esperar dominio definitivo) |
-| 7   | **Perfil de WhatsApp Business** con catálogo («Plan Gratis», «Cómo funciona», «Pide una demo») y respuestas rápidas | Medio   | Bajo     | Bajo   | ✅                              |
+| #   | Idea                                                                                                                   | Impacto | Esfuerzo | Riesgo | Etiqueta                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ------ | ------------------------------- |
+| 1   | **Piloto de 3 negocios conocidos** con QR en el mostrador y foto: es la prueba social que alimenta todo lo demás       | Alto    | Medio    | Bajo   | ✅                              |
+| 2   | **Frase de caja de 10 segundos** impresa junto al QR (el cajero la repite): el 80 % de la adopción depende de esto     | Alto    | Bajo     | Bajo   | ✅                              |
+| 3   | **Demo en 2 minutos en el celular del dueño**: que él escanee y vea la tarjeta                                         | Alto    | Bajo     | Bajo   | ✅                              |
+| 4   | **Anuncio de 23 s con música, crédito de Nexia Lab y URL final**: ya existe sin música ni crédito; terminarlo          | Alto    | Bajo     | Bajo   | ✅                              |
+| 5   | **Un reel por semana mostrando un QR real en un mostrador real** (con permiso)                                         | Alto    | Medio    | Bajo   | ✅                              |
+| 6   | **Kit de afiches, stickers y tarjetas de mesa** (generador listo en `marketing/qr-kit/`)                               | Alto    | Bajo     | Bajo   | ✅ (esperar dominio definitivo) |
+| 7   | **Perfil de WhatsApp Business** con catálogo («Prueba 14 días», «Cómo funciona», «Pide una demo») y respuestas rápidas | Medio   | Bajo     | Bajo   | ✅                              |
 
 ## 2. Contenido que se encuentra solo
 

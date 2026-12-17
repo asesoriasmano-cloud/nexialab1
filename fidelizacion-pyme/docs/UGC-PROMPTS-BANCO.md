@@ -117,7 +117,7 @@ Cada una trae los campos para el bloque base. Las metas y premios son **ejemplos
 - **[LINES]:**
   - Shot 1: «Mis clientes ya venían. Lo que quería era que vinieran más seguido.»
   - Shot 2: «Con Soy Fiel armé la tarjeta en minutos. Mis clientes ni descargan nada.»
-  - Shot 3: «Y yo veo quién vuelve. Pruébala, es gratis para partir.»
+  - Shot 3: «Y yo veo quién vuelve. Pruébala 14 días sin costo.»
 - **Importante:** esto **no es un testimonio de una dueña real**: es una escena de demostración con IA. No se escribe «a mí me funcionó» con resultados ni se nombra un negocio real. Hasta tener casos reales, esta pieza se publica como **demostración**.
 
 ## 4. Formatos cortos (6–8 s) para series
@@ -143,7 +143,7 @@ Formatos de un solo plano, útiles como «gancho» o para YouTube Shorts.
 1. Corte de 1,5 s con la **grabación real** de la tarjeta de la app (8 sellos o el programa de ese rubro).
 2. Subtítulos en español (alto contraste, zona segura).
 3. Rotulación «Escena de demostración · personaje generado con IA» y, si aplica, la etiqueta que pida la plataforma.
-4. Cierre de 2 s: logo, «Empieza gratis» **solo si el plan gratis está vigente**, «Desarrollado por Nexia Lab».
+4. Cierre de 2 s: logo, «Prueba 14 días gratis», «Desarrollado por Nexia Lab».
 5. Música suave bajo la voz; la locución puede ser de Google AI Studio (ver proceso en `docs/PRODUCCION-ANUNCIO.md`).
 
 ## 7. Lista de verificación antes de publicar

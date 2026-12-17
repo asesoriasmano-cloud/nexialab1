@@ -44,7 +44,7 @@ Ejemplo ilustrativo (no son cifras de Lubrimax): meta 5, ingreso mínimo $12.000
 ## 3. Lo que hay que preparar antes de abrir al público
 
 - [ ] **Cuenta y negocio:** el dueño crea su cuenta (correo y contraseña) y el negocio en la app. **Slug propuesto:** `lubrimax` (verificar que esté libre). Solo se crea con su autorización.
-- [ ] **Plan:** el plan **Gratis** permite 1 persona y **no incluye campañas**. Para el piloto conviene **Pro** (campañas, hasta 5 personas); hoy el cambio de plan es manual. _Decisión del equipo._
+- [ ] **Plan:** ya no hay plan gratis permanente: todo negocio parte con **14 días de prueba** (con campañas y hasta 5 personas) y después paga desde $24.990 al mes. Un piloto de 3 meses necesita que el equipo le deje el plan **Pro sin cobro** mientras dure (cambio manual) o alargue la prueba. _Decisión del equipo._
 - [ ] **PIN y cajero:** quien cobra debe ser una persona del equipo del negocio con su propia cuenta (la caja no se comparte por el correo del dueño). En Equipo: invitar por correo y definir el PIN.
 - [ ] **Programa y premios** según la sección 2, **iguales a lo que dirá el afiche**.
 - [ ] **Material:** afiche A5 y sticker de mostrador del kit de QR. **Con el dominio provisional no se imprime nada duradero**: para el arranque, QR en pantalla o un impreso de prueba que se reemplace al fijar el dominio.
@@ -64,7 +64,7 @@ Ejemplo ilustrativo (no son cifras de Lubrimax): meta 5, ingreso mínimo $12.000
 
 1. ¿Cuáles son tus servicios más recurrentes y cada cuánto vuelven (según tu experiencia)?
 2. ¿Qué precio tiene el lavado más económico y el más pedido? ¿Y los extras (tapiz, motor, chasis)?
-3. ¿Cuántos clientes distintos atiendes al mes, aproximadamente? (Para dimensionar y ver el tope del plan Gratis: 50 clientes.)
+3. ¿Cuántos clientes distintos atiendes al mes, aproximadamente? (Para dimensionar el programa; el plan de entrada admite hasta 1.000.)
 4. ¿Cuántas personas cobran en caja o atienden? ¿Usan celular o computador?
 5. ¿Cómo agendan hoy (WhatsApp, formulario, teléfono)? ¿Tienes los celulares de los clientes anteriores?
 6. ¿Qué premio te duele menos regalar y le gustaría más a tus clientes?

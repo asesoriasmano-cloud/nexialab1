@@ -24,3 +24,4 @@ psql -f tests/db/h6.sql
 psql -f tests/db/h7.sql
 psql -f tests/db/h8.sql
 psql -f tests/db/h9.sql
+psql -f tests/db/h10.sql

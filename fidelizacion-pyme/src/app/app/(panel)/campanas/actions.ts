@@ -19,8 +19,10 @@ export async function saveCampaign(_prev: FormState, formData: FormData): Promis
   const { error } = await supabase
     .from("campaigns")
     .insert({ ...parsed.data, business_id: business.id });
+  if (error?.message.includes("prueba_vencida"))
+    return { error: "Tu prueba gratis terminó. Elige un plan para guardar campañas." };
   if (error?.message.includes("plan_sin_campanas"))
-    return { error: "Las campañas están disponibles desde el plan Pro." };
+    return { error: "Las campañas están disponibles en los planes Pro y Plus." };
   if (error) return { error: "No pudimos guardar la campaña. Inténtalo de nuevo." };
   revalidatePath("/app/campanas");
   return { saved: true };

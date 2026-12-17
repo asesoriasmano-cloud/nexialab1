@@ -5,7 +5,7 @@ export type CurrentBusiness = {
   id: string;
   name: string;
   slug: string;
-  plan: "free" | "pro" | "plus";
+  plan: "trial" | "pro" | "plus";
   role: "owner" | "staff";
 };
 

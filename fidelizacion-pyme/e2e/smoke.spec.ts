@@ -7,16 +7,17 @@ test("la landing carga en es-CL con su propuesta y los planes", async ({ page })
     "Que tus clientes vuelvan, una y otra vez",
   );
   await expect(page.getByRole("heading", { name: "Cómo funciona" })).toBeVisible();
-  await expect(page.getByLabel("Plan Gratis")).toContainText("Hasta 50 clientes");
-  await expect(page.getByLabel("Plan Pro")).toContainText("$14.990");
+  await expect(page.getByLabel("Plan Pro")).toContainText("$24.990");
   await expect(page.getByLabel("Plan Pro")).toContainText("Hasta 1.000 clientes");
+  await expect(page.getByLabel("Plan Pro")).toContainText("Campañas por WhatsApp");
   await expect(page.getByLabel("Plan Plus")).toContainText("Hasta 5.000 clientes");
-  await expect(page.getByLabel("Plan Gratis")).toContainText("Sin campañas por WhatsApp");
+  await expect(page.getByLabel("Plan Gratis")).toHaveCount(0);
+  await expect(page.getByText("14 días de prueba sin costo")).toBeVisible();
 });
 
 test("los botones de la landing llevan a registro, ingreso y privacidad", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Empezar gratis" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Probar 14 días gratis" }).first()).toHaveAttribute(
     "href",
     "/registro",
   );

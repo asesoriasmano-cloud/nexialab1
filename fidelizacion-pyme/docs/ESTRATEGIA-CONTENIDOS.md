@@ -69,13 +69,13 @@ Los empates se resolvieron por la facilidad de acceso al dueño.
 
 **Mensaje central:** _Tus clientes ya te quieren. Dales una razón para volver._
 
-| Pilar                        | Mensaje                                                        | Prueba (hoy, verificable)                                                         |
-| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Sin app                      | La tarjeta vive en el celular del cliente, sin descargar nada. | El cliente escanea el QR y se inscribe; se puede agregar a la pantalla de inicio. |
-| Rápido                       | Armas tu programa en minutos y suma sellos desde tu celular.   | Demo en vivo; modo caja con PIN.                                                  |
-| Sabes quién vuelve           | Mira a tus clientes, sus visitas y quiénes se están alejando.  | Panel con clientes activos y transacciones.                                       |
-| Recupera a los que se fueron | Escríbeles por WhatsApp desde tu propio número, uno a uno.     | Campañas (planes Pro y Plus); el envío es manual, no masivo.                      |
-| Sin riesgo                   | Gratis hasta 50 clientes. Sin tarjeta de crédito.              | Plan Gratis (precios de planes pagos **por confirmar**).                          |
+| Pilar                        | Mensaje                                                                   | Prueba (hoy, verificable)                                                         |
+| ---------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Sin app                      | La tarjeta vive en el celular del cliente, sin descargar nada.            | El cliente escanea el QR y se inscribe; se puede agregar a la pantalla de inicio. |
+| Rápido                       | Armas tu programa en minutos y suma sellos desde tu celular.              | Demo en vivo; modo caja con PIN.                                                  |
+| Sabes quién vuelve           | Mira a tus clientes, sus visitas y quiénes se están alejando.             | Panel con clientes activos y transacciones.                                       |
+| Recupera a los que se fueron | Escríbeles por WhatsApp desde tu propio número, uno a uno.                | Campañas (planes Pro y Plus); el envío es manual, no masivo.                      |
+| Sin riesgo                   | 14 días de prueba sin costo y sin tarjeta. Después, desde $24.990 al mes. | Prueba de 14 días; plan Pro $24.990 (Plus por confirmar).                         |
 
 **Reglas de contenido (para no meternos en problemas):**
 
@@ -189,7 +189,7 @@ Sin esto el lanzamiento se publica a ciegas.
 
 ### Mensaje directo a un negocio
 
-> Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos que vive en el celular de tus clientes, sin app. Te la puedo mostrar en 2 minutos desde mi celular. ¿Te la muestro? Es gratis hasta 50 clientes.
+> Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos que vive en el celular de tus clientes, sin app. Te la puedo mostrar en 2 minutos desde mi celular. ¿Te la muestro? Lo pruebas 14 días sin costo.
 
 Sin insistir: si no responde en 3 días, un solo seguimiento y se cierra.
 

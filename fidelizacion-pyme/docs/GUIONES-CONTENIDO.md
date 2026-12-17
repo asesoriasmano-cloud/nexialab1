@@ -24,14 +24,14 @@ Complementa `docs/ESTRATEGIA-CONTENIDOS.md` (sección «Rubros para los pilotos�
 
 ### Respuestas a objeciones frecuentes
 
-| Objeción                        | Respuesta                                                                                                                         |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| «Mis clientes no usan apps»     | «Justo: no instalan nada. Escanean un QR y la tarjeta queda en su celular.»                                                       |
-| «Ya tengo tarjetas de cartón»   | «Se pueden seguir usando mientras tanto. La digital no se pierde y tú ves quién vuelve.»                                          |
-| «No tengo tiempo»               | «Armarlo toma unos minutos y sumar un sello es un toque en tu celular.»                                                           |
-| «¿Cuánto cuesta?»               | «Gratis hasta 50 clientes, sin tarjeta de crédito. Los planes pagos los estamos cerrando.» _(no dar precio fijo hasta definirlo)_ |
-| «¿Y los datos de mis clientes?» | «Se inscriben aceptando el uso de sus datos y pueden pedir que se los exporten o borren.»                                         |
-| «¿Me van a hacer trampa?»       | «El sistema puede exigir un tiempo mínimo entre un sello y otro, y un monto mínimo de compra.»                                    |
+| Objeción                        | Respuesta                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| «Mis clientes no usan apps»     | «Justo: no instalan nada. Escanean un QR y la tarjeta queda en su celular.»                    |
+| «Ya tengo tarjetas de cartón»   | «Se pueden seguir usando mientras tanto. La digital no se pierde y tú ves quién vuelve.»       |
+| «No tengo tiempo»               | «Armarlo toma unos minutos y sumar un sello es un toque en tu celular.»                        |
+| «¿Cuánto cuesta?»               | «14 días de prueba sin costo y sin tarjeta. Después, desde $24.990 al mes.»                    |
+| «¿Y los datos de mis clientes?» | «Se inscriben aceptando el uso de sus datos y pueden pedir que se los exporten o borren.»      |
+| «¿Me van a hacer trampa?»       | «El sistema puede exigir un tiempo mínimo entre un sello y otro, y un monto mínimo de compra.» |
 
 ### Plantilla de caso piloto (30 minutos de entrevista)
 
@@ -91,9 +91,9 @@ Estructura del caso: foto del mostrador con el QR + frase del dueño + 2 datos d
 2. «Cuánto tarda en armarse una tarjeta digital: [tiempo real que se cronometró]».
 3. «Cómo la ve tu cliente» (captura real o ilustración marcada).
 4. «Cómo la ves tú» (panel, sin datos de clientes reales).
-5. «Pruébalo gratis hasta 50 clientes → [enlace con UTM]».
+5. «Pruébalo 14 días sin costo → [enlace con UTM]».
 
-**Pie del post:** «Tarjeta de sellos en el celular, sin app. Gratis hasta 50 clientes. Te lo mostramos en 2 minutos.»
+**Pie del post:** «Tarjeta de sellos en el celular, sin app. Pruébalo 14 días sin costo. Te lo mostramos en 2 minutos.»
 
 ### Mensaje directo
 
@@ -153,7 +153,7 @@ Estructura del caso: foto del mostrador con el QR + frase del dueño + 2 datos d
 
 ### Mensaje directo
 
-> Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos en el celular de tus clientes, pensada para negocios como tu barbería: el cliente escanea un QR y tú sumas el sello al terminar el corte. Gratis hasta 50 clientes. ¿Te la muestro en 2 minutos?
+> Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos en el celular de tus clientes, pensada para negocios como tu barbería: el cliente escanea un QR y tú sumas el sello al terminar el corte. Pruébalo 14 días sin costo. ¿Te la muestro en 2 minutos?
 
 ### Afiche del mostrador
 
@@ -310,7 +310,7 @@ Estructura del caso: foto del mostrador con el QR + frase del dueño + 2 datos d
 
 ### Mensaje directo
 
-> Hola [nombre], soy [tu nombre]. Armé Soy Fiel para negocios como tu peluquería: tus clientas escanean un QR y su tarjeta de sellos queda en el celular. Tú ves quién vuelve y quién no. Gratis hasta 50 clientes. ¿Te la muestro en 2 minutos?
+> Hola [nombre], soy [tu nombre]. Armé Soy Fiel para negocios como tu peluquería: tus clientas escanean un QR y su tarjeta de sellos queda en el celular. Tú ves quién vuelve y quién no. Pruébalo 14 días sin costo. ¿Te la muestro en 2 minutos?
 
 ### Afiche del mostrador
 

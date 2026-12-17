@@ -27,8 +27,8 @@ export default async function CampanasPage({
       <section className="space-y-3">
         <h1 className="text-2xl font-semibold tracking-tight">Campañas por WhatsApp</h1>
         <p className="rounded-lg border bg-muted px-3 py-2 text-sm">
-          Las campañas están disponibles desde el plan Pro. Cambia de plan para escribirle a tus
-          clientes inactivos, cercanos a su premio o que cumplen años.
+          Las campañas están incluidas en la prueba y en los planes Pro y Plus. Elige un plan para
+          escribirle a tus clientes inactivos, cercanos a su premio o que cumplen años.
         </p>
       </section>
     );

@@ -69,6 +69,7 @@ describe("cajaErrorMessage", () => {
     "saldo_insuficiente_para_anular",
     "transaccion_no_encontrada",
     "sesion_caja_invalida",
+    "prueba_vencida",
   ])("traduce %s", (code) => {
     const msg = cajaErrorMessage(code);
     expect(msg).not.toMatch(/Algo salió mal/);

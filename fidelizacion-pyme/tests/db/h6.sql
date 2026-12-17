@@ -1,4 +1,6 @@
--- H6 (1/3): límites por plan en el servidor, plan no editable por el dueño, campañas solo en Pro/Plus.
+-- H6 (1/3): límites por plan en el servidor, plan no editable por el dueño, campañas solo con plan.
+-- Desde H10 el plan inicial es la prueba (`trial`); para ejercitar los topes sin 1.000 altas se bajan los de la
+-- prueba dentro de la transacción (los valores reales se verifican en h10.sql).
 \set ON_ERROR_STOP on
 begin;
 insert into auth.users (id, email) values
@@ -26,11 +28,12 @@ begin
   exception when insufficient_privilege then null; end;
   update businesses set name = 'Café Planes SpA', brand_color = '#112233' where id = b;
   if (select name from businesses where id = b) <> 'Café Planes SpA' then raise exception 'la marca sí se edita'; end if;
-  if (select plan from businesses where id = b) <> 'free' then raise exception 'el plan sigue gratis'; end if;
+  if (select plan from businesses where id = b) <> 'trial' then raise exception 'el plan sigue en prueba'; end if;
 end $$;
 reset role;
 
--- B. Plan gratis: 50 clientes ----------------------------------------------------------------------------
+-- B. Tope de clientes (se simula uno bajo: 50) -----------------------------------------------------------
+update plan_limits set max_customers = 50, max_members = 1, campaigns_enabled = false where plan = 'trial';
 set local role anon;
 do $$
 declare i int;
@@ -50,9 +53,9 @@ do $$
 declare b uuid := (select v::uuid from ctx where k = 'biz'); u json;
 begin
   u := plan_usage(b);
-  if u->>'plan' <> 'free' or (u->>'customers')::int <> 50 or (u->>'max_customers')::int <> 50
+  if u->>'plan' <> 'trial' or (u->>'customers')::int <> 50 or (u->>'max_customers')::int <> 50
      or (u->>'members')::int <> 1 or (u->>'max_members')::int <> 1 or (u->>'campaigns_enabled')::boolean then
-    raise exception 'plan_usage gratis: %', u; end if;
+    raise exception 'plan_usage con topes bajos: %', u; end if;
 end $$;
 reset role;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a2', true) \gset
@@ -63,16 +66,16 @@ do $$ begin
 end $$;
 reset role;
 
--- C. Plan gratis: equipo de 1 persona y sin campañas ---------------------------------------------------
+-- C. Equipo de 1 persona y sin campañas (topes simulados) ---------------------------------------------------
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', true) \gset
 set local role authenticated;
 do $$
 declare b uuid := (select v::uuid from ctx where k = 'biz');
 begin
-  begin perform invite_staff(b, 'cajera@cafe.cl'); raise exception 'plan gratis no invita';
+  begin perform invite_staff(b, 'cajera@cafe.cl'); raise exception 'sin cupo no invita';
   exception when others then if sqlerrm <> 'limite_equipo' then raise; end if; end;
   begin insert into campaigns (business_id, name, segment, message) values (b, 'x', 'all', 'Hola');
-    raise exception 'plan gratis no guarda campañas';
+    raise exception 'sin campañas no guarda';
   exception when others then if sqlerrm <> 'plan_sin_campanas' then raise; end if; end;
 end $$;
 reset role;

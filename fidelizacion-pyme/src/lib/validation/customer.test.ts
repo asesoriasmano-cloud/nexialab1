@@ -43,6 +43,9 @@ describe("enrollErrorMessage", () => {
     expect(enrollErrorMessage("telefono_registrado")).toMatch(/ya está inscrito/);
     expect(enrollErrorMessage("limite_clientes")).toMatch(/no puede recibir más inscripciones/);
     expect(enrollErrorMessage("limite_clientes")).not.toMatch(/plan/i);
+    // Prueba vencida: el cliente final no debe enterarse de planes ni de pagos del negocio.
+    expect(enrollErrorMessage("prueba_vencida")).toMatch(/no puede recibir más inscripciones/);
+    expect(enrollErrorMessage("prueba_vencida")).not.toMatch(/plan|prueba|pago/i);
     expect(enrollErrorMessage("otra_cosa")).toMatch(/Inténtalo de nuevo/);
   });
 });

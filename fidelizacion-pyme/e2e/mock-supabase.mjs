@@ -171,6 +171,8 @@ const rpc = {
     members: 1,
     max_members: 5,
     campaigns_enabled: true,
+    active: true,
+    trial_days_left: null,
   }),
   campaign_segment: ({ p_segment }) =>
     p_segment === "birthday_month"
@@ -456,7 +458,7 @@ const server = createServer((req, res) => {
       return send(200, [
         {
           role: "owner",
-          businesses: { id: BUSINESS_ID, name: BUSINESS.name, slug: BUSINESS.slug, plan: "free" },
+          businesses: { id: BUSINESS_ID, name: BUSINESS.name, slug: BUSINESS.slug, plan: "trial" },
         },
       ]);
 

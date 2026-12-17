@@ -44,6 +44,7 @@ Para mostrar el producto sin partir de cero: ingresa una vez por `/registro` con
 - Cambiar el plan de un negocio (Pro / Plus) se hace a mano hasta decidir la pasarela de pago, desde el editor SQL de Supabase:
   `update businesses set plan = 'pro' where slug = '<slug>';`
   (el dueño no puede editar su propio plan; lo impide la migración de H6).
+- Todo negocio nuevo parte en `trial` por 14 días (`businesses.trial_ends_at`). Para alargar una prueba o dejar un piloto sin cobro: `update businesses set trial_ends_at = now() + interval '30 days' where slug = '<slug>';` o pasarlo a `pro`. Al vencer sin plan de pago el negocio queda en pausa (no suma ni inscribe; se puede canjear).
 - Revisar y publicar `/privacidad`: es un borrador y requiere revisión legal.
 - Probar en un celular real: inscripción por QR, «Agregar a pantalla de inicio» y la cámara del escáner en `/caja` (requiere HTTPS).
 

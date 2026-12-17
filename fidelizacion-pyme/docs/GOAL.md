@@ -54,7 +54,7 @@ El goal está cumplido cuando **todo** esto es verdadero:
 
 - [ ] Nombre comercial definitivo y dominio. (Dueño)
 - [ ] Pasarela de cobro de planes: Flow, Mercado Pago o Webpay. (Dueño)
-- [ ] Plan Gratis permanente o solo prueba. (Dueño) — mientras tanto, implementar los límites como configuración, no como constantes dispersas.
+- [x] Plan Gratis permanente o solo prueba. (Dueño) — decidido: **solo prueba de 14 días sin costo; el plan de entrada parte en $24.990** (H10, migración `20260112000000_h10_prueba_14_dias.sql`). Falta definir el precio de Plus (propuesta $39.990) y la pasarela.
 
 ## Pendientes que requieren a una persona (el loop no puede cerrarlos solo)
 

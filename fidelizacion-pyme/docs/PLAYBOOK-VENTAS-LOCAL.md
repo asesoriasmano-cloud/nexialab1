@@ -2,7 +2,7 @@
 
 Guía práctica para conseguir los primeros pilotos y los primeros 30 negocios activados, hablando con dueños de negocios de barrio. Complementa `docs/GUIONES-CONTENIDO.md` (demo de 2 minutos y respuestas a objeciones, que **no se repiten**) y `docs/PLAN-PUBLICIDAD.md`.
 
-> Lo que dice este documento sobre el producto es lo que la app hace hoy. Los precios de planes pagos **no están definidos** (`TODO(decisión)`): no se dan cifras. Plan Gratis: hasta 50 clientes, sin tarjeta de crédito. Los textos entre `[corchetes]` se completan con datos reales.
+> Lo que dice este documento sobre el producto es lo que la app hace hoy. La oferta la definió el dueño: **14 días de prueba sin costo y sin tarjeta; después, plan desde $24.990 al mes** (Pro). El precio de Plus es solo una propuesta: no lo des como definitivo. El cobro todavía no está automatizado (`TODO(decisión)`: pasarela), así que el cambio de plan lo hace el equipo a mano. Los textos entre `[corchetes]` se completan con datos reales.
 
 ## 1. A quién y en qué orden
 
@@ -25,7 +25,7 @@ Pasar por el local entre las 10:30 y las 12:00 o entre las 16:00 y las 17:30 (me
 
 ### 2.2 WhatsApp (a conocidos o a quienes ya dieron su contacto)
 
-> «Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos que vive en el celular de tus clientes, sin app. Te la puedo mostrar en 2 minutos desde mi celular. ¿Te la muestro? Es gratis hasta 50 clientes.»
+> «Hola [nombre], soy [tu nombre]. Armé Soy Fiel, una tarjeta de sellos que vive en el celular de tus clientes, sin app. Te la puedo mostrar en 2 minutos desde mi celular. ¿Te la muestro? Lo pruebas 14 días sin costo.»
 
 - Si no responde en 3 días: **un** seguimiento («¿Pudiste verlo? Si no es buen momento, sin problema»). Luego se cierra.
 - No escribir a desconocidos en masa: ver el plan (sección 9) sobre mensajes no solicitados.
@@ -65,7 +65,7 @@ Las respuestas base están en `docs/GUIONES-CONTENIDO.md`. Estas son adicionales
 | «Eso lo hace Instagram / ya tengo cuenta»    | «Instagram te trae gente nueva; esto hace que la que ya viene vuelva más veces.»                                                                  |
 | «Me da miedo regalar productos»              | «Tú decides el premio y la meta. Hay programas de un café cada 8; la mayoría de las visitas igual se pagan.»                                      |
 | «¿Y si pierden el celular?»                  | «La tarjeta se recupera con el celular del cliente (sesión de la app).» _(verificar el flujo real antes de afirmarlo en la demo)_                 |
-| «No me dan los números para otro sistema»    | «Es gratis hasta 50 clientes. Pruébalo un mes y decides con tu propio panel.»                                                                     |
+| «No me dan los números para otro sistema»    | «Lo pruebas 14 días sin costo y sin tarjeta, y decides mirando tu propio panel. Después parte en $24.990 al mes.»                                 |
 | «Ya probé una app y no la usé»               | «Justo por eso es simple: sumas un sello desde tu celular con un PIN. Si en una semana no lo usas, no pasa nada.»                                 |
 | «No tengo tiempo para aprender»              | «Sumar un sello es buscar el teléfono y tocar. Te dejo la guía de 1 página.» _(la guía de 1 página aún no existe: crearla)_                       |
 
@@ -75,7 +75,7 @@ Las respuestas base están en `docs/GUIONES-CONTENIDO.md`. Estas son adicionales
 
 Un piloto es un trato simple y por escrito (un mensaje de WhatsApp alcanza):
 
-- **Qué recibe el negocio:** programa de fidelización armado, QR/afiche, acompañamiento las primeras semanas, uso gratuito del plan Gratis (hasta 50 clientes).
+- **Qué recibe el negocio:** programa de fidelización armado, QR/afiche, acompañamiento las primeras semanas, los 14 días de prueba sin costo (si es un piloto que se extiende, el equipo puede dejarle el plan Pro sin cobro mientras dure: decisión del equipo).
 - **Qué pedimos a cambio:** feedback honesto cada semana durante 4 semanas, foto del QR en el mostrador, y **permiso para contar su caso** (con su nombre, solo si acepta; se puede anonimizar).
 - **Qué NO prometemos:** resultados ni aumentos de ventas; precios futuros; exclusividad.
 - **Datos de clientes finales:** el negocio es el responsable de pedir el consentimiento al inscribir; la app lo registra. Nunca se muestran datos de clientes en contenido.

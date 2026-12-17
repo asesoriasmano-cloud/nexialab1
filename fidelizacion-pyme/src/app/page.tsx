@@ -14,11 +14,10 @@ import Link from "next/link";
 import { Hero } from "@/components/landing/hero";
 import { buttonVariants } from "@/components/ui/button";
 import { formatCLP } from "@/lib/format";
-import { PLAN_CATALOG, PLAN_NAMES } from "@/lib/plan";
+import { PLAN_CATALOG, PLAN_NAMES, TRIAL_DAYS } from "@/lib/plan";
 import { cn } from "@/lib/utils";
 
 const PLAN_TAGLINES = {
-  free: "Para probar con tu local",
   pro: "Para negocios que ya tienen clientela",
   plus: "Para varios locales o equipos grandes",
 } as const;
@@ -151,10 +150,10 @@ export default function Home() {
               Planes
             </h2>
             <p className="mx-auto mt-2 max-w-md text-center text-sm text-muted-foreground">
-              Parte gratis y cambia de plan cuando tu negocio lo necesite. Precios en pesos
-              chilenos, por mes.
+              Pruébalo {TRIAL_DAYS} días sin costo y sin tarjeta, con todo incluido. Después eliges
+              el plan que te acomode. Precios en pesos chilenos, por mes.
             </p>
-            <ul className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
+            <ul className="mx-auto mt-12 grid max-w-3xl items-stretch gap-4 md:grid-cols-2">
               {PLAN_CATALOG.map((p) => {
                 const featured = p.plan === "pro";
                 const soft = featured ? "text-background/60" : "text-muted-foreground";
@@ -165,7 +164,7 @@ export default function Home() {
                     className={cn(
                       "relative flex flex-col rounded-2xl border p-7 transition-[color,background-color,border-color,box-shadow,transform]",
                       featured
-                        ? "z-10 border-transparent bg-foreground text-background shadow-2xl lg:scale-105"
+                        ? "z-10 border-transparent bg-foreground text-background shadow-2xl md:scale-105"
                         : "bg-card shadow-sm",
                     )}
                   >
@@ -178,7 +177,7 @@ export default function Home() {
                     <p className={cn("text-sm", soft)}>{PLAN_TAGLINES[p.plan]}</p>
                     <p className="mt-6 flex items-baseline gap-1">
                       <span className="text-5xl font-bold tracking-tight">
-                        {p.priceClp === 0 ? "$0" : formatCLP(p.priceClp)}
+                        {formatCLP(p.priceClp)}
                       </span>
                       <span className={cn("text-sm", soft)}>/mes</span>
                     </p>
@@ -187,14 +186,14 @@ export default function Home() {
                       className={cn(
                         buttonVariants({
                           size: "lg",
-                          variant: featured ? "ghost" : p.plan === "free" ? "default" : "outline",
+                          variant: featured ? "ghost" : "outline",
                         }),
                         "mt-7 w-full",
                         featured &&
                           "border-background/20 bg-background/10 text-background hover:bg-background/20 hover:text-background",
                       )}
                     >
-                      {p.plan === "free" ? "Empezar gratis" : "Empezar y cambiar después"}
+                      Probar {TRIAL_DAYS} días gratis
                     </Link>
                     <ul
                       className={cn(
