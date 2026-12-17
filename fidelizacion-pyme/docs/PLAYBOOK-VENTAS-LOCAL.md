@@ -2,7 +2,7 @@
 
 Guía práctica para conseguir los primeros pilotos y los primeros 30 negocios activados, hablando con dueños de negocios de barrio. Complementa `docs/GUIONES-CONTENIDO.md` (demo de 2 minutos y respuestas a objeciones, que **no se repiten**) y `docs/PLAN-PUBLICIDAD.md`.
 
-> Lo que dice este documento sobre el producto es lo que la app hace hoy. La oferta la definió el dueño: **14 días de prueba sin costo y sin tarjeta; después, plan desde $24.990 al mes** (Pro). El precio de Plus es solo una propuesta: no lo des como definitivo. El cobro todavía no está automatizado (`TODO(decisión)`: pasarela), así que el cambio de plan lo hace el equipo a mano. Los textos entre `[corchetes]` se completan con datos reales.
+> Lo que dice este documento sobre el producto es lo que la app hace hoy. La oferta la definió el dueño: **14 días de prueba sin costo y sin tarjeta; después, plan Pro desde $24.990 al mes** (Plus: $39.990). El cobro todavía no está automatizado (`TODO(decisión)`: pasarela), así que el cambio de plan lo hace el equipo a mano. Los textos entre `[corchetes]` se completan con datos reales.
 
 ## 1. A quién y en qué orden
 

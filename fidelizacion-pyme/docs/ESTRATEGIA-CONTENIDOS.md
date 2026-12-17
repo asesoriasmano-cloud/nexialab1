@@ -75,7 +75,7 @@ Los empates se resolvieron por la facilidad de acceso al dueño.
 | Rápido                       | Armas tu programa en minutos y suma sellos desde tu celular.              | Demo en vivo; modo caja con PIN.                                                  |
 | Sabes quién vuelve           | Mira a tus clientes, sus visitas y quiénes se están alejando.             | Panel con clientes activos y transacciones.                                       |
 | Recupera a los que se fueron | Escríbeles por WhatsApp desde tu propio número, uno a uno.                | Campañas (planes Pro y Plus); el envío es manual, no masivo.                      |
-| Sin riesgo                   | 14 días de prueba sin costo y sin tarjeta. Después, desde $24.990 al mes. | Prueba de 14 días; plan Pro $24.990 (Plus por confirmar).                         |
+| Sin riesgo                   | 14 días de prueba sin costo y sin tarjeta. Después, desde $24.990 al mes. | Prueba de 14 días; plan Pro $24.990 (Plus $39.990).                               |
 
 **Reglas de contenido (para no meternos en problemas):**
 

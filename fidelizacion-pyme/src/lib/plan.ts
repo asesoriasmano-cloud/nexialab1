@@ -64,7 +64,7 @@ export function planNotices(u: PlanUsage): PlanNotice[] {
 /**
  * Planes de pago para la landing (no hay plan gratis permanente: se parte con la prueba de 14 días).
  * Los topes deben coincidir con `plan_limits` (lo verifica plan.test.ts). La prueba tiene los topes de Pro.
- * TODO(decisión): precio de Plus (39.990 es una propuesta) y pasarela de pago; Pro $24.990 lo definió el dueño.
+ * Precios definidos por el dueño: Pro $24.990 y Plus $39.990. TODO(decisión): pasarela de pago.
  */
 export const PLAN_CATALOG: {
   plan: Exclude<PlanUsage["plan"], "trial">;

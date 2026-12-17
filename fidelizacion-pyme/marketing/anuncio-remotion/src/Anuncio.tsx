@@ -392,8 +392,8 @@ const Scene6: React.FC<{ url: string }> = ({ url }) => {
           <b style={{ fontSize: 100, letterSpacing: "-0.04em", color: C.teal }}>Soy Fiel</b>
         </div>
         <div style={{ ...h, marginTop: 70, fontWeight: 800, fontSize: 104, lineHeight: 1.04, letterSpacing: "-0.04em" }}>Que tus clientes vuelvan, una y otra vez</div>
-        <div style={{ margin: "64px auto 0", width: 800, height: 140, borderRadius: 40, background: C.teal, color: "#fff", display: "grid", placeItems: "center", fontSize: 48, fontWeight: 800, boxShadow: "0 30px 60px -20px rgba(15,118,110,0.7)", opacity: Math.min(1, cta), transform: `translateY(${(1 - cta) * 60}px) scale(${(0.92 + 0.08 * cta) * pulse})` }}>Empieza gratis</div>
-        <div style={{ ...sub, marginTop: 36, fontSize: 42, color: C.muted, fontWeight: 500 }}>14 días sin costo · sin tarjeta de crédito</div>
+        <div style={{ margin: "64px auto 0", width: 800, height: 140, borderRadius: 40, background: C.teal, color: "#fff", display: "grid", placeItems: "center", fontSize: 48, fontWeight: 800, boxShadow: "0 30px 60px -20px rgba(15,118,110,0.7)", opacity: Math.min(1, cta), transform: `translateY(${(1 - cta) * 60}px) scale(${(0.92 + 0.08 * cta) * pulse})` }}>Prueba 14 días gratis</div>
+        <div style={{ ...sub, marginTop: 36, fontSize: 42, color: C.muted, fontWeight: 500 }}>Sin tarjeta · luego desde $24.990 al mes</div>
         {url && <div style={{ ...sub, marginTop: 36, fontSize: 38, fontWeight: 700 }}>{url}</div>}
       </div>
     </AbsoluteFill>
