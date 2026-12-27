@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>InducciónViva | Inducción para vendedores nuevos</title>
+<style>
+  :root { --fondo:#fbf8f2; --texto:#1d2320; --suave:#5d665f; --verde:#0d6b4f; --caja:#fff; --linea:#e4ded2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.55 system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: clamp(32px, 7vw, 52px); line-height: 1.08; margin: 8px 0 16px; }
+  h2 { font-size: 26px; margin: 56px 0 16px; }
+  .marca { color: var(--verde); font-weight: 800; letter-spacing: 1px; }
+  .suave { color: var(--suave); }
+  ul { padding-left: 22px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .caja { background: var(--caja); border: 1px solid var(--linea); border-radius: 14px; padding: 22px; }
+  label { display: block; font-size: 15px; margin-bottom: 14px; }
+  input { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; border: 1px solid var(--linea); border-radius: 8px; }
+  output { display: block; font-size: 34px; font-weight: 800; color: var(--verde); margin-bottom: 14px; }
+  output.mal { color: #b3261e; }
+  .precio { font-size: 34px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">INDUCCIÓNVIVA</div>
+  <h1>Deja de repetir la misma inducción a cada vendedor nuevo</h1>
+  <p class="suave">Cápsulas cortas de discurso y objeciones, con prueba y reporte, para equipos de venta en terreno, televenta y captación de socios.</p>
+
+  <h2>Qué recibes</h2>
+  <ul>
+    <li>5 cápsulas de 2 a 3 minutos para un cargo y un producto</li>
+    <li>Prueba por cápsula y reporte de quién aprobó</li>
+    <li>Guía para practicar el discurso con cada persona</li>
+    <li>Hasta 2 actualizaciones al mes</li>
+  </ul>
+
+  <h2>Calcula si te conviene</h2>
+  <div class="rejilla">
+    <form class="caja" id="f">
+      <label>Vendedores nuevos al mes <input id="n" type="number" min="0" value="10"></label>
+      <label>Horas del jefe por cada uno <input id="h" type="number" min="0" step="0.5" value="6"></label>
+      <label>Valor de la hora del jefe ($) <input id="v" type="number" min="0" step="500" value="12000"></label>
+      <label>Horas que esperas ahorrar (%) <input id="a" type="number" min="0" max="100" value="50"></label>
+    </form>
+    <div class="caja" aria-live="polite">
+      <p>Ahorro estimado al mes</p><output id="ahorro"></output>
+      <p>Ahorro menos mensualidad</p><output id="neto"></output>
+      <p>Primer año, incluido el piloto</p><output id="anual"></output>
+    </div>
+  </div>
+  <p class="suave">Es una estimación con tus datos, no una garantía. No incluye ventas adicionales ni rotación. El ahorro es tiempo liberado: solo es dinero si se usa en vender o supervisar.</p>
+
+  <h2>Precio (más IVA)</h2>
+  <div class="rejilla">
+    <div class="caja"><b>Piloto de 30 días</b><div class="precio">$250.000</div><p>Un cargo, un producto. Comparamos tus horas antes y después.</p></div>
+    <div class="caja"><b>Continuidad</b><div class="precio">$180.000 <small>/mes</small></div><p>Actualizaciones y reportes. Sin permanencia.</p></div>
+  </div>
+</main>
+<script>
+  const PILOTO = 250000, MES = 180000;
+  const $ = (id) => document.getElementById(id);
+  const clp = (x) => (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('es-CL');
+  function calcular() {
+    const num = (id) => Math.max(0, Number($(id).value) || 0);
+    const ahorro = num('n') * num('h') * num('v') * Math.min(num('a'), 100) / 100;
+    // año 1: el piloto cubre el primer mes; quedan 11 mensualidades
+    const valores = { ahorro, neto: ahorro - MES, anual: ahorro * 12 - PILOTO - MES * 11 };
+    for (const [id, x] of Object.entries(valores)) { $(id).textContent = clp(x); $(id).classList.toggle('mal', x < 0); }
+  }
+  $('f').addEventListener('input', calcular);
+  calcular();
+</script>
+</body>
+</html>
