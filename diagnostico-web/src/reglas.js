@@ -2,7 +2,7 @@
 const peor = (lista) => (lista.some((x) => x[0] === 'mal') ? 'mal' : lista.some((x) => x[0] === 'ojo') ? 'ojo' : 'bien');
 const paso = (ico, titulo, fallas, bien) => {
   const estado = peor(fallas);
-  const elegidas = fallas.filter((f) => f[0] === estado).map((f) => f[1]);
+  const elegidas = [...fallas.filter((f) => f[0] === 'mal'), ...fallas.filter((f) => f[0] === 'ojo')].map((f) => f[1]);
   return { ico, titulo, estado, texto: elegidas.slice(0, 2).join(' ') || bien };
 };
 const num = (n) => n.toLocaleString('es-CL');
@@ -37,11 +37,16 @@ export function analizar(a) {
     a.accesibilidad < 90 && ['Facilidad de lectura y uso', a.accesibilidad, `${a.accesibilidad} de 100`, 90, '90 o más'],
     a.seo < 95 && ['Datos básicos para Google', a.seo, `${a.seo} de 100`, 95, '95 o más'],
   ].filter(Boolean);
+  // Cada semana: qué se hace y qué recibe el cliente, según lo medido.
+  const urgente = [a.paginasConRut && 'ocultar los datos personales expuestos', a.relleno && 'arreglar el botón de WhatsApp', a.rotos && 'reparar los enlaces con error'].filter(Boolean);
+  const contactar = !a.contacto || a.relleno ? 'botones claros para llamar y escribir' : 'los botones de contacto revisados';
+  const lista = (x) => new Intl.ListFormat('es').format(x);
+  const google = [(!a.descripcion || a.seo < 95) && 'descripciones para Google', !a.sitemap && 'mapa del sitio'].filter(Boolean);
   const plan = [
-    a.paginasConRut || a.relleno || a.rotos ? 'Corregir lo urgente y los enlaces' : 'Acordar objetivos y accesos',
-    a.lcp > 2.5 || a.velocidad < 90 ? 'Hacer el sitio más rápido' : 'Mejorar lectura y uso en celular',
-    'Datos para Google y contacto',
-    'Medición y comparación antes y después',
+    { icono: 'llave', titulo: urgente.length ? 'Apagar incendios' : 'Partir bien', texto: urgente.length ? `Vamos a ${lista(urgente)}.` : 'Acordamos objetivos, pedimos accesos y respaldamos el sitio.', recibe: urgente.length ? 'Lo urgente resuelto' : 'Respaldo y lista de trabajo' },
+    { icono: 'rayo', titulo: a.lcp > 2.5 || a.velocidad < 90 ? 'Sitio más rápido' : 'Más fácil de usar', texto: a.lcp > 2.5 || a.velocidad < 90 ? 'Achicamos fotos y videos para que cargue antes en el celular.' : 'Mejoramos letras, botones y lectura en el celular.', recibe: 'Comparación de velocidad' },
+    { icono: 'buscar', titulo: 'Que lo encuentren', texto: `Dejamos ${lista([...google, contactar])}.`, recibe: 'Sitio listo para Google y contacto' },
+    { icono: 'grafico', titulo: 'Medir', texto: 'Instalamos un contador de visitas y repetimos esta revisión.', recibe: 'Informe antes y después' },
   ];
   return { titular, camino, barras, plan, // lo que más importa va primero en el correo
     principal: a.paginasConRut ? 'hay páginas abiertas con RUT de personas.' : a.relleno ? 'un botón de WhatsApp apunta a un número de relleno.' : (urgentes[0] || mejoras[0])?.texto };

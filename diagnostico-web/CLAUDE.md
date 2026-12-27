@@ -8,7 +8,7 @@ Negocio independiente: diagnóstico y arreglo de sitios web para pymes chilenas.
 - Comandos y flujo: ver README.md.
 
 ## Formato
-- Todo informe y propuesta sale con el formato NexiaLab (`src/marca.js`, copiado de la plantilla "NexiaLab Docs"). No entregar documentos en otro diseño.
+- Todo informe y propuesta sale con el formato NexiaLab (`src/marca.js`, encabezado y pie de la plantilla "NexiaLab Docs"; el centro es visual, con los dibujos de `src/infografia.js`). No entregar documentos en otro diseño.
 
 ## Reglas
 - Nunca envíes correos ni mensajes sin aprobación expresa de cada uno.

@@ -1,7 +1,9 @@
 // Informe comercial, propuesta y correos a partir de los datos.
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { ruta, esc, clp, guardar, leerJSON, hoy, sumarDias } from './comun.js';
 import { analizar } from './reglas.js';
+import { avatar, icono, medidor, celular, COLOR } from './infografia.js';
 import { estilos, encabezado, partes, cierre, pie, fechaCL } from './marca.js';
 
 async function pdf(html, archivo) {
@@ -24,24 +26,51 @@ const auditoria = (d) => {
   return a;
 };
 const carpeta = (d, nombre) => { const f = ruta('salida', d, nombre); guardar(f + '.marca', ''); return f; };
-const planes = (c) => Object.values(c.planes).map((p) => `<div class="plan"><b>${esc(p.nombre)}</b><span class="total-val">${clp(p.precio)}</span>${p.mensual ? 'al mes. ' : ''}${esc(p.incluye[0])}</div>`).join('');
-const ESTADO = { mal: ['⚠', 'Urgente'], ojo: ['!', 'Por mejorar'], bien: ['✓', 'Bien'] };
+const ESTADO = { mal: 'Urgente', ojo: 'Por mejorar', bien: 'Bien' };
+const ICONOS = ['buscar', 'celular', 'chat', 'candado', 'grafico'];
+// Lo que podría pensar un visitante en cada paso.
+const FRASES = [
+  { mal: '¿Existirá este negocio?', ojo: '¿De qué se tratará?', bien: '¡Aquí está lo que busco!' },
+  { mal: 'Se demora mucho… me voy.', ojo: 'Le cuesta un poco cargar.', bien: 'Cargó al tiro.' },
+  { mal: 'Escribí y nadie responde.', ojo: '¿Y cómo los contacto?', bien: 'Les escribo ahora.' },
+  { mal: '¿Mis datos están a la vista?', ojo: 'Esta página no existe.', bien: 'Se ven confiables.' },
+  { mal: 'No sabemos qué pasa.', ojo: '¿Cuántos nos visitan?', bien: 'Sabemos qué funciona.' },
+];
+const PARA = { urgente: 'Solo lo que no puede esperar', plan30: 'El arreglo completo, incluido lo urgente', cuidado: 'Para que no se vuelva a descuidar' };
+const DIBUJO = { urgente: 'llave', plan30: 'rayo', cuidado: 'candado' };
+const planes = (c) => Object.entries(c.planes).map(([k, p]) => `<div class="plan${k === 'plan30' ? ' destacado' : ''}">${icono(DIBUJO[k] ?? 'llave', '#1c4a35', 38)}<b>${esc(p.nombre)}</b><span class="total-val">${clp(p.precio)}</span><small>${p.mensual ? 'al mes' : 'pago único'}</small><p>${PARA[k] ?? ''}</p><ul>${p.incluye.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-export function htmlInforme(lead, a, c) {
+export function htmlInforme(lead, a, c, foto) {
   const r = analizar(a);
-  const barra = ([t, hoyV, ht, meta, mt]) => { const w = (v) => Math.max((v / Math.max(hoyV, meta)) * 420, 8); return `<div class="barra"><b>${t}</b><div class="linea"><em>Hoy</em><div style="width:${w(hoyV)}px;background:#8b8f89"></div>${ht}</div><div class="linea"><em>Meta</em><div style="width:${w(meta)}px;background:var(--green)"></div>${mt}</div></div>`; };
-  const hallazgo = (p) => `<div class="finding"><div class="f-icon ${p.estado}">${ESTADO[p.estado][0]}</div><div class="f-body"><h4>${p.titulo}</h4><p>${esc(p.texto)}</p><span class="f-tag ${p.estado}">${ESTADO[p.estado][1]}</span></div></div>`;
-  return `<div class="hoja">${encabezado(c, { tipo: 'Informe', fecha: a.fecha, etiqueta: 'Informe de diagnóstico web', titulo: lead.nombre, subtitulo: r.titular })}${partes(c, lead)}
-<div class="doc-section"><div class="section-label">Diagnóstico</div><h2>El camino de <em>su cliente</em></h2>${r.camino.map(hallazgo).join('')}</div>
-<p class="nota">Revisión automática de la portada y hasta ${a.paginasRevisadas} páginas de ${esc(a.dominio)}, en un celular simulado. No mide posiciones en Google ni prueba formularios.</p>${pie(c, a.fecha)}</div>
-<div class="hoja">${r.barras.length ? `<div class="doc-section"><div class="section-label">Oportunidades</div><h2>Qué puede <span class="ok">cambiar</span></h2>${r.barras.map(barra).join('')}</div>` : ''}
-<div class="doc-section"><div class="section-label">Plan de acción</div><h2>En <span class="ok">30 días</span></h2><div class="tiempo">${r.plan.map((t, i) => `<div><b>Semana ${i + 1}</b>${t}</div>`).join('')}</div></div>
-<div class="doc-section"><div class="section-label">La inversión</div><h2>Cómo podemos <span class="ok">partir</span></h2><div class="fila">${planes(c)}</div><p class="addr-detail" style="margin-top:8px">Precios ${esc(c.iva)}.</p></div>
+  const cuantos = (e) => r.camino.filter((p) => p.estado === e).length;
+  const paso = (p, i) => `<div class="etapa">${avatar(p.estado)}<div class="globo" style="border-color:${COLOR[p.estado]}">“${FRASES[i][p.estado]}”</div>
+<div class="detalle"><h4>${icono(ICONOS[i], COLOR[p.estado], 22)}${i + 1}. ${p.titulo}</h4><p>${esc(p.texto)}</p><span class="sello" style="background:${COLOR[p.estado]}">${ESTADO[p.estado]}</span></div></div>`;
+  const nivel = (v, meta) => (v >= meta ? 'bien' : v >= 50 ? 'ojo' : 'mal');
+  const seg = a.lcp <= 2.5 ? 'bien' : a.lcp <= 6 ? 'ojo' : 'mal';
+  const medidores = [
+    medidor('Espera en el celular', `${a.lcp.toLocaleString('es-CL')} s`, 'hasta ver lo principal', '2,5 s o menos', seg, 2.5 / Math.max(a.lcp, 2.5)),
+    medidor('Velocidad', a.velocidad, 'puntaje de 100', '90 o más', nivel(a.velocidad, 90), a.velocidad / 100),
+    medidor('Lectura y uso', a.accesibilidad, 'puntaje de 100', '90 o más', nivel(a.accesibilidad, 90), a.accesibilidad / 100),
+    medidor('Datos para Google', a.seo, 'puntaje de 100', '95 o más', nivel(a.seo, 95), a.seo / 100),
+  ].join('');
+  return `<div class="hoja">${encabezado(c, { tipo: 'Informe', fecha: a.fecha, etiqueta: 'Informe de diagnóstico web', titulo: lead.nombre, subtitulo: r.titular })}
+<div class="bloque"><h2>El camino de <span class="ok">su cliente</span></h2>${r.camino.map(paso).join('')}</div>
+<p class="nota">Las frases ilustran lo que podría vivir un visitante.</p>${pie(c, a.fecha)}</div>
+<div class="hoja"><div class="bloque"><h2>Así se ve <span class="ok">${esc(a.dominio)}</span> hoy</h2>
+<div class="vista">${celular(foto, a.dominio)}<div class="semaforo">${['mal', 'ojo', 'bien'].map((e) => `<div><b style="background:${COLOR[e]}">${cuantos(e)}</b><span>${{ mal: cuantos('mal') === 1 ? 'urgente' : 'urgentes', ojo: 'por mejorar', bien: 'en buen estado' }[e]}</span></div>`).join('')}</div></div></div>
+<div class="bloque franja"><h2>Sus <span class="ok">números</span></h2><div class="medidores">${medidores}</div></div>
+<p class="nota">Revisión automática de la portada y hasta ${a.paginasRevisadas} páginas, en un celular simulado. La velocidad cambia entre mediciones. No mide posiciones en Google ni prueba formularios.</p>${pie(c, a.fecha)}</div>
+<div class="hoja"><div class="bloque"><h2>Qué hacemos en el <span class="ok">plan de 30 días</span></h2>
+<div class="semanas">${r.plan.map((s, i) => `<div class="semana"><div class="bola">${icono(s.icono, '#b8ff57', 34)}</div><small>Semana ${i + 1}</small><b>${s.titulo}</b><p>${esc(s.texto)}</p><em>Usted recibe: ${s.recibe}</em></div>`).join('')}</div></div>
+<div class="bloque franja"><h2>Elija cómo <span class="ok">partir</span></h2><div class="fila">${planes(c)}</div><p class="chico">Precios ${esc(c.iva)}.</p></div>
 ${cierre(c, 'El siguiente <em>paso</em>', '20 minutos para revisar juntos estos puntos.', `Hola, revisé el informe de ${a.dominio} y quiero conversarlo`)}
 <p class="nota">Las metas son objetivos técnicos y requieren acceso para editar el sitio. No garantizan posiciones ni ventas.</p>${pie(c, a.fecha)}</div>`;
 }
 
-export const informe = (lead, c) => pdf(htmlInforme(lead, auditoria(lead.dominio), c), carpeta(lead.dominio, 'informe.pdf'));
+export const informe = (lead, c) => {
+  const f = ruta('datos', 'auditorias', `${lead.dominio}.jpg`);
+  return pdf(htmlInforme(lead, auditoria(lead.dominio), c, existsSync(f) ? readFileSync(f, 'base64') : null), carpeta(lead.dominio, 'informe.pdf'));
+};
 
 export function htmlPropuesta(lead, clave, c, fecha = hoy()) {
   const p = c.planes[clave];
@@ -63,7 +92,7 @@ export function correo(lead, c, a) {
   const hola = lead.contacto ? `Hola, ${lead.contacto}.` : 'Hola.';
   const pie = `\n\n${c.remitente}\n${c.marca}\n\nSi prefiere que no le escriba más, responda BAJA.`;
   const plantillas = {
-    auditado: () => [`Una observación sobre ${lead.dominio}`, `${hola}\n\nRevisé ${lead.dominio} desde un celular y vi esto: ${analizar(a).principal || 'hay detalles que se pueden mejorar.'}\n\nPreparé un resumen de 2 páginas. ¿Se lo envío?`],
+    auditado: () => [`Una observación sobre ${lead.dominio}`, `${hola}\n\nRevisé ${lead.dominio} desde un celular y vi esto: ${analizar(a).principal || 'hay detalles que se pueden mejorar.'}\n\nPreparé un resumen corto. ¿Se lo envío?`],
     contactado: () => [`Re: una observación sobre ${lead.dominio}`, `${hola}\n\nLe escribí hace unos días sobre ${lead.dominio}. Si le sirve, le mando el resumen sin compromiso.`],
     seguimiento1: () => [`Último mensaje sobre ${lead.dominio}`, `${hola}\n\nNo quiero insistir. Si más adelante quiere revisar su web, aquí estoy.`],
     reunion: () => [`Propuesta para ${lead.nombre}`, `${hola}\n\nGracias por la conversación. Adjunto la propuesta con lo que acordamos.`],

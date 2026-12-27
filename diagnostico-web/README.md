@@ -13,7 +13,7 @@ Sistema para vender diagnóstico y arreglo de sitios a pymes, del prospecto al c
 | Paso | Comando | Automático | Tú |
 |---|---|---|---|
 | Prospecto | `npm run dw -- nuevo sitio.cl --nombre X --contacto Y --correo Z` | registra | lo eliges |
-| Diagnóstico | `npm run dw -- auditar sitio.cl` | mide y arma el PDF comercial | **lo verificas** |
+| Diagnóstico | `npm run dw -- auditar sitio.cl` | mide y arma el PDF comercial ilustrado | **lo verificas** |
 | Correo | `npm run dw -- correo sitio.cl` | redacta según la etapa | revisas y envías |
 | Registrar | `npm run dw -- estado sitio.cl contactado` | fija el próximo recordatorio | |
 | Agenda | `npm run dw -- hoy` | lista lo vencido | lo haces |

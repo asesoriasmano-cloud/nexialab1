@@ -56,6 +56,23 @@ h2{font-size:25px;line-height:1.12;margin-bottom:14px}h2 em{color:var(--rust)}h2
 .doc-cta{background:var(--sand);padding:20px 52px;text-align:center}.doc-cta h3{font-size:24px;margin-bottom:4px}.doc-cta h3 em{color:var(--green)}.doc-cta p{font-size:12px;color:var(--muted);margin-bottom:10px}
 .cta-btn{display:inline-block;background:var(--green);color:var(--paper);text-decoration:none;border-radius:4px;padding:10px 22px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
 .cta-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:11px;color:var(--muted);font-weight:600}
+.bloque{padding:24px 44px 8px}.franja{background:#fff;margin-top:14px;padding-bottom:18px}.chico{font-size:10.5px;color:var(--muted);margin-top:8px}
+.etapa{display:grid;grid-template-columns:92px 150px 1fr;gap:14px;align-items:center;height:142px;position:relative}
+.etapa:not(:last-child)::after{content:'';position:absolute;left:45px;top:117px;height:50px;border-left:3px dashed #c9bfa9}
+.globo{border:2px solid;border-radius:16px 16px 16px 2px;background:#fff;padding:10px 12px;font:italic 700 17px/1.15 'Cormorant Garamond',serif}
+.detalle{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(13,13,13,.07)}.detalle h4{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}.detalle p{font-size:11.5px;color:var(--muted);line-height:1.45}
+.sello{display:inline-block;margin-top:7px;color:#fff;border-radius:20px;padding:2px 12px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.vista{display:flex;justify-content:center;align-items:center;gap:60px}
+.celu{width:248px;height:506px;background:#0d0d0d;border-radius:36px;padding:10px;position:relative;flex-shrink:0}.celu img,.sinfoto{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px}
+.sinfoto{background:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center}.muesca{position:absolute;top:15px;left:50%;width:70px;margin-left:-35px;height:15px;background:#0d0d0d;border-radius:10px}
+.semaforo>div{display:flex;align-items:center;gap:14px;margin:22px 0}.semaforo b{width:78px;height:78px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 40px 'Cormorant Garamond',serif}.semaforo span{font-size:15px;font-weight:700}
+.medidores{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.medidor b{display:block;font-size:12px;margin-top:4px}.medidor span,.medidor i{display:block;font-size:10.5px;color:var(--muted)}.medidor i{font-style:normal;font-weight:700;margin-top:4px}
+.semanas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.semana{background:#fff;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.bola{width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.semana small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.semana b{font-size:12.5px;margin:3px 0}.semana p{font-size:10.5px;color:var(--muted);line-height:1.45;margin-bottom:10px}
+.semana em{margin-top:auto;font-style:normal;font-size:10px;font-weight:700;color:var(--green);background:rgba(184,255,87,.3);border-radius:8px;padding:5px 7px}
+.fila .plan{text-align:center;background:var(--paper);border-radius:14px}.plan.destacado{border:2.5px solid var(--green);background:rgba(184,255,87,.14)!important}
+.plan small{display:block;font-size:10px}.plan b{display:block;font-size:13px;margin-top:4px}.plan p{font-weight:700;color:var(--black);margin:7px 0 5px}.plan ul{list-style:none;font-size:10px;line-height:1.4}.plan li{margin-top:3px}
 .doc-footer{margin-top:auto;border-top:1px solid var(--border);padding:14px 52px;display:flex;justify-content:center;gap:18px;font-size:10px;color:var(--muted)}.doc-footer a{color:var(--green);text-decoration:none}`;
 export const estilos = () => letras() + base;
 

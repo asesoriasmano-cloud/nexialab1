@@ -1,5 +1,6 @@
 // Revisa un sitio público y guarda solo medidas y conteos. Nunca guarda datos personales.
 import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { ruta, guardar, hoy } from './comun.js';
 import { contarRuts, MIN_RUTS } from './rut.js';
@@ -30,8 +31,13 @@ export async function auditar(d) {
       url: location.href, titulo: document.title, descripcion: !!document.querySelector('meta[name=description]')?.content,
       ancho: document.documentElement.scrollWidth,
       enlaces: [...document.querySelectorAll('a[href]')].map((a) => a.href),
+      // botones de WhatsApp puestos por un complemento, sin enlace a la vista
+      widget: !!document.querySelector('[class*=whatsapp i],[id*=whatsapp i],[class*=floating-wpp i],iframe[src*=whatsapp i]'),
       analitica: !!(window.gtag || window.ga || window.google_tag_manager || window.fbq || window.plausible),
     }));
+    // foto de la portada para el informe (queda en datos/, que no se sube)
+    mkdirSync(ruta('datos', 'auditorias'), { recursive: true });
+    await p.screenshot({ path: ruta('datos', 'auditorias', `${d}.jpg`), type: 'jpeg', quality: 70 });
     const host = new URL(inicio.url).hostname.replace(/^www\./, '');
     const origen = new URL(inicio.url).origin;
     const pedir = (u) => ctx.request.get(u, { timeout: 60000 }).catch(() => null);
@@ -52,7 +58,7 @@ export async function auditar(d) {
       if (n >= MIN_RUTS) { paginasConRut++; ruts = Math.max(ruts, n); }
       if (RELLENO.test(html)) relleno = 1;
     }
-    const contacto = inicio.enlaces.some((u) => /wa\.me|whatsapp|^tel:|^mailto:/i.test(u));
+    const contacto = inicio.widget || inicio.enlaces.some((u) => /wa\.me|whatsapp|^tel:|^mailto:/i.test(u));
     const resultado = { dominio: d, fecha: hoy(), titulo: inicio.titulo, descripcion: inicio.descripcion, sitemap: !!sitemap?.ok(),
       desborda: inicio.ancho > 400, analitica: inicio.analitica, contacto, relleno: !!relleno, rotos, sinRespuesta, paginasRevisadas: paginas.length + 1,
       paginasConRut, ruts, ...lighthouse(inicio.url) };

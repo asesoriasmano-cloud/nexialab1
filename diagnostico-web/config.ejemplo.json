@@ -8,8 +8,31 @@
   "iva": "más IVA",
   "validezDias": 15,
   "planes": {
-    "urgente": { "nombre": "Arreglo urgente", "precio": 120000, "incluye": ["Corrección de hasta 5 problemas urgentes", "Informe antes y después"] },
-    "plan30": { "nombre": "Plan de 30 días", "precio": 390000, "incluye": ["Plan completo en 4 semanas", "Velocidad, contacto, Google y medición", "Comparación antes y después"] },
-    "cuidado": { "nombre": "Cuidado mensual", "precio": 60000, "mensual": true, "incluye": ["Revisión mensual", "2 cambios menores"] }
+    "urgente": {
+      "nombre": "Arreglo urgente",
+      "precio": 100000,
+      "incluye": [
+        "Hasta 5 problemas urgentes",
+        "Informe antes y después"
+      ]
+    },
+    "plan30": {
+      "nombre": "Plan de 30 días",
+      "precio": 390000,
+      "incluye": [
+        "4 semanas de trabajo",
+        "Velocidad, Google, contacto y medición",
+        "Comparación antes y después"
+      ]
+    },
+    "cuidado": {
+      "nombre": "Cuidado mensual",
+      "precio": 45000,
+      "mensual": true,
+      "incluye": [
+        "Revisión mensual del sitio",
+        "2 cambios menores"
+      ]
+    }
   }
 }
