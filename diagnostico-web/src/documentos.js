@@ -2,25 +2,14 @@
 import { chromium } from 'playwright';
 import { ruta, esc, clp, guardar, leerJSON, hoy, sumarDias } from './comun.js';
 import { analizar } from './reglas.js';
-
-const css = `@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font:11.5pt/1.45 system-ui,sans-serif;color:#1d2320;-webkit-print-color-adjust:exact}
-.hoja{width:210mm;height:296.5mm;padding:14mm;display:flex;flex-direction:column;gap:6mm;overflow:hidden;break-after:page}.hoja:last-child{break-after:auto}
-.cab{background:#0f3d30;color:#fff;border-radius:14px;padding:8mm}.cab small{color:#7fe0b8;font-weight:800;letter-spacing:2px}.cab h1{font-size:23pt;line-height:1.15;margin:2mm 0;overflow-wrap:anywhere}
-h2{font-size:14pt;margin-bottom:3mm}
-.paso{display:grid;grid-template-columns:14mm 46mm 32mm 1fr;align-items:center;gap:3mm;border:1px solid #e2ddd0;border-radius:12px;padding:4mm;margin-bottom:3mm}.paso i{font-style:normal;font-size:22pt}.paso p{font-size:10pt}
-.est{font-weight:700;font-size:10pt;border-radius:20px;padding:1.5mm 3mm;text-align:center}.mal{background:#fbe3e1;color:#8f1d17}.ojo{background:#fdf0d5;color:#7a4b00}.bien{background:#dcf3e8;color:#0b5c43}
-.barra{margin-bottom:3mm}.linea{display:flex;align-items:center;gap:3mm;margin-top:1mm;font-size:10pt}.linea em{font-style:normal;width:14mm;color:#5d665f}.linea div{height:5mm;border-radius:0 4px 4px 0}
-.tiempo{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.tiempo div{border-top:5px solid #0d6b4f;padding-top:2mm;font-size:10pt}
-.fila{display:flex;gap:4mm}.plan{flex:1;border:1px solid #e2ddd0;border-radius:12px;padding:4mm;font-size:10pt}.plan strong{display:block;font-size:18pt}
-ul{padding-left:6mm}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ddd6c8;padding:2.5mm 0;vertical-align:top}
-.nota{font-size:8.5pt;color:#6b716b;margin-top:auto}`;
-const ESTADO = { mal: '✖ Urgente', ojo: '▲ Por mejorar', bien: '✔ Bien' };
+import { estilos, encabezado, partes, cierre, pie, fechaCL } from './marca.js';
 
 async function pdf(html, archivo) {
   const b = await chromium.launch();
   try {
     const p = await b.newPage({ viewport: { width: 794, height: 1123 }, javaScriptEnabled: false });
-    await p.setContent(`<meta charset="utf-8"><style>${css}</style>${html}`);
+    await p.setContent(`<meta charset="utf-8"><style>${estilos()}</style>${html}`);
+    await p.evaluate(() => document.fonts.ready);
     await p.emulateMedia({ media: 'print' });
     const desborde = await p.$$eval('.hoja', (h) => h.some((x) => x.scrollHeight > x.clientHeight + 1));
     if (desborde) throw new Error('El contenido no cabe en la página: acorta los textos');
@@ -35,20 +24,21 @@ const auditoria = (d) => {
   return a;
 };
 const carpeta = (d, nombre) => { const f = ruta('salida', d, nombre); guardar(f + '.marca', ''); return f; };
-const contacto = (c) => [c.remitente, c.correo, c.telefono].filter(Boolean).map(esc).join(' · ');
-const planes = (c) => Object.values(c.planes).map((p) => `<div class="plan"><b>${esc(p.nombre)}</b><strong>${clp(p.precio)}</strong>${p.mensual ? 'al mes. ' : ''}${esc(p.incluye[0])}</div>`).join('');
+const planes = (c) => Object.values(c.planes).map((p) => `<div class="plan"><b>${esc(p.nombre)}</b><span class="total-val">${clp(p.precio)}</span>${p.mensual ? 'al mes. ' : ''}${esc(p.incluye[0])}</div>`).join('');
+const ESTADO = { mal: ['⚠', 'Urgente'], ojo: ['!', 'Por mejorar'], bien: ['✓', 'Bien'] };
 
 export function htmlInforme(lead, a, c) {
   const r = analizar(a);
-  const barra = ([t, hoyV, ht, meta, mt]) => { const w = (v) => Math.max((v / Math.max(hoyV, meta)) * 130, 2); return `<div class="barra"><b>${t}</b><div class="linea"><em>Hoy</em><div style="width:${w(hoyV)}mm;background:#8b8f89"></div>${ht}</div><div class="linea"><em>Meta</em><div style="width:${w(meta)}mm;background:#0d6b4f"></div>${mt}</div></div>`; };
-  return `<div class="hoja"><div class="cab"><small>${esc(c.marca)} · ${esc(lead.nombre)}</small><h1>${r.titular}</h1><p>Revisión de ${esc(a.dominio)} del ${a.fecha}</p></div>
-<div><h2>El camino de su cliente</h2>${r.camino.map((p) => `<div class="paso"><i>${p.ico}</i><b>${p.titulo}</b><span class="est ${p.estado}">${ESTADO[p.estado]}</span><p>${esc(p.texto)}</p></div>`).join('')}</div>
-<p class="nota">Revisión automática de la portada y hasta ${a.paginasRevisadas} páginas, en un celular simulado. No mide posiciones en Google ni prueba formularios.</p></div>
-<div class="hoja">${r.barras.length ? `<div><h2>Qué puede cambiar</h2>${r.barras.map(barra).join('')}</div>` : ''}
-<div><h2>En 30 días</h2><div class="tiempo">${r.plan.map((t, i) => `<div><b>Semana ${i + 1}</b><br>${t}</div>`).join('')}</div></div>
-<div><h2>Cómo podemos partir</h2><div class="fila">${planes(c)}</div><p style="font-size:9pt;margin-top:2mm">Precios ${esc(c.iva)}.</p></div>
-<div class="cab"><h2>Siguiente paso</h2><p>20 minutos para revisar juntos estos puntos.</p><p>${contacto(c)}</p></div>
-<p class="nota">Las metas son objetivos técnicos y requieren acceso para editar el sitio. No garantizan posiciones ni ventas.</p></div>`;
+  const barra = ([t, hoyV, ht, meta, mt]) => { const w = (v) => Math.max((v / Math.max(hoyV, meta)) * 420, 8); return `<div class="barra"><b>${t}</b><div class="linea"><em>Hoy</em><div style="width:${w(hoyV)}px;background:#8b8f89"></div>${ht}</div><div class="linea"><em>Meta</em><div style="width:${w(meta)}px;background:var(--green)"></div>${mt}</div></div>`; };
+  const hallazgo = (p) => `<div class="finding"><div class="f-icon ${p.estado}">${ESTADO[p.estado][0]}</div><div class="f-body"><h4>${p.titulo}</h4><p>${esc(p.texto)}</p><span class="f-tag ${p.estado}">${ESTADO[p.estado][1]}</span></div></div>`;
+  return `<div class="hoja">${encabezado(c, { tipo: 'Informe', fecha: a.fecha, etiqueta: 'Informe de diagnóstico web', titulo: lead.nombre, subtitulo: r.titular })}${partes(c, lead)}
+<div class="doc-section"><div class="section-label">Diagnóstico</div><h2>El camino de <em>su cliente</em></h2>${r.camino.map(hallazgo).join('')}</div>
+<p class="nota">Revisión automática de la portada y hasta ${a.paginasRevisadas} páginas de ${esc(a.dominio)}, en un celular simulado. No mide posiciones en Google ni prueba formularios.</p>${pie(c, a.fecha)}</div>
+<div class="hoja">${r.barras.length ? `<div class="doc-section"><div class="section-label">Oportunidades</div><h2>Qué puede <span class="ok">cambiar</span></h2>${r.barras.map(barra).join('')}</div>` : ''}
+<div class="doc-section"><div class="section-label">Plan de acción</div><h2>En <span class="ok">30 días</span></h2><div class="tiempo">${r.plan.map((t, i) => `<div><b>Semana ${i + 1}</b>${t}</div>`).join('')}</div></div>
+<div class="doc-section"><div class="section-label">La inversión</div><h2>Cómo podemos <span class="ok">partir</span></h2><div class="fila">${planes(c)}</div><p class="addr-detail" style="margin-top:8px">Precios ${esc(c.iva)}.</p></div>
+${cierre(c, 'El siguiente <em>paso</em>', '20 minutos para revisar juntos estos puntos.', `Hola, revisé el informe de ${a.dominio} y quiero conversarlo`)}
+<p class="nota">Las metas son objetivos técnicos y requieren acceso para editar el sitio. No garantizan posiciones ni ventas.</p>${pie(c, a.fecha)}</div>`;
 }
 
 export const informe = (lead, c) => pdf(htmlInforme(lead, auditoria(lead.dominio), c), carpeta(lead.dominio, 'informe.pdf'));
@@ -57,12 +47,13 @@ export function htmlPropuesta(lead, clave, c, fecha = hoy()) {
   const p = c.planes[clave];
   if (!p) throw new Error(`Plan no válido. Usa: ${Object.keys(c.planes).join(', ')}`);
   const iva = Math.round(p.precio * 0.19);
-  return `<div class="hoja"><div class="cab"><small>${esc(c.marca)}</small><h1>Propuesta: ${esc(p.nombre)}</h1><p>${esc(lead.nombre)} · ${esc(lead.dominio)} · ${fecha}</p></div>
-<div><h2>Qué incluye</h2><ul>${p.incluye.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div><h2>Inversión${p.mensual ? ' mensual' : ''}</h2><table><tr><td>Neto</td><td>${clp(p.precio)}</td></tr><tr><td>IVA 19 %</td><td>${clp(iva)}</td></tr><tr><td><b>Total</b></td><td><b>${clp(p.precio + iva)}</b></td></tr></table></div>
-<div><h2>Condiciones</h2><ul><li>${p.mensual ? 'Pago mensual anticipado; se puede terminar avisando antes del siguiente mes.' : '50 % para partir y 50 % al entregar.'}</li><li>El cliente entrega los accesos y aprueba los cambios antes de publicarlos.</li><li>Se respalda el sitio antes de modificarlo.</li><li>No se garantizan posiciones en Google ni ventas.</li><li>Válida hasta el ${sumarDias(fecha, c.validezDias)}.</li></ul></div>
-<div><h2>Aceptación</h2><table><tr><td>Nombre y cargo</td><td></td></tr><tr><td>RUT empresa</td><td></td></tr><tr><td>Firma y fecha</td><td style="height:18mm"></td></tr></table></div>
-<p class="nota">${contacto(c)}</p></div>`;
+  return `<div class="hoja compacta">${encabezado(c, { tipo: 'Propuesta', fecha, etiqueta: 'Propuesta de trabajo', titulo: lead.nombre, subtitulo: p.nombre })}${partes(c, lead)}
+<div class="doc-section"><div class="section-label">La inversión${p.mensual ? ' mensual' : ''}</div><h2>Qué <span class="ok">incluye</span></h2>
+<table class="quote-table"><thead><tr><th>Componente</th><th></th></tr></thead><tbody>${p.incluye.map((x) => `<tr><td>${esc(x)}</td><td>Incluido</td></tr>`).join('')}<tr><td>Neto</td><td>${clp(p.precio)}</td></tr><tr><td>IVA 19 %</td><td>${clp(iva)}</td></tr></tbody></table>
+<div class="quote-total"><span class="conditions-label">Inversión total${p.mensual ? ' al mes' : ''}</span><span class="total-val">${clp(p.precio + iva)}</span></div></div>
+<div class="doc-section"><div class="conditions"><div class="conditions-label">Condiciones</div><ul><li>${p.mensual ? 'Pago mensual anticipado; se puede terminar avisando antes del siguiente mes.' : '50 % para partir y 50 % al entregar.'}</li><li>El cliente entrega los accesos y aprueba los cambios antes de publicarlos.</li><li>Se respalda el sitio antes de modificarlo.</li><li>No se garantizan posiciones en Google ni ventas.</li><li>Válida hasta el ${fechaCL(sumarDias(fecha, c.validezDias))}.</li></ul></div></div>
+<div class="doc-section"><div class="section-label">Aceptación</div><table class="quote-table firma"><tr><td>Nombre y cargo</td><td></td></tr><tr><td>RUT empresa</td><td></td></tr><tr><td>Firma y fecha</td><td style="height:40px"></td></tr></table></div>
+${cierre(c, '¿Listo para <em>comenzar</em>?', 'Confirme las condiciones y demos el próximo paso.', `Hola, revisé la propuesta para ${lead.dominio} y quiero comenzar`)}${pie(c, fecha)}</div>`;
 }
 
 export const propuesta = (lead, clave, c) => pdf(htmlPropuesta(lead, clave, c), carpeta(lead.dominio, `propuesta-${clave}.pdf`));

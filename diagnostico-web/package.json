@@ -7,6 +7,8 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/syne": "^6.0.0",
     "lighthouse": "^12.0.0",
     "playwright": "^1.63.0"
   }

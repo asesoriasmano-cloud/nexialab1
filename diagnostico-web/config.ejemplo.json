@@ -1,8 +1,10 @@
 {
-  "marca": "Tu Marca",
+  "marca": "NexiaLab",
+  "web": "nexialab.pro",
+  "ciudad": "La Serena · Chile",
   "remitente": "Tu Nombre",
-  "correo": "",
-  "telefono": "",
+  "correo": "info@nexialab.pro",
+  "telefono": "+569 6508 8060",
   "iva": "más IVA",
   "validezDias": 15,
   "planes": {

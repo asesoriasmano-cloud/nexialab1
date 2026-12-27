@@ -7,6 +7,9 @@ Negocio independiente: diagnóstico y arreglo de sitios web para pymes chilenas.
 - Prospecto nuevo: `nuevo`, luego `auditar`. Antes de dar el informe por bueno, verifica cada hallazgo en el sitio real.
 - Comandos y flujo: ver README.md.
 
+## Formato
+- Todo informe y propuesta sale con el formato NexiaLab (`src/marca.js`, copiado de la plantilla "NexiaLab Docs"). No entregar documentos en otro diseño.
+
 ## Reglas
 - Nunca envíes correos ni mensajes sin aprobación expresa de cada uno.
 - No prometas posiciones en Google ni ventas.
