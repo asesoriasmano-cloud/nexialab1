@@ -1,0 +1,19 @@
+{
+  "name": "faenavisible",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "datos": "node src/datos.js",
+    "calcular": "node src/calcular.js",
+    "mapa": "node src/mapa.js",
+    "armar": "node src/armar.js",
+    "preparar": "npm run datos && npm run calcular && npm run mapa && npm run armar",
+    "video": "npm run preparar && hyperframes render video -o salida/faenavisible-demo.mp4"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.5.1",
+    "hyperframes": "^0.10.75",
+    "maplibre-gl": "^5.24.2"
+  },
+  "type": "module"
+}

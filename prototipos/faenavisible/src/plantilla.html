@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #16130f; color: #f5efe6; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; }
+  #root { position: relative; width: 1920px; height: 1080px; }
+  .capa { position: absolute; inset: 0; }
+  #mapa { width: 1920px; height: 1080px; display: block; }
+  .zona { position: absolute; transform: translate(-50%, -50%); font-size: 22px; font-weight: 700; letter-spacing: 4px; color: #c9a878; }
+  header { position: absolute; left: 64px; top: 48px; }
+  header b { display: block; font-size: 40px; }
+  header span { font-size: 24px; color: #b9ab97; }
+  #aviso { position: absolute; right: 48px; top: 44px; padding: 12px 22px; border: 2px solid #ffc14d; border-radius: 8px; color: #ffc14d; font-size: 24px; font-weight: 700; letter-spacing: 1px; background: #16130f; z-index: 9; }
+  .panel { position: absolute; right: 48px; top: 128px; width: 600px; height: 892px; background: rgba(36, 31, 25, .96); border-radius: 20px; padding: 48px; }
+  .etq { font-size: 25px; color: #b9ab97; }
+  .num { font-size: 96px; font-weight: 800; line-height: 1.1; margin-bottom: 36px; }
+  .num small { font-size: 36px; font-weight: 600; color: #b9ab97; }
+  h2 { font-size: 38px; margin-bottom: 30px; line-height: 1.2; }
+  .fila { display: flex; justify-content: space-between; gap: 16px; font-size: 27px; padding: 17px 0; border-bottom: 1px solid #4a4033; }
+  .barra { height: 16px; border-radius: 8px; background: #4a4033; overflow: hidden; }
+  .barra i { display: block; height: 100%; background: #3ecf8e; }
+  .caja { border-left: 8px solid; padding: 6px 0 6px 24px; margin-bottom: 40px; }
+  .caja b { display: block; font-size: 34px; margin-bottom: 8px; }
+  .caja p { font-size: 26px; line-height: 1.4; color: #d8ccba; }
+  .telon { position: absolute; inset: 0; background: #16130f; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+  .telon h1 { font-size: 104px; line-height: 1.08; margin-bottom: 36px; }
+  .telon p { font-size: 40px; color: #b9ab97; line-height: 1.5; }
+  .marca { color: #3ecf8e; font-weight: 800; font-size: 34px; letter-spacing: 2px; margin-bottom: 28px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="faenavisible" data-no-timeline data-width="1920" data-height="1080" data-start="0" data-duration="40" data-fps="30">
+  <div class="capa">
+    <img id="mapa" src="assets/mapa.png" alt="">
+    <svg id="trazos" class="capa" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+    <div id="zonas"></div>
+    <header><b id="titulo"></b><span id="sub"></span></header>
+  </div>
+
+  <section id="p-mes" class="panel">
+    <h2>Recorrido verificado por GPS</h2>
+    <p class="etq">Día del mes</p><div class="num" id="dia"></div>
+    <p class="etq">Kilómetros en pasadas completas</p><div class="num" id="km"></div>
+    <p class="etq">Pasadas verificadas</p><div class="num" id="pas"></div>
+    <div class="barra"><i id="barra"></i></div>
+  </section>
+
+  <section id="p-brechas" class="panel">
+    <h2>Dos brechas, dos causas distintas</h2>
+    <div class="caja" style="border-color:#ff6257"><b id="b1t"></b><p id="b1p"></p></div>
+    <div class="caja" style="border-color:#ffc14d"><b id="b2t"></b><p id="b2p"></p></div>
+    <p class="etq">"Sin dato" no se cuenta como trabajo hecho ni como trabajo omitido. Hay que respaldarlo con otra fuente.</p>
+  </section>
+
+  <section id="p-tabla" class="panel">
+    <h2>Cumplimiento por tramo</h2>
+    <div id="tabla"></div>
+    <div class="num" id="total" style="margin-top:44px"></div>
+    <p class="etq" id="totalp"></p>
+  </section>
+
+  <div id="intro" class="telon">
+    <div class="marca">FAENAVISIBLE</div>
+    <h1>Informe mensual<br>de humectación de caminos</h1>
+    <p id="intro-sub"></p>
+  </div>
+
+  <div id="cierre" class="telon">
+    <div class="marca">FAENAVISIBLE</div>
+    <h1>Llegue al estado de pago<br>con la evidencia ordenada</h1>
+    <p>El GPS demuestra por dónde pasó el camión.<br>La descarga de agua se acredita con caudalímetro o sensor de aspersión.</p>
+  </div>
+
+  <div id="aviso">DEMOSTRACIÓN · DATOS FICTICIOS</div>
+</div>
+<script>
+  const D = __DATOS__;
+  const $ = (id) => document.getElementById(id);
+  const n = (v, d = 0) => v.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const suave = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const R = D.resumen;
+  const tramo = (id) => D.tramos.find((t) => t.id === id);
+
+  $('titulo').textContent = D.cliente;
+  $('sub').textContent = `${D.faena} · ${D.periodo}`;
+  $('intro-sub').innerHTML = `${D.cliente} · ${D.faena}<br>${D.periodo}`;
+  $('zonas').innerHTML = D.zonas.map((z) => `<div class="zona" style="left:${z.px[0] - (z.nombre === 'CHANCADO' ? 130 : 0)}px;top:${z.px[1]}px">${z.nombre}</div>`).join('');
+
+  const svg = $('trazos');
+  const crear = (tag, attrs) => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return svg.appendChild(e);
+  };
+  const trazos = D.tramos.map((t) => {
+    const d = 'M' + t.px.map((p) => p.join(' ')).join(' L');
+    return crear('path', { d, 'stroke-width': 10 });
+  });
+  const etiquetas = D.tramos.map((t, i) => {
+    const m = trazos[i].getPointAtLength(trazos[i].getTotalLength() / 2);
+    crear('circle', { cx: m.x, cy: m.y, r: 24, fill: '#16130f', stroke: '#f5efe6', 'stroke-width': 2 });
+    const tx = crear('text', { x: m.x, y: m.y + 7, fill: '#f5efe6', 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700 });
+    tx.textContent = t.id;
+    return tx;
+  });
+  const camiones = ['AL-01', 'AL-02'].map(() => crear('circle', { r: 15, fill: '#4db8ff', stroke: '#fff', 'stroke-width': 4 }));
+
+  const t4 = tramo('T4'), t6 = tramo('T6');
+  const diasCon = (t, k) => t.porDia.map((d, i) => (d[k] ? i + 1 : 0)).filter(Boolean);
+  const peores = diasCon(t6, 'noRegistradas').filter((d) => t6.porDia[d - 1].noRegistradas > 1);
+  const cortes = diasCon(t4, 'sinDato');
+  $('b1t').textContent = `T6 · ${t6.noRegistradas} pasadas no registradas`;
+  $('b1p').textContent = `${t6.nombre}. El camión reportaba señal, pero no recorrió el tramo. Se concentran entre los días ${peores[0]} y ${peores.at(-1)}.`;
+  $('b2t').textContent = `T4 · ${t4.sinDato} pasadas sin dato`;
+  $('b2p').textContent = `${t4.nombre}. Corte de señal GPS los días ${cortes.join(' y ')}.`;
+
+  $('tabla').innerHTML = D.tramos.slice().sort((a, b) => a.id.localeCompare(b.id)).map((t) =>
+    `<div class="fila"><span>${t.id} · ${t.nombre}</span><b style="color:${t.cumplimiento >= .95 ? '#3ecf8e' : '#ffc14d'}">${n(t.cumplimiento * 100, 1)}%</b></div>`).join('');
+  $('total').innerHTML = `${n(R.cumplimiento * 100, 1)}%`;
+  $('totalp').textContent = `${n(R.validas)} de ${n(R.exigidas)} pasadas · ${R.sinDato} sin dato · ${R.noRegistradas} no registradas`;
+
+  // Todo se dibuja en función de t: cada cuadro es independiente del anterior.
+  const INI = 4, FIN = 20, BRECHAS = 30, TABLA = 36;
+  function renderAt(t) {
+    const avance = clamp((t - INI - 0.5) / (FIN - INI - 1.5)) * D.dias; // 0..30 días
+    let km = 0, hechas = 0;
+    for (const tr of D.tramos) {
+      tr.porDia.forEach((d, i) => {
+        const f = clamp(avance - i);
+        hechas += d.validas * f; km += d.validas * tr.largoKm * f;
+      });
+    }
+    $('dia').innerHTML = `${Math.max(1, Math.ceil(avance))}<small> / ${D.dias}</small>`;
+    $('km').innerHTML = `${n(km)}<small> km</small>`;
+    $('pas').innerHTML = `${n(Math.round(hechas))}<small> / ${n(R.exigidas)}</small>`;
+    $('barra').style.width = `${(hechas / R.exigidas) * 100}%`;
+
+    const enBrechas = t >= FIN && t < BRECHAS;
+    D.tramos.forEach((tr, i) => {
+      const p = trazos[i], largo = p.getTotalLength();
+      let color = '#3ecf8e', opacidad = 1, guion = `${largo * suave(avance / 3)} ${largo}`;
+      if (enBrechas) {
+        guion = 'none';
+        if (tr.id === 'T6') color = '#ff6257';
+        else if (tr.id === 'T4') { color = '#ffc14d'; guion = '22 18'; }
+        else opacidad = 0.25;
+      }
+      p.setAttribute('stroke', color);
+      p.setAttribute('stroke-opacity', opacidad);
+      p.setAttribute('stroke-dasharray', guion);
+    });
+
+    camiones.forEach((c, i) => {
+      const ruta = D.tramos.map((tr, j) => ({ tr, j })).filter((x) => x.tr.camion === `AL-0${i + 1}`);
+      const u = (avance / 1.5) % ruta.length;
+      const p = trazos[ruta[Math.floor(u)].j];
+      const ida = (u % 1) * 2;
+      const q = p.getPointAtLength(p.getTotalLength() * (ida < 1 ? ida : 2 - ida));
+      c.setAttribute('cx', q.x); c.setAttribute('cy', q.y);
+      c.style.display = t < FIN ? '' : 'none';
+    });
+
+    const ver = (id, desde, hasta) => {
+      const o = suave((t - desde) / 0.6) * (hasta == null ? 1 : 1 - suave((t - hasta) / 0.6));
+      $(id).style.opacity = o;
+      $(id).style.visibility = o > 0 ? 'visible' : 'hidden';
+    };
+    ver('intro', -1, INI - 0.6);
+    ver('p-mes', 0, FIN - 0.3);
+    ver('p-brechas', FIN, BRECHAS - 0.3);
+    ver('p-tabla', BRECHAS, null);
+    ver('cierre', TABLA, null);
+  }
+  window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+  renderAt(0);
+</script>
+</body>
+</html>
