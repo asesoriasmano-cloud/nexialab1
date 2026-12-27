@@ -4,14 +4,14 @@ import { esc } from './comun.js';
 export const COLOR = { mal: '#c84b2f', ojo: '#d99a0b', bien: '#2f8a5b' };
 const FONDO = { mal: '#fbe4de', ojo: '#fdf0d0', bien: '#dff2e4' };
 
-// El "cliente" del camino: su cara cambia según cómo le va.
-export function avatar(estado, tam = 92) {
-  const boca = { mal: 'M38 62q12-11 24 0', ojo: 'M39 59h22', bien: 'M37 55q13 14 26 0' }[estado];
-  const cejas = estado === 'mal' ? '<path d="M33 37l12 5M67 37l-12 5" stroke="#3b241a" stroke-width="3" stroke-linecap="round"/>' : '';
-  return `<svg width="${tam}" height="${tam}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${FONDO[estado]}" stroke="${COLOR[estado]}" stroke-width="3"/>
-<path d="M20 96q4-24 30-24t30 24q-30 8-60 0" fill="#1c4a35"/><path d="M43 66h14v10q-7 7-14 0" fill="#d99a73"/>
-<circle cx="50" cy="46" r="25" fill="#eab08a"/><path d="M24 46q-4-32 27-32t25 31q-6-14-16-17q-12 11-36 18" fill="#3b241a"/>
-<circle cx="40" cy="47" r="3.2" fill="#3b241a"/><circle cx="60" cy="47" r="3.2" fill="#3b241a"/>${cejas}<path d="${boca}" fill="none" stroke="#3b241a" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+// Carita amarilla (dibujo propio, estilo emoji): cambia según cómo le va al visitante.
+export function emoji(estado, tam = 92) {
+  const cara = {
+    bien: '<path d="M27 42q8-10 16 0M57 42q8-10 16 0" fill="none" stroke="#5a3a10" stroke-width="5" stroke-linecap="round"/><path d="M25 56q25 8 50 0q-4 28-25 28t-25-28z" fill="#5a3a10"/><path d="M37 78q13-11 26 0q-13 9-26 0z" fill="#ef6c5b"/><ellipse cx="19" cy="57" rx="9" ry="6" fill="#f58f4e" opacity=".55"/><ellipse cx="81" cy="57" rx="9" ry="6" fill="#f58f4e" opacity=".55"/>',
+    ojo: '<ellipse cx="35" cy="43" rx="6" ry="8" fill="#5a3a10"/><ellipse cx="65" cy="43" rx="6" ry="8" fill="#5a3a10"/><path d="M25 29q9-8 19-3M57 24q10-1 17 8" fill="none" stroke="#5a3a10" stroke-width="4" stroke-linecap="round"/><path d="M33 72q17-9 35-3" fill="none" stroke="#5a3a10" stroke-width="5.5" stroke-linecap="round"/>',
+    mal: '<ellipse cx="35" cy="49" rx="6" ry="8" fill="#5a3a10"/><ellipse cx="65" cy="49" rx="6" ry="8" fill="#5a3a10"/><path d="M23 31l22 10M77 31l-22 10" stroke="#5a3a10" stroke-width="5.5" stroke-linecap="round"/><path d="M32 76q18-18 36 0" fill="none" stroke="#5a3a10" stroke-width="5.5" stroke-linecap="round"/>',
+  }[estado];
+  return `<svg width="${tam}" height="${tam}" viewBox="0 0 100 100"><defs><radialGradient id="amarillo" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#fff08a"/><stop offset=".65" stop-color="#ffd233"/><stop offset="1" stop-color="#f2a51a"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#amarillo)" stroke="#d98e12" stroke-width="1.5"/>${cara}</svg>`;
 }
 
 const TRAZOS = {

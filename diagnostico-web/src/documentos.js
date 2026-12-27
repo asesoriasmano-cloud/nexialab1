@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { ruta, esc, clp, guardar, leerJSON, hoy, sumarDias } from './comun.js';
 import { analizar } from './reglas.js';
-import { avatar, icono, medidor, celular, COLOR } from './infografia.js';
+import { emoji, icono, medidor, celular, COLOR } from './infografia.js';
 import { estilos, encabezado, partes, cierre, pie, fechaCL } from './marca.js';
 
 async function pdf(html, archivo) {
@@ -36,14 +36,20 @@ const FRASES = [
   { mal: '¿Mis datos están a la vista?', ojo: 'Esta página no existe.', bien: 'Se ven confiables.' },
   { mal: 'No sabemos qué pasa.', ojo: '¿Cuántos nos visitan?', bien: 'Sabemos qué funciona.' },
 ];
-const PARA = { urgente: 'Solo lo que no puede esperar', plan30: 'El arreglo completo, incluido lo urgente', cuidado: 'Para que no se vuelva a descuidar' };
-const DIBUJO = { urgente: 'llave', plan30: 'rayo', cuidado: 'candado' };
-const planes = (c) => Object.entries(c.planes).map(([k, p]) => `<div class="plan${k === 'plan30' ? ' destacado' : ''}">${icono(DIBUJO[k] ?? 'llave', '#1c4a35', 38)}<b>${esc(p.nombre)}</b><span class="total-val">${clp(p.precio)}</span><small>${p.mensual ? 'al mes' : 'pago único'}</small><p>${PARA[k] ?? ''}</p><ul>${p.incluye.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+// Se elige una forma de partir; el cuidado mensual se suma después a cualquiera.
+const CUBRE = ['Botones, datos expuestos y enlaces rotos', 'Sitio más rápido', 'Datos para Google y contacto', 'Contador de visitas'];
+function planes(c) {
+  const { urgente, plan30, cuidado } = c.planes;
+  if (!urgente || !plan30 || !cuidado) return '';
+  const tarjeta = (p, clave, cuantos, lema) => `<div class="plan${clave === 'plan30' ? ' destacado' : ''}">${icono(clave === 'plan30' ? 'rayo' : 'llave', '#1c4a35', 34)}<b>${esc(p.nombre)}</b><span class="total-val">${clp(p.precio)}</span><p>${lema}</p><ul>${CUBRE.map((x, i) => `<li class="${i < cuantos ? 'si' : 'no'}"><i>${i < cuantos ? '✓' : '✕'}</i>${x}</li>`).join('')}</ul></div>`;
+  return `<div class="fila">${tarjeta(urgente, 'urgente', 1, 'Solo lo que está roto o expuesto')}<div class="o">o</div>${tarjeta(plan30, 'plan30', 4, 'Todo, incluido el arreglo urgente')}</div>
+<div class="extra">${icono('candado', '#b8ff57', 30)}<div><b>Después, si quiere: ${esc(cuidado.nombre.toLowerCase())}</b><p>${esc(cuidado.incluye.join(' · '))}. Se suma a cualquiera de las dos.</p></div><span class="total-val">${clp(cuidado.precio)}<small> al mes</small></span></div>`;
+}
 
 export function htmlInforme(lead, a, c, foto) {
   const r = analizar(a);
   const cuantos = (e) => r.camino.filter((p) => p.estado === e).length;
-  const paso = (p, i) => `<div class="etapa">${avatar(p.estado)}<div class="globo" style="border-color:${COLOR[p.estado]}">“${FRASES[i][p.estado]}”</div>
+  const paso = (p, i) => `<div class="etapa">${emoji(p.estado)}<div class="globo" style="border-color:${COLOR[p.estado]}">“${FRASES[i][p.estado]}”</div>
 <div class="detalle"><h4>${icono(ICONOS[i], COLOR[p.estado], 22)}${i + 1}. ${p.titulo}</h4><p>${esc(p.texto)}</p><span class="sello" style="background:${COLOR[p.estado]}">${ESTADO[p.estado]}</span></div></div>`;
   const nivel = (v, meta) => (v >= meta ? 'bien' : v >= 50 ? 'ojo' : 'mal');
   const seg = a.lcp <= 2.5 ? 'bien' : a.lcp <= 6 ? 'ojo' : 'mal';
@@ -62,7 +68,7 @@ export function htmlInforme(lead, a, c, foto) {
 <p class="nota">Revisión automática de la portada y hasta ${a.paginasRevisadas} páginas, en un celular simulado. La velocidad cambia entre mediciones. No mide posiciones en Google ni prueba formularios.</p>${pie(c, a.fecha)}</div>
 <div class="hoja"><div class="bloque"><h2>Qué hacemos en el <span class="ok">plan de 30 días</span></h2>
 <div class="semanas">${r.plan.map((s, i) => `<div class="semana"><div class="bola">${icono(s.icono, '#b8ff57', 34)}</div><small>Semana ${i + 1}</small><b>${s.titulo}</b><p>${esc(s.texto)}</p><em>Usted recibe: ${s.recibe}</em></div>`).join('')}</div></div>
-<div class="bloque franja"><h2>Elija cómo <span class="ok">partir</span></h2><div class="fila">${planes(c)}</div><p class="chico">Precios ${esc(c.iva)}.</p></div>
+<div class="bloque franja"><h2>Elija cómo <span class="ok">partir</span></h2>${planes(c)}<p class="chico">Precios ${esc(c.iva)}.</p></div>
 ${cierre(c, 'El siguiente <em>paso</em>', '20 minutos para revisar juntos estos puntos.', `Hola, revisé el informe de ${a.dominio} y quiero conversarlo`)}
 <p class="nota">Las metas son objetivos técnicos y requieren acceso para editar el sitio. No garantizan posiciones ni ventas.</p>${pie(c, a.fecha)}</div>`;
 }

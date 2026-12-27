@@ -73,6 +73,9 @@ h2{font-size:25px;line-height:1.12;margin-bottom:14px}h2 em{color:var(--rust)}h2
 .semana em{margin-top:auto;font-style:normal;font-size:10px;font-weight:700;color:var(--green);background:rgba(184,255,87,.3);border-radius:8px;padding:5px 7px}
 .fila .plan{text-align:center;background:var(--paper);border-radius:14px}.plan.destacado{border:2.5px solid var(--green);background:rgba(184,255,87,.14)!important}
 .plan small{display:block;font-size:10px}.plan b{display:block;font-size:13px;margin-top:4px}.plan p{font-weight:700;color:var(--black);margin:7px 0 5px}.plan ul{list-style:none;font-size:10px;line-height:1.4}.plan li{margin-top:3px}
+.o{align-self:center;font:italic 700 24px 'Cormorant Garamond',serif;color:var(--muted)}
+.fila .plan li{display:flex;gap:7px;font-size:11px;margin-top:4px;text-align:left}.plan li i{font-style:normal;font-weight:700}.plan li.si i{color:#2f8a5b}.plan li.no{opacity:.55}
+.extra{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--green);color:var(--paper);border-radius:14px;padding:12px 18px}.extra div{flex:1}.extra p{font-size:10.5px;opacity:.75}.extra b{font-size:12.5px}.extra .total-val{color:var(--lime)}.extra small{font:11px 'Syne',sans-serif}
 .doc-footer{margin-top:auto;border-top:1px solid var(--border);padding:14px 52px;display:flex;justify-content:center;gap:18px;font-size:10px;color:var(--muted)}.doc-footer a{color:var(--green);text-decoration:none}`;
 export const estilos = () => letras() + base;
 
