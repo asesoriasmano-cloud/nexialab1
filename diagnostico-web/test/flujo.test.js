@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { tmpdir } from 'node:os';
+import { rmSync } from 'node:fs';
+import { dominio, esc, sumarDias } from '../src/comun.js';
+import { analizar } from '../src/reglas.js';
+import * as leads from '../src/leads.js';
+import { contarRuts } from '../src/rut.js';
+import { correo, htmlInforme } from '../src/documentos.js';
+
+const sano = { dominio: 'x.cl', fecha: '2026-01-01', descripcion: true, sitemap: true, seo: 100, lcp: 2, mb: 1, desborda: false, relleno: false, contacto: true, paginasConRut: 0, rotos: 0, analitica: true, velocidad: 95, accesibilidad: 95, paginasRevisadas: 3 };
+const conf = { marca: 'M', remitente: 'R', iva: 'más IVA', planes: {} };
+
+test('sitio sano: sin alarmas ni barras', () => {
+  const r = analizar(sano);
+  assert.ok(r.camino.every((p) => p.estado === 'bien'));
+  assert.equal(r.barras.length, 0);
+});
+test('número de relleno y RUT son urgentes', () => {
+  const r = analizar({ ...sano, relleno: true, paginasConRut: 2 });
+  assert.equal(r.camino.filter((p) => p.estado === 'mal').length, 2);
+});
+test('dominios: normaliza y rechaza rarezas', () => {
+  assert.equal(dominio('https://www.Ejemplo.cl/ruta'), 'ejemplo.cl');
+  for (const malo of ['localhost', '127.0.0.1', '../etc', 'a b.cl']) assert.throws(() => dominio(malo));
+});
+test('el texto externo se escapa', () => {
+  assert.ok(!htmlInforme({ nombre: '<script>x</script>' }, sano, conf).includes('<script>x'));
+  assert.equal(esc('<'), '&#60;');
+});
+test('embudo: fechas, pendientes y baja definitiva', () => {
+  process.env.DW_LEADS = `${tmpdir()}/dw-${process.pid}.json`;
+  rmSync(process.env.DW_LEADS, { force: true });
+  leads.agregar('x.cl');
+  assert.equal(leads.mover('x.cl', 'contactado', '2026-01-30').proximo, '2026-02-02');
+  assert.equal(leads.pendientes('2026-02-01').length, 0);
+  assert.equal(leads.pendientes('2026-02-02').length, 1);
+  assert.match(correo(leads.buscar('x.cl'), conf, sano), /BAJA/);
+  leads.mover('x.cl', 'baja');
+  assert.throws(() => leads.mover('x.cl', 'contactado'));
+  assert.throws(() => correo(leads.buscar('x.cl'), conf, sano));
+  assert.equal(sumarDias('2026-12-31', 1), '2027-01-01');
+});
+
+test('RUT: solo texto visible con dígito verificador correcto', () => {
+  const html = '<p>11.111.111-1 22222222-2 12.345.678-5 12.345.678-0</p><img src="/1787058437-4.jpg"><script>"33333333-3"</script>';
+  assert.equal(contarRuts(html), 3);
+});
