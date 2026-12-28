@@ -17,6 +17,7 @@ Rubro actual: turismo y alojamiento, todo Chile. Sin gasto en contactos.
 3. Sin respuesta y vencido (`hoy`): `correo <dominio>` y crea el borrador en Gmail. Tras el segundo seguimiento, `perdido`.
 4. Los lunes: `buscar 10` y `lote 10`. Descarta lo que no sea un negocio que pueda comprar. Verifica en el sitio el problema que cita cada correo antes de crear su borrador.
 5. Actualiza la hoja y resume en pocas líneas: respuestas, borradores por revisar y prospectos nuevos.
+Tono del correo: cercano, el de `correo <dominio>`. No pongas direcciones web en el cuerpo (Gmail las cambia por un enlace largo).
 Nunca envíes: solo borradores. No crees un borrador si ya hay uno para ese prospecto.
 
 ## Respaldo del embudo

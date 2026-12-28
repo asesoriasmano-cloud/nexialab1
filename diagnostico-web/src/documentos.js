@@ -94,20 +94,35 @@ ${cierre(c, '¿Listo para <em>comenzar</em>?', 'Confirme las condiciones y demos
 export const propuesta = (lead, clave, c) => pdf(htmlPropuesta(lead, clave, c), carpeta(lead.dominio, `propuesta-${clave}.pdf`));
 
 // El correo que corresponde a la etapa. Se guarda como texto: se revisa y se envía a mano.
-export function correo(lead, c, a) {
-  const hola = `Hola, ${lead.contacto || `equipo de ${lead.nombre}`}.`;
-  const bajar = (t) => t && t[0].toLowerCase() + t.slice(1);
-  const pie = `\n\n${[c.remitente, c.marca, c.ciudad, c.telefono, c.web].filter(Boolean).join('\n')}\n\n${lead.origen ? 'Le escribo al correo de contacto que su negocio publica. ' : ''}Si prefiere que no le escriba más, responda BAJA.`;
+// Sin direcciones web en el cuerpo: Gmail las puede cambiar por un enlace largo y feo.
+function hallazgo(a) {
+  const p = analizar(a).principal;
+  if (p?.startsWith('con señal lenta')) return `en una prueba que simula un celular con señal lenta, la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal. Quien va de viaje puede aburrirse de esperar antes de conocer el lugar.\n\nLa buena noticia es que se puede mejorar.`;
+  if (p?.includes('mapa del sitio')) return 'no encontré el mapa del sitio, un archivo que le ayuda a Google a recorrer sus páginas. Es un detalle chico y suele ser fácil de corregir.';
+  if (p?.includes('relleno')) return 'un botón de WhatsApp apunta a un número de relleno, así que esos mensajes no les están llegando.';
+  if (p?.includes('RUT')) return 'hay páginas abiertas que muestran RUT de personas. Conviene revisarlo pronto.';
+  return p ? p[0].toLowerCase() + p.slice(1) : 'hay detalles que se pueden mejorar.';
+}
+
+export function correo(lead, c, a, fecha = hoy()) {
+  const hola = `Hola, ${lead.contacto || `equipo de ${lead.nombre}`}:`;
+  const alojamiento = lead.origen?.includes('OpenStreetMap');
+  const verano = ['12', '01', '02'].includes(fecha.slice(5, 7));
+  const saludo = alojamiento && verano ? 'Un saludo, y que tengan una muy buena temporada.' : 'Un saludo.';
+  const firma = [c.remitente, [c.marca, c.ciudad?.split(' ·')[0]].filter(Boolean).join(' · '), c.telefono && `WhatsApp ${c.telefono}`].filter(Boolean).join('\n');
+  const baja = `P.D.: ${lead.origen ? 'Les escribo al correo de contacto que publican. ' : ''}Si prefieren que no les escriba más, respondan BAJA y listo.`;
+  const tema = `Una idea para la web de ${lead.nombre}`;
   const plantillas = {
-    auditado: () => [`Una observación sobre ${lead.dominio}`, `${hola}\n\nRevisé ${lead.dominio} desde un celular y vi esto: ${bajar(analizar(a).principal) || 'hay detalles que se pueden mejorar.'}\n\nPreparé un resumen corto. ¿Se lo envío?`],
-    contactado: () => [`Re: una observación sobre ${lead.dominio}`, `${hola}\n\nLe escribí hace unos días sobre ${lead.dominio}. Si le sirve, le mando el resumen sin compromiso.`],
-    seguimiento1: () => [`Último mensaje sobre ${lead.dominio}`, `${hola}\n\nNo quiero insistir. Si más adelante quiere revisar su web, aquí estoy.`],
-    reunion: () => [`Propuesta para ${lead.nombre}`, `${hola}\n\nGracias por la conversación. Adjunto la propuesta con lo que acordamos.`],
-    propuesta: () => [`¿Dudas sobre la propuesta?`, `${hola}\n\n¿Pudo revisar la propuesta? Si algo no calza, lo ajustamos.`],
-    recordatorio: () => [`¿Seguimos?`, `${hola}\n\nPara ordenar mi agenda: ¿avanzamos con la propuesta o la dejamos para más adelante? Cualquier respuesta me sirve.`],
+    auditado: () => [tema, `Soy ${c.remitente.split(' ')[0]}, de ${c.marca}, en La Serena. Estuve viendo su web desde el celular, como lo haría ${alojamiento ? 'alguien que busca dónde alojar' : 'un cliente'}.\n\nLes cuento lo que me llamó la atención: ${hallazgo(a)}\n\nLes armé un resumen corto, con dibujos y fácil de leer. ¿Quieren que se los mande? No tiene costo ni compromiso.`],
+    contactado: () => [`Re: ${tema}`, 'Hace unos días les escribí sobre su web y sé que los días se hacen cortos. Lo dejo simple: si me responden "sí", les mando el resumen.'],
+    seguimiento1: () => [`Re: ${tema}`, 'Este es mi último mensaje, no quiero llenarles el correo. Si más adelante quieren revisar su web, me escriben y lo vemos con calma.'],
+    reunion: () => [`Propuesta para ${lead.nombre}`, 'Gracias por la conversación. Les dejo la propuesta con lo que vimos. Cualquier duda, me dicen.'],
+    propuesta: () => ['¿Cómo vieron la propuesta?', '¿Pudieron mirar la propuesta? Si algo no les calza, lo conversamos y lo ajustamos.'],
+    recordatorio: () => ['¿Seguimos?', 'Para ordenar mi agenda: ¿avanzamos o lo dejamos para más adelante? Cualquier respuesta me sirve.'],
   };
   const t = plantillas[lead.etapa];
   if (!t) throw new Error(`En la etapa "${lead.etapa}" no corresponde enviar correo`);
-  const [asunto, cuerpo] = t();
-  return `Para: ${lead.correo || '(falta correo)'}\nAsunto: ${asunto}\n\n${cuerpo}${pie}\n`;
+  const [asunto, texto] = t();
+  const cuerpo = texto.replace('se puede mejorar.\n\nLes armé', 'se puede mejorar. Les armé');
+  return `Para: ${lead.correo || '(falta correo)'}\nAsunto: ${asunto}\n\n${hola}\n\n${cuerpo}\n\n${saludo}\n${firma}\n\n${baja}\n`;
 }
