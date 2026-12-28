@@ -97,7 +97,7 @@ export const propuesta = (lead, clave, c) => pdf(htmlPropuesta(lead, clave, c), 
 // Sin direcciones web en el cuerpo: Gmail las puede cambiar por un enlace largo y feo.
 function hallazgo(a) {
   const p = analizar(a).principal;
-  if (p?.startsWith('con señal lenta')) return `en una prueba que simula un celular con señal lenta, la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal. Quien va de viaje puede aburrirse de esperar antes de conocer el lugar.\n\nLa buena noticia es que se puede mejorar.`;
+  if (p?.startsWith('con señal lenta')) return `en una prueba que simula un celular con señal lenta, la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal. ${a.lcp < 5 ? 'Lo recomendable son 2,5 segundos o menos.' : 'Quien va de viaje puede aburrirse de esperar antes de conocer el lugar.'}\n\nLa buena noticia es que se puede mejorar.`;
   if (p?.includes('mapa del sitio')) return 'no encontré el mapa del sitio, un archivo que le ayuda a Google a recorrer sus páginas. Es un detalle chico y suele ser fácil de corregir.';
   if (p?.includes('relleno')) return 'un botón de WhatsApp apunta a un número de relleno, así que esos mensajes no les están llegando.';
   if (p?.includes('RUT')) return 'hay páginas abiertas que muestran RUT de personas. Conviene revisarlo pronto.';
