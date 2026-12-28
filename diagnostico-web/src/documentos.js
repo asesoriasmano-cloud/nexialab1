@@ -95,10 +95,11 @@ export const propuesta = (lead, clave, c) => pdf(htmlPropuesta(lead, clave, c), 
 
 // El correo que corresponde a la etapa. Se guarda como texto: se revisa y se envía a mano.
 export function correo(lead, c, a) {
-  const hola = lead.contacto ? `Hola, ${lead.contacto}.` : 'Hola.';
-  const pie = `\n\n${c.remitente}\n${c.marca}\n\nSi prefiere que no le escriba más, responda BAJA.`;
+  const hola = `Hola, ${lead.contacto || `equipo de ${lead.nombre}`}.`;
+  const bajar = (t) => t && t[0].toLowerCase() + t.slice(1);
+  const pie = `\n\n${[c.remitente, c.marca, c.ciudad, c.telefono, c.web].filter(Boolean).join('\n')}\n\n${lead.origen ? 'Le escribo al correo de contacto que su negocio publica. ' : ''}Si prefiere que no le escriba más, responda BAJA.`;
   const plantillas = {
-    auditado: () => [`Una observación sobre ${lead.dominio}`, `${hola}\n\nRevisé ${lead.dominio} desde un celular y vi esto: ${analizar(a).principal || 'hay detalles que se pueden mejorar.'}\n\nPreparé un resumen corto. ¿Se lo envío?`],
+    auditado: () => [`Una observación sobre ${lead.dominio}`, `${hola}\n\nRevisé ${lead.dominio} desde un celular y vi esto: ${bajar(analizar(a).principal) || 'hay detalles que se pueden mejorar.'}\n\nPreparé un resumen corto. ¿Se lo envío?`],
     contactado: () => [`Re: una observación sobre ${lead.dominio}`, `${hola}\n\nLe escribí hace unos días sobre ${lead.dominio}. Si le sirve, le mando el resumen sin compromiso.`],
     seguimiento1: () => [`Último mensaje sobre ${lead.dominio}`, `${hola}\n\nNo quiero insistir. Si más adelante quiere revisar su web, aquí estoy.`],
     reunion: () => [`Propuesta para ${lead.nombre}`, `${hola}\n\nGracias por la conversación. Adjunto la propuesta con lo que acordamos.`],

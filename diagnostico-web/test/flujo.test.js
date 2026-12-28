@@ -7,6 +7,7 @@ import { analizar } from '../src/reglas.js';
 import * as leads from '../src/leads.js';
 import { contarRuts } from '../src/rut.js';
 import { correo, htmlInforme } from '../src/documentos.js';
+import { candidatos, elegirCorreo } from '../src/buscar.js';
 
 const sano = { dominio: 'x.cl', fecha: '2026-01-01', descripcion: true, sitemap: true, seo: 100, lcp: 2, mb: 1, desborda: false, relleno: false, contacto: true, paginasConRut: 0, rotos: 0, analitica: true, velocidad: 95, accesibilidad: 95, paginasRevisadas: 3 };
 const conf = { marca: 'M', remitente: 'R', iva: 'más IVA', planes: {} };
@@ -45,4 +46,12 @@ test('embudo: fechas, pendientes y baja definitiva', () => {
 test('RUT: solo texto visible con dígito verificador correcto', () => {
   const html = '<p>11.111.111-1 22222222-2 12.345.678-5 12.345.678-0</p><img src="/1787058437-4.jpg"><script>"33333333-3"</script>';
   assert.equal(contarRuts(html), 3);
+});
+
+test('búsqueda: descarta portales y cadenas, y prefiere el correo del negocio', () => {
+  const e = (name, website, extra) => ({ tags: { name, website, ...extra } });
+  const c = candidatos([e('A', 'https://www.a.cl/x'), e('B', 'https://facebook.com/b'), e('C', 'c.cl', { brand: 'Cadena' }), e('A2', 'a.cl')]);
+  assert.deepEqual(c.map((x) => x.dominio), ['a.cl']);
+  assert.equal(elegirCorreo(['x@sentry.io', 'foo@gmail.com', 'Reservas@a.cl'], 'a.cl'), 'reservas@a.cl');
+  assert.equal(elegirCorreo(['logo@2x.png', 'dueno@agencia.cl'], 'a.cl'), '');
 });

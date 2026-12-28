@@ -30,6 +30,12 @@ export function agregar(d, datos = {}) {
   return lead;
 }
 
+export function anotar(d, datos) {
+  const l = listar();
+  Object.assign(l.find((x) => x.dominio === d), datos);
+  escribir(l);
+}
+
 export function mover(d, etapa, fecha = hoy()) {
   if (!ETAPAS[etapa]) throw new Error(`Etapa no válida. Usa: ${Object.keys(ETAPAS).join(', ')}`);
   const l = listar();

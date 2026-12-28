@@ -7,6 +7,13 @@ const paso = (ico, titulo, fallas, bien) => {
 };
 const num = (n) => n.toLocaleString('es-CL');
 
+// 1 a 10: cuánto conviene contactarlo (más problemas y con correo = más arriba).
+export function puntaje(a, lead) {
+  const { camino } = analizar(a);
+  const n = (e) => camino.filter((c) => c.estado === e).length;
+  return Math.max(1, Math.min(10, 3 * n('mal') + n('ojo') + (lead.correo ? 2 : 0)));
+}
+
 export function analizar(a) {
   const si = (cond, estado, texto) => (cond ? [[estado, texto]] : []);
   const camino = [
@@ -49,5 +56,7 @@ export function analizar(a) {
     { icono: 'grafico', titulo: 'Medir', texto: 'Instalamos un contador de visitas y repetimos esta revisión.', recibe: 'Informe antes y después' },
   ];
   return { titular, camino, barras, plan, // lo que más importa va primero en el correo
-    principal: a.paginasConRut ? 'hay páginas abiertas con RUT de personas.' : a.relleno ? 'un botón de WhatsApp apunta a un número de relleno.' : (urgentes[0] || mejoras[0])?.texto };
+    principal: a.paginasConRut ? 'hay páginas abiertas con RUT de personas.' : a.relleno ? 'un botón de WhatsApp apunta a un número de relleno.' : (camino[1].estado !== 'bien' && a.lcp > 2.5 && (camino[1].estado === 'mal' || !urgentes.length)
+      ? `con señal lenta (prueba simulada), la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal.`
+      : (urgentes[0] || mejoras[0])?.texto) };
 }
