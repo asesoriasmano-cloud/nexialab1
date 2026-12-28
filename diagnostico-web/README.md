@@ -33,9 +33,8 @@ Seguimiento: correo, +3 días, +5 días y se detiene. `baja` es definitivo.
 
 ## Pendiente
 
-1. Embudo en Google Sheets, para no depender de un computador.
-2. Borradores de correo directo en Gmail.
-3. Recordatorio diario automático.
-4. Búsqueda de prospectos por rubro y ciudad.
-5. Formulario "audita mi web" para recibir interesados.
-6. Cobro, contrato e informe mensual de cuidado.
+1. Borradores de correo directo en Gmail.
+2. Recordatorio diario automático.
+3. Búsqueda de prospectos por rubro y ciudad.
+4. Formulario "audita mi web" para recibir interesados.
+5. Cobro, contrato e informe mensual de cuidado.

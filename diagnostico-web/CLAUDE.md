@@ -7,6 +7,11 @@ Negocio independiente: diagnóstico y arreglo de sitios web para pymes chilenas.
 - Prospecto nuevo: `nuevo`, luego `auditar`. Antes de dar el informe por bueno, verifica cada hallazgo en el sitio real.
 - Comandos y flujo: ver README.md.
 
+## Respaldo del embudo
+- Hoja de Google privada del usuario: "Diagnóstico Web — Embudo (NexiaLab)", pestaña "Prospectos". No tocar otras hojas.
+- Después de `nuevo`, `auditar` o `estado`, actualiza la fila en la hoja. Si `datos/leads.json` no existe, reconstrúyelo desde la hoja.
+- Columnas: Sitio, Empresa, Contacto, Correo, Origen, Etapa, Próxima acción, Fecha, Historial. Nunca hallazgos ni RUT.
+
 ## Formato
 - Todo informe y propuesta sale con el formato NexiaLab (`src/marca.js`, encabezado y pie de la plantilla "NexiaLab Docs"; el centro es visual, con los dibujos de `src/infografia.js`). No entregar documentos en otro diseño.
 
@@ -18,4 +23,4 @@ Negocio independiente: diagnóstico y arreglo de sitios web para pymes chilenas.
 - Los precios son hipótesis sin validar.
 
 ## Pendiente
-Ver README.md, sección Pendiente. Siguiente: respaldo del embudo (Google Sheets), borradores en Gmail y recordatorio diario.
+Ver README.md, sección Pendiente. Siguiente: borradores en Gmail y recordatorio diario.
