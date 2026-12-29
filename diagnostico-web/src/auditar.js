@@ -19,6 +19,12 @@ function lighthouse(url) {
     lcp: +(r.audits['largest-contentful-paint'].numericValue / 1000).toFixed(1), mb: +(r.audits['total-byte-weight'].numericValue / 1048576).toFixed(1) };
 }
 
+// La velocidad varía: se mide dos veces y se usa la mejor, para no exagerar.
+function medir(url) {
+  const x = lighthouse(url), y = lighthouse(url);
+  return { ...x, lcp: Math.min(x.lcp, y.lcp), velocidad: Math.max(x.velocidad, y.velocidad) };
+}
+
 export async function auditar(d) {
   const navegador = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
   try {
@@ -61,7 +67,7 @@ export async function auditar(d) {
     const contacto = inicio.widget || inicio.enlaces.some((u) => /wa\.me|whatsapp|^tel:|^mailto:/i.test(u));
     const resultado = { dominio: d, fecha: hoy(), titulo: inicio.titulo, descripcion: inicio.descripcion, sitemap: !!sitemap?.ok(),
       desborda: inicio.ancho > 400, analitica: inicio.analitica, contacto, relleno: !!relleno, rotos, sinRespuesta, paginasRevisadas: paginas.length + 1,
-      paginasConRut, ruts, ...lighthouse(inicio.url) };
+      paginasConRut, ruts, ...medir(inicio.url) };
     guardar(ruta('datos', 'auditorias', `${d}.json`), JSON.stringify(resultado, null, 1));
     return resultado;
   } finally {

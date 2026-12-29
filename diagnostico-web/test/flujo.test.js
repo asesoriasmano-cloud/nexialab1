@@ -7,7 +7,7 @@ import { analizar } from '../src/reglas.js';
 import * as leads from '../src/leads.js';
 import { contarRuts } from '../src/rut.js';
 import { correo, htmlInforme } from '../src/documentos.js';
-import { candidatos, elegirCorreo } from '../src/buscar.js';
+import { candidatos, elegirCorreo, intercalar } from '../src/buscar.js';
 
 const sano = { dominio: 'x.cl', fecha: '2026-01-01', descripcion: true, sitemap: true, seo: 100, lcp: 2, mb: 1, desborda: false, relleno: false, contacto: true, paginasConRut: 0, rotos: 0, analitica: true, velocidad: 95, accesibilidad: 95, paginasRevisadas: 3 };
 const conf = { marca: 'M', remitente: 'R', iva: 'más IVA', planes: {} };
@@ -54,4 +54,25 @@ test('búsqueda: descarta portales y cadenas, y prefiere el correo del negocio',
   assert.deepEqual(c.map((x) => x.dominio), ['a.cl']);
   assert.equal(elegirCorreo(['x@sentry.io', 'foo@gmail.com', 'Reservas@a.cl'], 'a.cl'), 'reservas@a.cl');
   assert.equal(elegirCorreo(['logo@2x.png', 'dueno@agencia.cl'], 'a.cl'), '');
+});
+
+test('rubros: el lote sale variado y el correo habla según el rubro', () => {
+  const c = candidatos([
+    { tags: { name: 'Café', website: 'cafe.cl', amenity: 'cafe' } },
+    { tags: { name: 'Dr. Pérez', website: 'perez.cl', amenity: 'dentist' } },
+    { tags: { name: 'Sonrisas', website: 'sonrisas.cl', amenity: 'dentist' } },
+  ]);
+  assert.deepEqual(c.map((x) => x.rubro), ['restaurantes', 'dentistas']);
+  const mezcla = intercalar([{ rubro: 'a' }, { rubro: 'a' }, { rubro: 'a' }, { rubro: 'b' }]);
+  assert.notEqual(mezcla[0].rubro, mezcla[1].rubro);
+  const lead = { etapa: 'auditado', nombre: 'Sonrisas', rubro: 'dentistas', origen: 'OpenStreetMap y su web' };
+  const texto = correo(lead, { ...conf, remitente: 'Ana', ciudad: 'X' }, { ...sano, lcp: 9 }, '2026-12-29');
+  assert.match(texto, /paciente que busca hora/);
+  assert.doesNotMatch(texto, /temporada|alojar/);
+});
+
+test('búsqueda: tres locales con el mismo sitio son una cadena', () => {
+  const local = { tags: { name: 'Gym', website: 'cadena.cl', leisure: 'fitness_centre' } };
+  assert.equal(candidatos([local, local, local]).length, 0);
+  assert.equal(candidatos([local, local]).length, 1);
 });

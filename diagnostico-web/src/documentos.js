@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { ruta, esc, clp, guardar, leerJSON, hoy, sumarDias } from './comun.js';
 import { analizar } from './reglas.js';
+import { RUBROS } from './rubros.js';
 import { emoji, icono, medidor, celular, COLOR } from './infografia.js';
 import { estilos, encabezado, partes, cierre, pie, fechaCL } from './marca.js';
 
@@ -95,9 +96,9 @@ export const propuesta = (lead, clave, c) => pdf(htmlPropuesta(lead, clave, c), 
 
 // El correo que corresponde a la etapa. Se guarda como texto: se revisa y se envía a mano.
 // Sin direcciones web en el cuerpo: Gmail las puede cambiar por un enlace largo y feo.
-function hallazgo(a) {
+function hallazgo(a, espera) {
   const p = analizar(a).principal;
-  if (p?.startsWith('con señal lenta')) return `en una prueba que simula un celular con señal lenta, la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal. ${a.lcp < 5 ? 'Lo recomendable son 2,5 segundos o menos.' : 'Quien va de viaje puede aburrirse de esperar antes de conocer el lugar.'}\n\nLa buena noticia es que se puede mejorar.`;
+  if (p?.startsWith('con señal lenta')) return `en una prueba que simula un celular con señal lenta, la portada tardó cerca de ${Math.round(a.lcp)} segundos en mostrar lo principal. ${a.lcp < 5 ? 'Lo recomendable son 2,5 segundos o menos.' : espera}\n\nLa buena noticia es que se puede mejorar.`;
   if (p?.includes('mapa del sitio')) return 'no encontré el mapa del sitio, un archivo que le ayuda a Google a recorrer sus páginas. Es un detalle chico y suele ser fácil de corregir.';
   if (p?.includes('relleno')) return 'un botón de WhatsApp apunta a un número de relleno, así que esos mensajes no les están llegando.';
   if (p?.includes('RUT')) return 'hay páginas abiertas que muestran RUT de personas. Conviene revisarlo pronto.';
@@ -106,14 +107,16 @@ function hallazgo(a) {
 
 export function correo(lead, c, a, fecha = hoy()) {
   const hola = `Hola, ${lead.contacto || `equipo de ${lead.nombre}`}:`;
-  const alojamiento = lead.origen?.includes('OpenStreetMap');
+  // los primeros prospectos quedaron sin rubro: todos eran alojamientos
+  const clave = lead.rubro || (lead.origen?.includes('OpenStreetMap') ? 'alojamiento' : '');
+  const rubro = RUBROS[clave] ?? { busca: 'un cliente', espera: 'Un cliente apurado puede irse antes de conocerlos.' };
   const verano = ['12', '01', '02'].includes(fecha.slice(5, 7));
-  const saludo = alojamiento && verano ? 'Un saludo, y que tengan una muy buena temporada.' : 'Un saludo.';
+  const saludo = clave === 'alojamiento' && verano ? 'Un saludo, y que tengan una muy buena temporada.' : 'Un saludo.';
   const firma = [c.remitente, [c.marca, c.ciudad?.split(' ·')[0]].filter(Boolean).join(' · '), c.telefono && `WhatsApp ${c.telefono}`].filter(Boolean).join('\n');
   const baja = `P.D.: ${lead.origen ? 'Les escribo al correo de contacto que publican. ' : ''}Si prefieren que no les escriba más, respondan BAJA y listo.`;
   const tema = `Una idea para la web de ${lead.nombre}`;
   const plantillas = {
-    auditado: () => [tema, `Soy ${c.remitente.split(' ')[0]}, de ${c.marca}, en La Serena. Estuve viendo su web desde el celular, como lo haría ${alojamiento ? 'alguien que busca dónde alojar' : 'un cliente'}.\n\nLes cuento lo que me llamó la atención: ${hallazgo(a)}\n\nLes armé un resumen corto, con dibujos y fácil de leer. ¿Quieren que se los mande? No tiene costo ni compromiso.`],
+    auditado: () => [tema, `Soy ${c.remitente.split(' ')[0]}, de ${c.marca}, en La Serena. Estuve viendo su web desde el celular, como lo haría ${rubro.busca}.\n\nLes cuento lo que me llamó la atención: ${hallazgo(a, rubro.espera)}\n\nLes armé un resumen corto, con dibujos y fácil de leer. ¿Quieren que se los mande? No tiene costo ni compromiso.`],
     contactado: () => [`Re: ${tema}`, 'Hace unos días les escribí sobre su web y sé que los días se hacen cortos. Lo dejo simple: si me responden "sí", les mando el resumen.'],
     seguimiento1: () => [`Re: ${tema}`, 'Este es mi último mensaje, no quiero llenarles el correo. Si más adelante quieren revisar su web, me escriben y lo vemos con calma.'],
     reunion: () => [`Propuesta para ${lead.nombre}`, 'Gracias por la conversación. Les dejo la propuesta con lo que vimos. Cualquier duda, me dicen.'],

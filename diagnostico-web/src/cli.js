@@ -12,7 +12,7 @@ const AYUDA = `Comandos (npm run dw -- <comando>):
   correo <dominio>           redacta el correo que toca
   estado <dominio> <etapa>   ${Object.keys(leads.ETAPAS).join(' | ')}
   propuesta <dominio> <urgente|plan30|cuidado>
-  buscar [cuántos]           busca alojamientos con web y correo publicado (10)
+  buscar [cuántos] [rubro]   busca negocios con web y correo publicado (10, rubros mezclados)
   lote [cuántos]             audita los nuevos, los puntúa y redacta su primer correo (10)
   hoy                        qué hacer hoy
   lista                      todos los prospectos`;
@@ -29,7 +29,7 @@ async function lote(cuantos) {
       leads.anotar(lead.dominio, { puntaje: puntaje(a, lead) });
       const listo = leads.mover(lead.dominio, 'auditado');
       guardar(ruta('salida', lead.dominio, 'correo-auditado.txt'), correo(listo, c, a));
-      filas.push({ dominio: lead.dominio, puntaje: puntaje(a, lead), problema: analizar(a).principal });
+      filas.push({ dominio: lead.dominio, rubro: lead.rubro, puntaje: puntaje(a, lead), problema: analizar(a).principal });
     } catch (e) {
       filas.push({ dominio: lead.dominio, puntaje: 0, problema: `No se pudo auditar: ${e.message.split('\n')[0]}` });
     }
@@ -44,7 +44,7 @@ async function main() {
   if (cmd === 'lista') return console.table(leads.listar().map(({ dominio, nombre, etapa, proximo }) => ({ dominio, nombre, etapa, proximo })));
   if (cmd === 'buscar') {
     const { buscar } = await import('./buscar.js');
-    return console.table((await buscar(Number(arg) || 10)).map(({ dominio, nombre, correo }) => ({ dominio, nombre, correo })));
+    return console.table((await buscar(Number(arg) || 10, extra)).map(({ dominio, nombre, rubro, correo }) => ({ rubro, dominio, nombre, correo })));
   }
   if (cmd === 'lote') return lote(Number(arg) || 10);
   if (!cmd || !arg) return console.log(AYUDA);

@@ -16,7 +16,7 @@ Sistema para vender diagnóstico y arreglo de sitios a pymes, del prospecto al c
 | Diagnóstico | `npm run dw -- auditar sitio.cl` | mide y arma el PDF comercial ilustrado | **lo verificas** |
 | Correo | `npm run dw -- correo sitio.cl` | redacta según la etapa | revisas y envías |
 | Registrar | `npm run dw -- estado sitio.cl contactado` | fija el próximo recordatorio | |
-| Buscar | `npm run dw -- buscar 10` | alojamientos con web y correo publicado | descartas los que no sirvan |
+| Buscar | `npm run dw -- buscar 10` | negocios de varios rubros con web y correo publicado | descartas los que no sirvan |
 | Lote | `npm run dw -- lote 10` | audita, puntúa y redacta | **verificas** |
 | Agenda | `npm run dw -- hoy` | lista lo vencido | lo haces |
 | Propuesta | `npm run dw -- propuesta sitio.cl plan30` | PDF con IVA y aceptación | revisas y envías |
@@ -37,6 +37,5 @@ Fuente de la búsqueda: © colaboradores de OpenStreetMap (ODbL). Se guarda solo
 
 ## Pendiente
 
-1. Búsqueda en otros rubros además de alojamiento.
-2. Formulario "audita mi web" para recibir interesados.
-3. Cobro, contrato e informe mensual de cuidado.
+1. Formulario "audita mi web" para recibir interesados.
+2. Cobro, contrato e informe mensual de cuidado.

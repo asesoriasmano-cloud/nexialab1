@@ -25,7 +25,7 @@ export const buscar = (d) => listar().find((x) => x.dominio === d);
 export function agregar(d, datos = {}) {
   const l = listar();
   if (l.some((x) => x.dominio === d)) throw new Error(`${d} ya existe`);
-  const lead = { dominio: d, nombre: datos.nombre || d, contacto: datos.contacto || '', correo: datos.correo || '', origen: datos.origen || '', etapa: 'nuevo', proximo: hoy(), historial: [[hoy(), 'nuevo']] };
+  const lead = { dominio: d, nombre: datos.nombre || d, contacto: datos.contacto || '', correo: datos.correo || '', origen: datos.origen || '', rubro: datos.rubro || '', etapa: 'nuevo', proximo: hoy(), historial: [[hoy(), 'nuevo']] };
   escribir([...l, lead]);
   return lead;
 }
