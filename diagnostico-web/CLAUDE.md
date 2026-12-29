@@ -18,6 +18,7 @@ Rubro actual: turismo y alojamiento, todo Chile. Sin gasto en contactos.
 4. Los lunes: `buscar 10` y `lote 10`. Descarta lo que no sea un negocio que pueda comprar. Verifica en el sitio el problema que cita cada correo antes de crear su borrador.
 5. Actualiza la hoja y resume en pocas líneas: respuestas, borradores por revisar y prospectos nuevos.
 Tono del correo: cercano, el de `correo <dominio>`. No pongas direcciones web ni enlaces en los borradores: el conector de Gmail los guarda envueltos en un desvío de Google. Recuerda al usuario escribir `nexialab.pro` bajo su firma antes de enviar.
+Recuerda al usuario enviar como máximo 10 al día desde info@nexialab.pro, espaciados, para no caer en spam.
 Nunca envíes: solo borradores. No crees un borrador si ya hay uno para ese prospecto.
 
 ## Respaldo del embudo
